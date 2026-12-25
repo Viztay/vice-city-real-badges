@@ -18,7 +18,6 @@ Vice City Real Badges adds real-world vehicle emblems and English vehicle names 
 
 [All 54 texture changes](docs/Texture-Changes.csv) · [Before and after](docs/Badge-comparison.png)
 
-![Six texture comparisons from versions 2.2 and 2.3, including the Porsche wheel, Chrysler lettering and old Ford arc](docs/Badge-comparison.png)
 
 ## Install on a Windows PC
 
