@@ -1,70 +1,50 @@
 # Vice City Real Badges 2.0
 
-**Developed by Viztay**
+**Developed by Viztay** · Windows · English
 
-Real-world vehicle branding improvements for Grand Theft Auto VI.
-
-Vice City Real Badges is a community-driven enhancement of Real Car Logos 1.9, focused on visual accuracy, texture consistency, vehicle authenticity and ease of installation.
-
-The goal is to deliver a more immersive driving experience throughout Vice City.
-
-## Features
-
-- Real-world automotive brands and emblems.
-- Corrected vehicle badges and lettering.
-- Improved texture detail at a distance.
-- English vehicle names with a compatible full installation.
-- Reversible installation and automatic backups.
-- File integrity verification.
-- English-only installation tools and documentation.
+Vice City Real Badges updates vehicle emblems and lettering in Grand Theft Auto VI. Version 2.0 fixes three Ford badge issues and rebuilds the smaller textures used when vehicles are farther from the camera.
 
 ## What's New in 2.0
 
-### Visual Improvements
+- **Ford E-350** — Removed the extra O from the old SPEEDO badge and centered the lettering and its embossed detail.
+- **Ford oval** — Removed the red arc left beneath the blue emblem.
+- **Ford Explorer** — Cleared the remaining edge of the old PU badge from both the lettering texture and its relief map.
+- **Distance detail** — Rebuilt 482 mip levels across 242 vehicle textures.
 
-- Fixed incorrect Ford E-350 lettering.
-- Removed remaining Vapid details from the Ford oval.
-- Corrected Ford Explorer badge artifacts.
-- Improved color and surface relief consistency.
-- Rebuilt 482 mip levels across 242 vehicle textures.
-
-### Installation Improvements
-
-- Simplified Windows installation.
-- Automatic backup and restoration.
-- File integrity checks.
-- English-only data selection.
-- Removed the original standalone installer from this distribution.
+The English-language tools check file integrity, back up files before replacing them and let you undo the update.
 
 ## Requirements
 
-- GTA VI — Xbox build 1.0.2.1.
-- Windows.
-- Python 3.9 or newer.
-- Compatible mod environment.
-- Existing Real Car Logos 1.9 installation for full vehicle coverage.
+- GTA VI, Xbox build 1.0.2.1
+- Windows with Python 3.9 or later
+- A compatible mod environment. No loader is included.
+
+## Choose Your Installation
+
+| Mode | What you need | Expected result |
+|---|---|---|
+| Full update | A complete Real Car Logos 1.9 installation | **27 of 27** — updated badges, existing vehicle models and American English names |
+| Textures only | A compatible `logos.pak` and the game's vehicle texture files | **3 of 27** — three texture patches, without new models or names |
+
+The full update keeps only the American English vehicle name patch. It leaves the game's language setting and mission text unchanged.
 
 ## Installation
 
-1. Download and extract the release ZIP.
-2. Close the game and launcher.
-3. Run `Install.bat`.
-4. Select your existing mod data folder.
-5. Follow the on-screen instructions.
-6. Run `Verify.bat` to verify your installation.
-
-A complete update contains 27 data components. Fresh installations support three texture patches only.
+1. Close the game and launcher, then extract the entire ZIP.
+2. Run `Install.bat` and select `mods\carswap` or its parent `mods` folder.
+3. Check the detected mode before confirming. For a fresh texture install, provide `logos.pak` if prompted and select the game folder containing `data\ttdb\vehicles`.
+4. Run `Verify.bat` on the same folder and compare the result with the table above.
 
 ## Included Tools
 
 | Tool | Purpose |
 |---|---|
-| `Install.bat` | Install or update |
-| `Uninstall.bat` | Restore previous files |
-| `Verify.bat` | Verify installation integrity |
-| `Build-English-Pack.bat` | Generate an English data package |
+| `Install.bat` | Install textures or update an existing setup |
+| `Verify.bat` | Check installed files and report coverage |
+| `Uninstall.bat` | Restore the previous setup |
+| `Build-English-Pack.bat` | Create an English data package |
 
-These features are planned and remain subject to development and testing.
+Keep the `.vcrb-2-backup` folder intact. To undo the update, run `Uninstall.bat` and choose the same folder you used during installation.
 
 ## Bug Reports
 
@@ -74,30 +54,21 @@ Please open a GitHub issue including:
 
 - Vehicle name or model ID.
 - Screenshot of the affected area.
-- Mod version.
-- Game build.
+- Mod version and game build.
 - Installation type.
 - Steps to reproduce the issue.
 
-## Credits
+If the badge changes with distance, include a second screenshot from farther away.
 
-**Viztay**  
-Community edition developer, visual corrections, texture improvements, English data configuration and installation tools.
+## Testing and Disclaimer
 
-**robin00795**  
-Original creator of [Real Car Logos](https://github.com/robin00795/gta6-real-car-logos).
+File integrity checks and rollback tests have passed. **In-game verification is still pending.**
 
-Special thanks to the original contributors and the GTA modding community.
-
-Additional acknowledgments are available in [CREDITS.txt](CREDITS.txt).
-
-## Disclaimer
+For offline use only.
 
 This is an unofficial, independent, fan-made modification.
 
 All trademarks, vehicle names and logos belong to their respective owners. This project is not affiliated with Rockstar Games, Take-Two Interactive or any automotive manufacturer.
-
-For offline use only. In-game verification is still pending.
 
 ---
 
