@@ -1,80 +1,76 @@
-# Vice City Real Badges 2.0
+# Vice City Real Badges 2.1 — Standalone
 
-**Developed by Viztay** · Windows · English
+**Developed by Viztay**
 
-Vice City Real Badges updates vehicle emblems and lettering in Grand Theft Auto VI. Version 2.0 fixes three Ford badge issues and rebuilds the smaller textures used when vehicles are farther from the camera.
+![Version](https://img.shields.io/badge/Version-2.1-blue)
+![Edition](https://img.shields.io/badge/Edition-Standalone-success)
+![Platform](https://img.shields.io/badge/Platform-Windows-blue)
 
-## What's New in 2.0
+## About the Project
 
-- **Ford E-350** — Removed the extra O from the old SPEEDO badge and centered the lettering and its embossed detail.
-- **Ford oval** — Removed the red arc left beneath the blue emblem.
-- **Ford Explorer** — Cleared the remaining edge of the old PU badge from both the lettering texture and its relief map.
-- **Distance detail** — Rebuilt 482 mip levels across 242 vehicle textures.
+Vice City Real Badges is a community-made modification focused on bringing authentic vehicle manufacturer logos, badges and improved visual details to Vice City.
 
-The English-language tools check file integrity, back up files before replacing them and let you undo the update.
+Version 2.1 introduces a completely independent texture installation, allowing players to enjoy the mod without requiring a previous installation of Real Car Logos.
 
-## Requirements
+## Features
 
-- GTA VI, Xbox build 1.0.2.1
-- Windows with Python 3.9 or later
-- A compatible mod environment. No loader is included.
+- Real-world vehicle manufacturer logos and badges.
+- Improved Ford emblems and lettering.
+- Corrected Ford E-350 and Ford Explorer textures.
+- Improved mipmaps and distance rendering.
+- 559 modified texture regions.
+- Standalone installation.
+- English graphical installer.
+- Automatic backups.
+- File verification and uninstallation support.
+- No Python required.
+- No previous Real Car Logos installation required.
 
-## Choose Your Installation
+## Target Ports
 
-| Mode | What you need | Expected result |
-|---|---|---|
-| Full update | A complete Real Car Logos 2.0 installation | **27 of 27** — updated badges, existing vehicle models and American English names |
-| Textures only | A compatible `logos.pak` and the game's vehicle texture files | **3 of 27** — three texture patches, without new models or names |
+- VIctory Suspect
+- VIctory
+- VODKA
+- LARP
+- Bandaid
+- LMB (Larp More Better)
 
-The full update keeps only the American English vehicle name patch. It leaves the game's language setting and mission text unchanged.
+Individual port compatibility is pending in-game verification.
 
 ## Installation
 
-1. Close the game and launcher, then extract the entire ZIP.
-2. Run `Install.bat` and select `mods\carswap` or its parent `mods` folder.
-3. Check the detected mode before confirming. For a fresh texture install, provide `logos.pak` if prompted and select the game folder containing `data\ttdb\vehicles`.
-4. Run `Verify.bat` on the same folder and compare the result with the table above.
+1. Download the latest release from the GitHub Releases section.
+2. Extract the entire ZIP archive.
+3. Run `Install.bat`.
+4. Select your game directory.
+5. Click **Install** and follow the instructions.
 
-## Included Tools
+## Current Release
 
-| Tool | Purpose |
-|---|---|
-| `Install.bat` | Install textures or update an existing setup |
-| `Verify.bat` | Check installed files and report coverage |
-| `Uninstall.bat` | Restore the previous setup |
-| `Build-English-Pack.bat` | Create an English data package |
+Version 2.1 Standalone focuses on vehicle textures, logos and visual improvements.
 
-Keep the `.vcrb-2-backup` folder intact. To undo the update, run `Uninstall.bat` and choose the same folder you used during installation.
+Custom 3D vehicle models and real vehicle name replacements are not included in this edition.
 
-Target Ports
+Installation, verification and restoration tests have passed. In-game verification is pending.
 
-VIctory Suspect
-,VODKA,
-Larp,
-Bandaid,
-LMB (Larp More Better)
+## Downloads
 
-## Bug Reports
+[Download Vice City Real Badges](https://github.com/Viztay/vice-city-real-badges/releases)
 
-Found an incorrect badge or visual issue?
+## Feedback & Bug Reports
 
-Please open a GitHub issue including:
+Please use the GitHub Issues section to report visual issues, incorrect badges or compatibility problems.
 
-- Vehicle name or model ID.
-- Screenshot of the affected area.
-- Mod version and game build.
-- Installation type.
-- Steps to reproduce the issue.
+Community feedback is always welcome.
 
-If the badge changes with distance, include a second screenshot from farther away.
+## Credits & Disclaimer
 
-## Testing and Disclaimer
-
-File integrity checks and rollback tests have passed. **In-game verification is still pending.**
+**Developed by Viztay.**
 
 For offline use only.
 
 ---
 
-**Vice City Real Badges 2.0**  
-Made by Viztay
+**Vice City Real Badges — By Viztay**
+
+*Real brands. Authentic details. A more immersive Vice City.*
