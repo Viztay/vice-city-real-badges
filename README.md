@@ -1,8 +1,4 @@
-![Version](https://img.shields.io/badge/Version-2.1-blue)
-![Edition](https://img.shields.io/badge/Vice-City-Real-Badges-2.3-success)
-![Platform](https://img.shields.io/badge/Platform-Windows-blue)
-
-Vice City Real Badges 2.3
+# Vice City Real Badges 2.3
 
 **Multi-Port Edition by Viztay · Revision 2** · Windows · English · Offline pre-release
 
