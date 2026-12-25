@@ -66,10 +66,6 @@ File integrity checks and rollback tests have passed. **In-game verification is 
 
 For offline use only.
 
-This is an unofficial, independent, fan-made modification.
-
-All trademarks, vehicle names and logos belong to their respective owners. This project is not affiliated with Rockstar Games, Take-Two Interactive or any automotive manufacturer.
-
 ---
 
 **Vice City Real Badges 2.0**  
