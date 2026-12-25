@@ -23,7 +23,7 @@ The English-language tools check file integrity, back up files before replacing 
 
 | Mode | What you need | Expected result |
 |---|---|---|
-| Full update | A complete Real Car Logos 1.9 installation | **27 of 27** — updated badges, existing vehicle models and American English names |
+| Full update | A complete Real Car Logos 2.0 installation | **27 of 27** — updated badges, existing vehicle models and American English names |
 | Textures only | A compatible `logos.pak` and the game's vehicle texture files | **3 of 27** — three texture patches, without new models or names |
 
 The full update keeps only the American English vehicle name patch. It leaves the game's language setting and mission text unchanged.
