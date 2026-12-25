@@ -64,31 +64,6 @@ A complete update contains 27 data components. Fresh installations support three
 | `Verify.bat` | Verify installation integrity |
 | `Build-English-Pack.bat` | Generate an English data package |
 
-## Roadmap
-
-### Version 2.1 — Visual Refinements
-
-- Mercedes-Benz emblem alignment.
-- RAM chrome and lettering improvements.
-- Damaged vehicle badge consistency.
-- Interior and steering wheel refinements.
-- Motorcycle branding improvements.
-
-### Version 2.2 — Performance and Installation
-
-- Graphical installation interface.
-- Automatic installation detection.
-- Mod conflict detection.
-- Performance testing and optimization.
-- Optional lightweight profile.
-
-### Version 3.0 — Expanded Vehicle Coverage
-
-- Additional real-world manufacturers.
-- Expanded commercial vehicle support.
-- Alternative emblem finishes.
-- Customizable branding options.
-
 These features are planned and remain subject to development and testing.
 
 ## Bug Reports
