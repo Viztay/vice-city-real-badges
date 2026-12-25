@@ -49,10 +49,9 @@ Keep the `.vcrb-2-backup` folder intact. To undo the update, run `Uninstall.bat`
 Target Ports
 
 VIctory Suspect
-VIctory
-VODKA
-Larp
-Bandaid
+,VODKA,
+Larp,
+Bandaid,
 LMB (Larp More Better)
 
 ## Bug Reports
