@@ -1,6 +1,6 @@
 # Vice City Real Badges 2.4
 
-**Complete Badge Edition by Viztay** · Windows · English · Offline pre-release
+**Complete Badge Edition by Viztay** · Windows · English
 
 [**Download the player ZIP**](https://github.com/Viztay/vice-city-real-badges/releases/download/v2.4.0/Vice-City-Real-Badges-2.4-Complete-Badge-Edition.zip) · [Release notes](https://github.com/Viztay/vice-city-real-badges/releases/tag/v2.4.0) · [Vehicle checklist](docs/Model-Review.md) · [Report a problem](https://github.com/Viztay/vice-city-real-badges/issues/new)
 
