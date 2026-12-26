@@ -15,8 +15,6 @@ Vice City Real Badges adds real-world vehicle lettering, emblems and English nam
 - **Vehicle inspection.** Press **Shift+F7** with the optional English script active to show the model ID, expected name and first area to inspect. Press again to hide it.
 - **Updates.** Setup can upgrade recognized installations from 2.1, 2.2 and both 2.3 releases in place. It checks the original backups and warns about possible label conflicts in other scripts.
 
-![Windows setup with sample port entries and the shared prefix option](docs/setup.png)
-
 ## Install on a Windows PC
 
 | Component | Requirements |
