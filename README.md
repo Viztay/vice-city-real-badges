@@ -54,8 +54,6 @@ Check the title bar for **Revision 2**. Extract this build in a new folder. **Ke
 
 An existing port may still show **Installed 2.1** or **Installed 2.2** in the English names column. Setup reuses matching scripts because the names are unchanged. To add names to another port, uncheck **Vehicle badge textures** and install on that port.
 
-![Windows setup with the port list, two component selectors and the Install, Verify and Restore selected buttons](docs/setup.png)
-
 *Example using test folders.*
 
 ## Requirements and ports
