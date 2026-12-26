@@ -1,0 +1,92 @@
+VICE CITY REAL BADGES 2.4 | COMPLETE BADGE EDITION
+Viztay - English vehicle names, VISE integration, Windows port
+detection, texture improvements, installer and restoration tools.
+
+2.4 adds shared make handling, alternate labels, a vehicle inspection
+display, six texture updates and direct setup upgrades by Viztay.
+
+The editable Luau script and its label table are provided as source.
+VCRB_English.luau and Vehicles.csv are distributed under GPL-3.0.
+See Data/COPYING.txt in the player ZIP or LICENSE in the repository. This notice does not grant rights to the game, its
+assets, the separate texture data or any third-party logo or trademark.
+
+Data sources and changes
+- The original vehicle assignments come from the supplied Real Car
+  Logos edition and its vehicle list by robin00795.
+  https://github.com/robin00795/gta6-real-car-logos/blob/v1.9/docs/VEHICLES.md
+- Numeric vehicle label identifiers adapted from the GPL-3.0 data
+  tables by mkslzk. Filtered to the target catalog, deduplicated and
+  paired with English display names for this edition by Viztay.
+  https://github.com/mkslzk/gta6-real-car-names/blob/master/data/labels_extra.csv
+  https://github.com/mkslzk/gta6-real-car-names/blob/master/data/vehicles_full.tsv
+- Vehicle IDs cross-checked against DurtyFree / gta-vi-data-dumps.
+  https://github.com/DurtyFree/gta-vi-data-dumps
+- Uses the VISE 0.9.5 Game UI API by letilav0. No VISE, launcher or
+  game binaries are bundled.
+  https://github.com/letilav0/VISE/blob/v0.9.5/docs/game-ui-framework.md
+  https://github.com/DKSus17/Suspect
+
+References for port detection and VISE folder layouts
+https://github.com/letilav0/VISE/blob/main/docs/runner-integration.md
+https://github.com/letilav0/VISE/blob/main/tools/vise-manager/vise_manager/runners.py
+
+Earlier edition and texture credits follow.
+
+VICE CITY REAL BADGES 2.0
+Author of this edition - Viztay
+
+Viztay - 2.0 edition, Ford badge corrections, small mip levels,
+English data selection and reversible Windows installation tools.
+
+Real Car Logos 1.9 by robin00795 - original project, vehicle badges,
+names, source data and mod format. This independent edition is
+versioned separately from the original project.
+
+The following notices are retained for attribution. The original
+reader's MIT license applies to that component only. No rights to
+individual brand marks or third-party assets are granted here.
+
+Original mod by robin00795
+https://github.com/robin00795/gta6-real-car-logos
+
+Free fan-made mod. Not affiliated with Rockstar Games, Take-Two or
+any brand shown. Names and logos belong to their owners.
+
+Logo references include Wikimedia Commons, logos-world.net,
+1000logos.net, seeklogo.com, pngkey.com and logowik.com.
+Some logos use textures from these GTA V mods
+- 2018 Ferrari 812 Superfast by Gta5KoRn
+- 2001 Lamborghini Murcielago VT by Scrapper13
+- Dodge Challenger by tk0wnz
+- Mercedes-AMG GT63S by Rmod
+- Honda Civic Type R FK8 by Vsoreny
+- Audi RS7 by SaleeN
+- Range Rover Velar by gt@Cool + EVC
+
+A player contributed the idea and initial version of Bandaid and LMB
+support to the original project.
+
+Original project's archive reader, modified from vicerpf
+https://github.com/0x000NULL/vicerpf
+
+MIT License
+
+Copyright (c) 2026 Ethan Aldrich
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

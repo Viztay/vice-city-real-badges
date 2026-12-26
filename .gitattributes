@@ -1,0 +1,6 @@
+*.vcrb.* -text
+*.exe -text
+*.ico -text
+*.png -text
+*.luau -text
+*.bat text eol=crlf

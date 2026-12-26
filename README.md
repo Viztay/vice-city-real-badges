@@ -1,124 +1,99 @@
-# Vice City Real Badges 2.3
+# Vice City Real Badges 2.4
 
-**Multi-Port Edition by Viztay · Revision 2** · Windows · English · Offline pre-release
+**Complete Badge Edition by Viztay** · Windows · English · Offline pre-release
 
-[**Download the player ZIP (52.2 MB)**](https://github.com/Viztay/vice-city-real-badges/releases/download/v2.3.0/Vice-City-Real-Badges-2.3-Multi-Port.zip) · [Release notes](https://github.com/Viztay/vice-city-real-badges/releases/tag/v2.3.0) · [3D inspection checklist](docs/Model-Review.md) · [Texture review](docs/Vehicle-Audit.csv) · [Report an issue](https://github.com/Viztay/vice-city-real-badges/issues/new)
+[**Download the player ZIP**](https://github.com/Viztay/vice-city-real-badges/releases/download/v2.4.0/Vice-City-Real-Badges-2.4-Complete-Badge-Edition.zip) · [Release notes](https://github.com/Viztay/vice-city-real-badges/releases/tag/v2.4.0) · [Vehicle checklist](docs/Model-Review.md) · [Report a problem](https://github.com/Viztay/vice-city-real-badges/issues/new)
 
-Vice City Real Badges adds real-world vehicle emblems and English vehicle names to Grand Theft Auto VI. Install the textures once per game folder and choose which Windows ports should receive the names. A fresh installation needs no previous badge mod, separate `logos.pak` or Python.
+Vice City Real Badges adds real-world vehicle lettering, emblems and English names to Grand Theft Auto VI. The setup window lets you install textures once per game folder and English names separately for each supported Windows port. A fresh install needs no previous badge mod, separate `logos.pak` or Python.
 
-**3D verification is pending.** These 54 changes are texture edits. The game still uses its existing vehicle models. If an emblem is molded into a panel, the original shape may remain visible. [See the checks for each model](docs/Model-Review.md).
+**Testing status** · The 168 vehicle entries were reviewed offline. The mod uses the existing 3D models. Molded badges, wheel variants and the way each menu displays names still need in-game testing.
 
-## What's new in 2.3
+## Changes in 2.4
 
-**Revision 2 replaces 12 additional textures.** The new artwork covers Ford, Mustang, Chevrolet, Dodge / Ram and Tesla. All 84 image levels on those sheets changed. The [mapping table](docs/Badge-Mapping.csv) distinguishes vehicle names, family matches and manufacturer-only choices. No model-to-material link has been confirmed for these 12 textures.
+- **Manufacturer names.** 73 vehicles now carry the real make in their short English name. These vehicles share 14 original manufacturer labels. The other 95 retain separate make overrides. The catalog covers 44 real makes.
+- **Distance detail.** Rebuilt 12 small image levels across six textures for the Tesla Model S, KTM 500 EXC, Harley-Davidson Night Rod and Yamaha YZ450F. Larger levels are unchanged from 2.3 Revision 2.
+- **Vehicle inspection.** Press **Shift+F7** with the optional English script active to show the model ID, expected name and first area to inspect. Press again to hide it.
+- **Updates.** Setup can upgrade recognized installations from 2.1, 2.2 and both 2.3 releases in place. It checks the original backups and warns about possible label conflicts in other scripts.
 
-- Replaced a Lamborghini shield on a Pfister wheel texture with a Porsche crest. Removed part of the old Comet S2 lettering beside Carrera.
-- Rebuilt the clipped C in Chrysler and removed traces of the old Schyster and PMP 700 marks.
-- Cleaned up raised edges on the Mustang, F-100, Explorer Sport Trac, Tundra, Aristo, Javelin and other badges.
-
-[All 54 texture changes](docs/Texture-Changes.csv) · [Before and after](docs/Badge-comparison.png)
-
+![Windows setup with sample port entries and the shared prefix option](docs/setup.png)
 
 ## Install on a Windows PC
-
-### Before you start
-
-- Use the Xbox `1.0.2.1` game data with a compatible Windows port. This installer runs on Windows 10 or 11 with .NET Framework 4.8. It does not install on an Xbox console.
-- Allow at least 2.1 GB free on the game drive. Back up your save before trying mods. Close the game and launchers. Disable other mods that replace the same texture files or labels.
-- For English names, enable VISE 0.9.5 or a compatible later version with the Luau plugin and Game UI text overrides. Close the launcher after changing its settings. You can install textures alone by unchecking **English vehicle names**.
-
-### Step by step
-
-1. Open [Releases](https://github.com/Viztay/vice-city-real-badges/releases/tag/v2.3.0). Under **Assets**, download **`Vice-City-Real-Badges-2.3-Multi-Port.zip`**. The two automatic **Source code** downloads are intended for developers.
-2. In Windows Explorer, right-click the ZIP, select **Extract All** and use a new folder. Keep `Data`, `README.txt`, `Install.bat` and `Vice City Real Badges.exe` together. Do not start the program from the ZIP.
-3. Double-click **`Vice City Real Badges.exe`**. The optional `Install.bat` opens the same window.
-4. Under **English vehicle names**, check the port version you actually launch. For VIctory Suspect, look for **Launcher selection**. Click the row to review its path. If your port is missing, choose **Add folder** and select its VISE folder or parent library.
-5. Under **Vehicle badge textures**, choose the game folder containing `data\ttdb\vehicles`. Ports that use one game folder share the texture files. Repeat this step for each separate game copy.
-6. Click **Verify**. If it reports three original files, choose **Install** and confirm the paths. **Not installed** in the English names column is expected on a fresh setup. For an older installation, use the table below first.
-7. Wait for setup to finish, then click **Verify** again. Confirm the three **installed** files and three backups. Check the names column separately for every selected port. Keep `.vcrb-2.1-backup` in the game folder.
-8. Launch the chosen port offline. Check a vehicle name in a newly opened menu. Inspect the badges at close and medium distances. See the [3D checklist](docs/Model-Review.md) for what to look for.
-
-**Verify is read-only.** It checks file contents and backup integrity. It cannot install an update, render a car or tell you whether a wheel or body panel has a fictional badge.
-
-
-### Upgrading from 2.1, 2.2 or the first 2.3 package
-
-Check the title bar for **Revision 2**. Extract this build in a new folder. **Keep `.vcrb-2.1-backup` intact.** Version 2.3 recognizes the earlier backup format.
-
-| Texture result from Verify | Next step |
-| --- | --- |
-| 3 of 3 original files verified | Click **Install** with your preferred components selected. |
-| 2.1/2.2 textures verified **or** Earlier 2.3 textures verified | Uncheck **English vehicle names**. Leave **Vehicle badge textures** checked. Click **Restore selected**. Wait for confirmation that all three originals were restored. Select the components and ports you want, then click **Install** and **Verify**. |
-| Installed. All 3 texture files and all 3 backups verified. | The 2.3 textures are already installed. No reinstall is needed. |
-| Unexpected file or invalid backup | Stop and check the folder, build and other texture mods. Keep the backup for recovery. |
-
-An existing port may still show **Installed 2.1** or **Installed 2.2** in the English names column. Setup reuses matching scripts because the names are unchanged. To add names to another port, uncheck **Vehicle badge textures** and install on that port.
-
-*Example using test folders.*
-
-## Requirements and ports
 
 | Component | Requirements |
 | --- | --- |
 | Setup | Windows 10 or 11 with .NET Framework 4.8 |
-| Textures | Original GTA VI Xbox build `1.0.2.1` vehicle texture files and 2.1 GB free on the game drive |
-| English names | Enabled Windows VISE 0.9.5 or a compatible later build with the Luau plugin and [Game UI text overrides](https://github.com/letilav0/VISE/blob/v0.9.5/docs/game-ui-framework.md#renaming-the-games-own-words) |
+| Textures | A compatible Windows port using original GTA VI Xbox build `1.0.2.1` vehicle texture files. Allow at least 2.1 GB free on the game drive. |
+| English names | Enabled VISE 0.9.5 or a compatible later version, `plugins\vise-luau.asi` and [Game UI text overrides](https://github.com/letilav0/VISE/blob/v0.9.5/docs/game-ui-framework.md#renaming-the-games-own-words) |
+| Inspection panel | The name script and VISE functions for keyboard input, vehicle identification and the HUD |
 
-Setup searches local folders and launcher settings for VISE, the Luau plugin and version information. VIctory Suspect, VIctory, VODKA, Larp, LMB and Bandaid are examples of layouts checked during development. A detected folder does not guarantee that the port will load the script or display a particular badge. No game files, ports, VISE or replacement 3D models are included.
+The Xbox build identifies the source files used on PC. This package does not install on a console. No launcher, VISE, game archives or replacement models are included.
 
-- If a port is missing, choose **Add folder** and select the folder containing `vise_core.dll` or its parent. Check for `plugins\vise-luau.asi` and enable VISE in the launcher. Close the launcher and choose **Rescan**.
-- **Select ready** skips unknown versions and conflicts. Confirm unknown versions before choosing them manually.
-- Each selected port receives `scripts\VCRB_English.luau`. Check its `vise.log` for `English labels submitted: 413/413.` after launching. This counts full names, short names and makes. Other text mods can use some of the same slots. **Last log** reflects a previous session.
+1. Back up your save. Close the game and launchers. Disable conflicting vehicle texture or name mods.
+2. Download [`Vice-City-Real-Badges-2.4-Complete-Badge-Edition.zip`](https://github.com/Viztay/vice-city-real-badges/releases/download/v2.4.0/Vice-City-Real-Badges-2.4-Complete-Badge-Edition.zip) from the release assets. Extract the entire ZIP into a new folder. Keep `Data` beside `Vice City Real Badges.exe`.
+3. Open **Vice City Real Badges.exe** or **Install.bat**. Both open the same window.
+4. For names, check **English vehicle names** and select the port version you launch. Verify its path. On VIctory Suspect, look for **Launcher selection**. Choose the [shared prefix setting](#manufacturer-names) you prefer.
+5. For textures, check **Vehicle badge textures** and select the game folder containing `data\ttdb\vehicles`. Ports that use this folder share the textures. Repeat only for a different game copy.
+6. Click **Verify**. This only inspects the selected files. Use the table below to decide what to do next.
+7. Click **Install** to apply the selected changes. Review the paths and confirm. When setup finishes, click **Verify** again. Check all three texture files and all three backups, plus the name script on each selected port.
+8. Keep `.vcrb-2.1-backup` in the game folder, including after a 2.4 update. It contains the original files.
+9. When ready to test offline, start the chosen port and reopen the vehicle menu. Compare the badge from close up and farther away.
 
-## What the mod changes and what still needs testing
+You can install just the textures without VISE. For names only, leave **Vehicle badge textures** unchecked.
 
-The [vehicle review](docs/Vehicle-Audit.csv) covers all 168 catalog IDs. Each entry gives the English name, the original label, the artwork used for comparison and the limits of the match. The [label table](docs/Vehicles.csv) contains the numeric IDs.
+### Updating an existing installation
 
-| Evidence | Vehicles | Interpretation |
+| Verify result | Action |
+| --- | --- |
+| Three original files verified | Choose **Install** to apply the textures. |
+| Recognized 2.1, 2.2 or 2.3 textures and verified original backups | Choose **Install**, then **Verify**. No manual restore is necessary. |
+| Three installed files and three backups verified | Textures are current. Check each selected name script and use **Install** if it needs an update or a profile switch. |
+| Unrecognized file, missing backup or mixed versions | Stop. Check the game folder, build and other mods. Preserve all backups and custom scripts. |
+
+### Port detection
+
+Setup searches local folders and launcher settings for VISE. Examples of layouts checked during development include VIctory Suspect, VIctory, VODKA, Larp, LMB and Bandaid. Detection tests covered 29 simulated installations. Loading in each port still needs testing.
+
+If your port is missing, use **Add folder** to select the folder containing `vise_core.dll` or its parent. Check the Luau plugin and enable VISE in the launcher. Close the launcher and choose **Rescan**. **Select ready** skips unknown versions and conflicts. Review possible overlaps with other name scripts.
+
+## Manufacturer names
+
+The original manufacturer label is sometimes shared by vehicles assigned to different real makes. Each shared label can only have one value at a time. Version 2.4 places the correct make in each affected vehicle's name and offers two display options.
+
+| Hide shared prefixes | Display and trade-off | Expected label count in `vise.log` |
+| --- | --- | --- |
+| Checked by default | Suppresses the 14 original prefixes after the main names are accepted. A menu showing only the make can be blank. This can also affect 27 other IDs outside the catalog. | `477/477` |
+| Unchecked | Preserves those original prefixes. A menu combining make and model may display a fictional make before the real name. | `463/463` |
+
+To switch, close the game and launcher, change the checkbox and click **Install**, then **Verify**. The unchecked profile is listed as `2.4 visible`. Both profiles include the revised vehicle names. The two 1995 Dodge Ram entries share a short name. The 2500 has additional labels where the menu supports them.
+
+Check the latest session in the port's `vise.log` for `[VCRB 2.4] English labels submitted`. Counts refer to accepted text labels. If the count is low, check VISE, the Luau plugin and other name mods. Setup's last log may refer to a previous session.
+
+[All 168 assignments](docs/Manufacturers.csv) · [73 changed entries](docs/Shared-Makes.csv) · [14 shared labels and other affected IDs](docs/Make-Groups.csv)
+
+## Offline review and remaining checks
+
+The offline comparison found changes at all 1,555 image levels across 205 candidate textures for these 168 IDs. A changed texture cannot establish which model, trim or wheel uses it.
+
+| Evidence in the artwork | Vehicles | Next check |
 | --- | ---: | --- |
-| Model text | 118 | The texture sheet contains recognizable model lettering or a distinctive model decal. |
-| Shared or partial | 46 | The evidence identifies a brand or family, or several variants share the artwork. |
-| Unresolved | 4 | The artwork does not establish a reliable match for `hustler`, `mambagt`, `wymankitcar` or `youga2`. Their English names remain in the catalog. |
+| Recognizable lettering or a distinctive decal | 118 | Confirm the material is visible on the intended panel. |
+| Shared or partial evidence | 46 | Compare variants, wheel centers and relief in side light. |
+| Unresolved | 4 | Check `hustler`, `mambagt`, `wymankitcar` and `youga2` before assigning a specific badge. |
 
-The review covered 697 modified textures. The [change log](docs/Texture-Changes.csv) records 54 edited textures, including shared artwork. Of 415 levels checked on those textures, 413 changed. Texture IDs identify the file group and resource index. They do not prove which mesh uses each part of a sheet. The Maybach sheet has no confirmed match in the 168-name catalog.
+**No vehicle has been visually confirmed in a running game for this release.** The Shift+F7 display is an identification aid. It can show the last vehicle after you exit. It cannot analyze the visible emblem.
 
-### Vehicle models and badges
+[Offline test results and checksums](docs/Offline-Tests.md) · [Inspection guide](docs/Model-Review.md) · [Per-vehicle checklist](docs/Model-Checklist.csv) · [Texture evidence](docs/Vehicle-Audit.csv) · [Texture changes](docs/Texture-Changes.csv) · [Earlier badge comparisons](docs/Badge-comparison.png)
 
-The [model checklist](docs/Model-Checklist.csv) has one row per vehicle. It lists the English name, the original label, the first panels to inspect and a separate in-game result. All 168 visual results are still pending. The [earlier inventory](docs/Earlier-Model-References.csv) contains references to 868 vehicle files across 150 IDs. The other 18 IDs have no matching file reference in that inventory.
+## Restore or get help
 
-**Offline findings.** The 168 entries reference 205 distinct candidate textures. All 205 full-size images differed from the original files. The [checklist](docs/Model-Checklist.csv) records the changes at each vehicle's texture references. For the ten vehicles with dedicated badge filenames, all 100 levels of the 13 candidate textures changed. The [56 badge part references](docs/Badge-Parts.csv) still require original model data to verify their geometry.
+Close the game and launcher. Select the same folder and only the components and ports to remove. Choose **Restore selected**. This restores the original texture files for every port using that game folder and/or removes recognized scripts from the selected ports. It does not reinstall the previous mod version. Restore textures before updating the game. If setup is interrupted, keep the backup intact and follow the recovery message.
 
-The F-100 mask now follows the same lettering as its two companion sheets. Youga XL is separate from the catalog’s `youga2`. The two circular COIL designs now carry the Tesla T, but their wheel assignments are unknown. See the [revision notes](docs/Model-Review.md#revision-2-badge-mapping) before reporting a specific model. Other fictional marks may still be visible on shared textures, wheels or molded panels.
-
-Start with the ten IDs that have dedicated badge filenames, including the front doors and tailgate of the Dodge Ram (`bison`) and the front mudguard of the Harley-Davidson Road King (`sovereign107`). The [inspection guide](docs/Model-Review.md) lists all ten and explains how to check both close and distant views.
-
-The 168 names and the 3D checks are separate. On 73 catalog entries the script leaves the separate manufacturer label unchanged, so menus that use it may still show the original make. Two 1995 Ram variants share one short name. The game's language setting is unchanged.
-
-Setup tests used copies of the three texture files and 29 simulated port layouts. They covered installation, conflicts, verification, rollback and the upgrade path. The 413 labels were checked with a simulated VISE interface. **Verify** checks files and backups. It cannot inspect a rendered car.
-
-## Restore or report a problem
-
-Close the game. Select only the components and ports to remove, then click **Restore selected**. This removes matching 2.1, 2.2 or 2.3 name scripts on the selected ports. Restoring textures affects every port using that game folder. Restore them once before a game update.
-
-[Open an issue](https://github.com/Viztay/vice-city-real-badges/issues/new) with your game build, port, VISE version, vehicle ID, affected part and steps to reproduce. Include a close-up and a second view from farther away. Remove personal paths from logs.
-
-## Publish this version on GitHub
-
-These steps are for the maintainer. Players can use the ZIP linked above.
-
-1. Open the repository on `main`. Choose **Add file → Upload files**. Drag the **contents** of the prepared project folder into the upload area. Keep `Data`, `docs` and `src` as folders next to the root `README.md`, `LICENSE`, `CREDITS.txt`, `.gitattributes`, `Install.bat` and `Vice City Real Badges.exe`.
-2. Confirm that `Data` contains `Badges.vcrb.001`, `Badges.vcrb.002`, `Badges.vcrb.003` and `VCRB_English.luau`. Check the root files and click **Commit changes**. If your branch requires a pull request, merge it into `main` before tagging.
-3. Check that the README, images and model checklist open on GitHub. Under **Releases**, choose **Draft a new release**. Create the tag `v2.3.0` targeting the updated `main` only if that tag is unused. Do not move an existing published tag. For a later release, update the version and download links before tagging.
-4. Set the title to **Vice City Real Badges 2.3 — Multi-Port Edition (Revision 2)**. Paste the release notes, check the preview and attach only the complete `Vice-City-Real-Badges-2.3-Multi-Port.zip`. Keep the filename unchanged.
-5. Mark **Set as a pre-release** while in-game verification is pending. Select **Publish release** when ready. Download the attached ZIP from the release, extract it and run `Install.bat --check`. GitHub generates the source archives automatically.
-
-[Upload files on GitHub](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository) · [Manage releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
-
+[Report an issue](https://github.com/Viztay/vice-city-real-badges/issues/new) with your game build, port, VISE version, model ID, trim, wheel set and affected surface. Include close and distant screenshots from the same angle. Remove personal paths from logs. Keep game archives and saves private.
 
 ## Project files
 
-The repository stores the texture data in three parts for browser uploads. The player ZIP stores the same data in one file. Run `Install.bat --check` to check the package and setup window without installing. Developers can rebuild the Windows program with [src/Build.bat](src/Build.bat).
+The repository stores the texture data in three parts for browser uploads. The player ZIP uses a single equivalent file. Run `Install.bat --check` to check the package and setup window without installing. Developers can rebuild the Windows program with [src/Build.bat](src/Build.bat).
 
-[Port detection](src/Ports.cs) · [Setup logic](src/Setup.cs) · [Texture installer](src/Textures.cs) · [English script](Data/VCRB_English.luau) · [Credits and notices](CREDITS.txt) · [License](LICENSE)
+[Port detection](src/Ports.cs) · [Setup logic](src/Setup.cs) · [Texture installer](src/Textures.cs) · [English script](Data/VCRB_English.luau) · [Vehicle table](docs/Vehicles.csv) · [Credits and notices](CREDITS.txt) · [License](LICENSE)
 
-The English script and vehicle table are distributed under GPL-3.0. This independent fan project is for offline use. All vehicle names, logos and trademarks belong to their respective owners.
+The English script and vehicle table are distributed under GPL-3.0. This independent fan project is for offline use. Vehicle names, trademarks and logos belong to their respective owners.
