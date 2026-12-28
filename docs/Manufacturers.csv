@@ -1,0 +1,169 @@
+Vehicle ID,English name,Make,Original make,Make key,Vehicle key,Original make handling,Primary label,Primary text,Variant labels,Combined labels,3D check
+akane,Chevrolet Sonic,Chevrolet,Declasse,0x8E3131D9,0x81C17FD1616D25F4,In model name,0x8777EE43,Chevrolet Sonic,,0xE887C3B6,Base and revised geometry
+aleutian,Ford Expedition,Ford,Vapid,0xD425FE2C,0x96CED66C211414ED,Separate make override,0xFDAEBF27,Expedition,,0x1E29D964,Base and revised geometry
+allander,Toyota RAV4,Toyota,Karin,0x2283966D,0xF6A2671DB763F034,Separate make override,0xE8EE6CE3,RAV4,,0x729A76FE,Base and revised geometry
+alvinov1,Ducati Panigale V2,Ducati,Principe,0xFBCEA1B7,0x303FCE14BF767611,Separate make override,0x2D6D913B,Panigale V2,,0x37526505 0xAA04CA1B,Base geometry
+ambulance,Chevrolet Ambulance,Chevrolet,Declasse,0x8E3131D9,0x3B0670BEA7102573,In model name,0x45D56ADA,Chevrolet Ambulance,,0xA16B8DAD,Base and revised geometry
+animus,Audi RS 7,Audi,Obey,0xC1F2E09D,0xDA58F0E6EFC40711,In model name,0xB98738F8,Audi RS 7,,0x05A4A086,Base and revised geometry
+arcturus,'93 Lincoln Mark VIII,Lincoln,Dundreary,0x2C051A39,0x6CA96923A869BA29,Separate make override,0x32F45821,'93 Mark VIII,,0x61C839A8,Base and revised geometry
+asterope2,Toyota Camry,Toyota,Karin,0x2283966D,0x3E06C57806FDECD2,Separate make override,0xD3D366B1,Camry,,0xB7E993A4,Base and revised geometry
+astron,Porsche Cayenne,Porsche,Pfister,0x55176180,0x233129AD7F008CCF,Separate make override,0x258C9364,Cayenne,,0x9B2A43F1,Base and revised geometry
+baller2,Range Rover Sport,Land Rover,Gallivanter,0x928D8F43,0xAC66DA55BED1EB5F,Separate make override,0x08852855,Range Rover Sport,,0xCEB2100D,Base and revised geometry
+baller8,Range Rover,Land Rover,Gallivanter,0x928D8F43,0x40992EE4E6B8203D,Separate make override,0xCC8A305C,Range Rover,,0x8053560D 0xD4569B5A,Base and revised geometry
+banshee,Dodge Viper SRT,Dodge,Bravado,0xC33EC64C,0x4892BE1F9E76DE37,In model name,0xC1E908D2,Dodge Viper SRT,,0x91B675B1 0x93CE7A63 0xA3D5D25F 0xBDFA58ED 0xF61364C4,Base and revised geometry
+bfinjection4,'73 Volkswagen Baja Bug,Volkswagen,BF,0x555CBC21,0xE1548070616D0EAA,In model name,0x44546439,'73 Volkswagen Baja Bug,0x5C6DB91F,0x6262A91E,Base and revised geometry
+bison,Dodge Ram,Dodge,Bravado,0xC33EC64C,0x81BDC927EE9C8D03,In model name,0xFEFD644F,Dodge Ram,,0xDAFD6E67,Base and revised geometry
+bison1800,Dodge Ram 1500,Dodge,Bravado,0xC33EC64C,0x090032E09079F6FE,In model name,0x17B17BF8,Dodge Ram 1500,0xE8162FA5,0x5BD64063,Base and revised geometry
+bison3800,Dodge Ram 3500,Dodge,Bravado,0xC33EC64C,0x8F3AF4A6D6096AE5,In model name,0x50A8BEE2,Dodge Ram 3500,0x190A0949,0x002BABD1,Base and revised geometry
+bison4,'95 Dodge Ram,Dodge,Bravado,0xC33EC64C,0x6034E585C058FD02,In model name,0xAB092C04,'95 Dodge Ram,,,Base and revised geometry
+bison900,'95 Dodge Ram 2500,Dodge,Bravado,0xC33EC64C,0x9F29DF31FB88898F,In model name,0xAB092C04,'95 Dodge Ram,0x2D22FA8D,0x3AF51647,Base and revised geometry
+blast,Polaris Ranger,Polaris,Mer-Can,0x3D9CC777,0xFDA9BEA1D416F987,In model name,0x194C4397,Polaris Ranger,,0xA815AEAD,Base geometry
+blazer4,Yamaha Raptor 700,Yamaha,Nagasaki,0xACD7918C,0xF72D33977C9E3BBB,In model name,0xE5BA6858,Yamaha Raptor 700,0x909C7668,0xE417604B,Base geometry
+blista2,'85 Honda CRX,Honda,Dinka,0xF6CC87D3,0x2C2AED8CDC208C27,Separate make override,0x3DEE5EDA,'85 CRX,,0x2EF0B157,Base and revised geometry
+bobcatxl,'84 Chevrolet Silverado,Chevrolet,Declasse,0x8E3131D9,0x5003005B5D442414,In model name,0x3FC5D440,'84 Chevrolet Silverado,0xB53451E9,0x58B6BBAA,Base and revised geometry
+bogan,Dodge Stratus,Dodge,Bravado,0xC33EC64C,0xF2AE22B4FF884488,In model name,0xFF2CD77B,Dodge Stratus,,0x6D9E413B,Base and revised geometry
+buccaneer,'65 Buick Riviera,Buick,Albany,0x43F665B1,0x5E9E7A5F19DC7A1A,In model name,0xD756460C,'65 Buick Riviera,0xF58270E3,0x8B80361F,Base and revised geometry
+buffalo,'07 Dodge Charger,Dodge,Bravado,0xC33EC64C,0x4A107770FE63D53A,In model name,0xEDD516C6,'07 Dodge Charger,0x7632B9C2,0xAF6BDA09,Base and revised geometry
+buffalo6,'19 Dodge Charger Hellcat,Dodge,Bravado,0xC33EC64C,0x006FB8715D528CAE,In model name,0x36F2D2CF,'19 Dodge Charger Hellcat,0xA6818353,0x2332B10F,Base and revised geometry
+burrito,'98 Chevrolet Express,Chevrolet,Declasse,0x8E3131D9,0x6D2E53BDC0867BE1,In model name,0xAFBB2CA4,'98 Chevrolet Express,0xCDA6A1A1,0xAA84C049,Base and revised geometry
+caracara4x4,Ford F-150 Raptor,Ford,Vapid,0xD425FE2C,0x72FF33CB56CBAFCB,Separate make override,0xF3A5F200,F-150 Raptor,,0x2ADB8EA2,Base and revised geometry
+carbonizzare,Ferrari F12berlinetta,Ferrari,Grotti,0x3D60C83D,0xAB50F48174204E80,Separate make override,0x7B8AB45F,F12berlinetta,,0xB746B54D 0xBF18F3F3,Base and revised geometry
+carbonrs,Ducati 1199 Panigale,Ducati,Nagasaki,0xACD7918C,0x736D06980A834213,In model name,0x00ABB0C0,Ducati 1199 Panigale,0xA0ABD19C,0x7737E70B 0x780A94AF 0xABBF56DC 0xE45CDD23,Base geometry
+cavalcade3,Cadillac Escalade,Cadillac,Albany,0x43F665B1,0xE10EC77986103679,In model name,0xC29F8F4E,Cadillac Escalade,0x667E1AD0,0xFA954786,Base and revised geometry
+chavosxs,Honda Accord Sport,Honda,Dinka,0xF6CC87D3,0x08B52B6B0C6D8F2C,Separate make override,0x16186345,Accord Sport,,0xC089CE72,Base and revised geometry
+cheetah2,'95 Ferrari F512 M,Ferrari,Grotti,0x3D60C83D,0xA7F6AF9F0637077C,Separate make override,0x0D4E5F4D,'95 F512 M,,0x125D62D4 0x48BF8226,Base and revised geometry
+chino,'65 Lincoln Continental,Lincoln,Dundreary,0x2C051A39,0x6B51DDE796318472,Separate make override,0x14D69010,'65 Continental,,0xAE5589AF,Base and revised geometry
+cliffhanger,'72 Harley-Davidson XR750,Harley-Davidson,Western,0x705F9089,0x0664E3ECEF2012C2,In model name,0x17420102,'72 Harley-Davidson XR750,0xED00EFBA,0x7E5A811A,Base geometry
+comet7,Porsche 911,Porsche,Pfister,0x55176180,0xF061C09618DF81F2,Separate make override,0x440851D8,911,,0x832D816C,Base and revised geometry
+cometretro,'88 Porsche 911,Porsche,Pfister,0x55176180,0xD13C87879EDBAE35,Separate make override,0xC189E231,'88 911,,0xD8B94E26,Base and revised geometry
+contender,Toyota Tundra,Toyota,Karin,0x2283966D,0xDEAC79748CD8CB2C,Separate make override,0x28B67ACA,Tundra,,0x196C2053,Base and revised geometry
+coquette,Chevrolet Corvette C7,Chevrolet,Invetero,0x4FB08E27,0xEAAF21F38026627D,Separate make override,0x067BC037,Corvette C7,,0x0AD3DE5F,Base and revised geometry
+coquette2,'64 Chevrolet Corvette Sting Ray,Chevrolet,Invetero,0x4FB08E27,0xD71B36A1BD18A62C,Separate make override,0x3C4E2113,'64 Corvette Sting Ray,,0xC66A58A5,Base and revised geometry
+coquette4,Chevrolet Corvette C8,Chevrolet,Invetero,0x4FB08E27,0x96F79E5E3405B7E9,Separate make override,0x98F65A5E,Corvette C8,,0xAC03A3D8 0xAD6841A4,Base and revised geometry
+cypher,BMW M2,BMW,Übermacht,0x9F5DEAEA,0x321B763D05866BAD,Separate make override,0x68A5D1EF,M2,,0x79E49649,Base and revised geometry
+declasse500,'55 Chevrolet 3100,Chevrolet,Declasse,0x8E3131D9,0xB9B9435DF4F32CE5,In model name,0x0443B4F4,'55 Chevrolet 3100,0x742044F6,0x775B729A,Base and revised geometry
+devanity,'59 Cadillac DeVille,Cadillac,Albany,0x43F665B1,0xE0E74980BEB45423,In model name,0xFA9D4065,'59 Cadillac DeVille,0xFA83B7DA,0xB41A0090,Base and revised geometry
+deviant,'72 AMC Javelin,AMC,Schyster,0x844F38F7,0xA6476A758597B199,In model name,0x4C3FFF49,'72 AMC Javelin,0x4135760F 0x46E6CA25,0x64B018B5,Base and revised geometry
+dominator,Ford Mustang GT,Ford,Vapid,0xD425FE2C,0x01A1AE9AB2380F78,Separate make override,0x04CE68AC,Mustang GT,,0xCED624DA,Base and revised geometry
+dominator7,Ford Mustang GT SN95,Ford,Vapid,0xD425FE2C,0xC9B18CF6B7CCF553,Separate make override,0x196F9418,Mustang GT SN95,,0xAC6D0503,Base and revised geometry
+dominator9,Ford Mustang GT 5.0,Ford,Vapid,0xD425FE2C,0x72D7BF7ED381CA0C,Separate make override,0xE5B3ACA1,Mustang GT 5.0,,0x07273A7A,Base and revised geometry
+dominatorbuggy,'67 Ford Mustang Buggy,Ford,Vapid,0xD425FE2C,0x10B562DEC1E138AA,Separate make override,0xE0011FC7,'67 Mustang Buggy,,0x2D545273,Base and revised geometry
+dominatorclassic,'65 Ford Mustang,Ford,Vapid,0xD425FE2C,0x5C47104599AA0B25,Separate make override,0xE2234987,'65 Mustang,,0x232DA19A 0x2C4CD136 0x934A9470,Base and revised geometry
+dorado,Dodge Durango,Dodge,Bravado,0xC33EC64C,0x109C27150483CB0F,In model name,0xD2389392,Dodge Durango,,0x8B6CCF05,Base and revised geometry
+double,Honda CBR600RR,Honda,Dinka,0xF6CC87D3,0xBBE573F0B7DA49A8,Separate make override,0x9C669788,CBR600RR,,0x476DDB38,Base geometry
+drafter,Audi S5 Coupe,Audi,Obey,0xC1F2E09D,0x23C17EE8ED35894A,In model name,0x28EAB80F,Audi S5 Coupe,0x025F4E84,0xAE9B5D13,Base and revised geometry
+dubsta,Mercedes-AMG G 63,Mercedes-Benz,Benefactor,0xCFBB35AA,0x2E0B7176D1978A5C,Separate make override,0x462FE277,G 63,,0xA5B4D110 0xF8FC087D,Base and revised geometry
+elegy,'90 Nissan Skyline GT-R,Nissan,Annis,0x9257F5D5,0xD3A19CECE719C563,Separate make override,0x0BBA2261,'90 Skyline GT-R,,0x6C96B42C,Base and revised geometry
+emerus,McLaren Senna,McLaren,Progen,0xAD7B0D61,0x9132B1FA6B156C7C,Separate make override,0x4EE74355,Senna,,0x22D2BE42 0x667D0C36 0x95232555 0xB621BB11,Base and revised geometry
+emperor,'85 Cadillac Fleetwood,Cadillac,Albany,0x43F665B1,0x8DB3B5E206EACA67,In model name,0xD7278283,'85 Cadillac Fleetwood,0xAA3B9841,0x6E665ECF,Base and revised geometry
+enduro,'72 Honda XL350,Honda,Dinka,0xF6CC87D3,0xC63881012176A9D4,Separate make override,0x6882FA73,'72 XL350,,0x43F1D7E8,Base geometry
+esskey,Ducati Scrambler,Ducati,Principe,0xFBCEA1B7,0x87B6C9B709DD0B2F,Separate make override,0x794CB30C,Scrambler,,0x7B29426E,Base geometry
+fcr,BMW R nineT Racer,BMW,Übermacht,0x9F5DEAEA,0xC7F646CD87F9A2F4,Separate make override,0x25676EAF,R nineT Racer,,0x1AB936B5,Base geometry
+feroci,'96 Toyota Aristo,Toyota,Karin,0x2283966D,0x096412BE222F408B,Separate make override,0x3A196CEA,'96 Aristo,,0xE8CB8702,Base and revised geometry
+fr36,Infiniti G35,Infiniti,Fathom,0x377360E3,0xD8AD81C94214C243,Separate make override,0xE43C11E5,G35,,0xB06635E3,Base and revised geometry
+furia,Pininfarina Battista,Pininfarina,Piccia,0xF6776436,0x53A3F4AE497E0C3B,Separate make override,0x3944D5A0,Battista,,0x6F77D629 0xAFD6A98F 0xD3E08B82,Base and revised geometry
+futo,'85 Toyota Corolla AE86,Toyota,Karin,0x2283966D,0x4C4015FEB328AF2C,Separate make override,0x7836CE2F,'85 Corolla AE86,,0xA7795BF5,Base and revised geometry
+ganado,'70 Ford Ranchero,Ford,Vapid,0xD425FE2C,0x65A46D35B8A9CFAD,Separate make override,0xCB84DF29,'70 Ranchero,,0x4B0A8E93,Base and revised geometry
+gauntlet4,Dodge Challenger Hellcat,Dodge,Bravado,0xC33EC64C,0x1E4C5B339626C217,In model name,0x734C5E50,Dodge Challenger Hellcat,0x981CF7EA,0x3EC2313D 0x9C5545C3 0xDF04B729,Base and revised geometry
+gauntlet5,'70 Dodge Challenger,Dodge,Bravado,0xC33EC64C,0x89A0FB6C8537830E,In model name,0x817AFAAD,'70 Dodge Challenger,0xB1377CD4,0xEFB7D88F,Base and revised geometry
+granger,Chevrolet Suburban,Chevrolet,Declasse,0x8E3131D9,0x1226EFAFEE3CCE80,In model name,0x9628879C,Chevrolet Suburban,,0xAFDBAF06,Base and revised geometry
+granger3600lx,Chevrolet Suburban LTZ,Chevrolet,Declasse,0x8E3131D9,0xEAA63C6E490A96D5,In model name,0x1677CBB9,Chevrolet Suburban LTZ,0x91CBDDAA,0xDA589323,Base and revised geometry
+gresleyxt,Dodge Durango SRT 392,Dodge,Bravado,0xC33EC64C,0x879E06ECBD2569E2,In model name,0xD7C7B446,Dodge Durango SRT 392,0xFB7F4F4B,0x6C72BFB8,Base and revised geometry
+greta,Volkswagen Jetta,Volkswagen,BF,0x555CBC21,0x1A57DBC37E9F7092,In model name,0xEDB3AEBD,Volkswagen Jetta,,0x2D7AA234,Base and revised geometry
+grouse,'92 Buick Skylark,Buick,Willard,0x737DAEC2,0xD9B8ECE077B55D68,In model name,0x7EAAC5F4,'92 Buick Skylark,0x850EB5A6,0xCCB8D69C,Base and revised geometry
+growler,Porsche 718 Cayman,Porsche,Pfister,0x55176180,0x45F41128D3E3CCE2,Separate make override,0x4DC079D7,718 Cayman,,0x7AE06D5E 0xC2F208EC,Base and revised geometry
+guardiantx2,Ford F-550,Ford,Vapid,0xD425FE2C,0xA3BA78A119B73731,Separate make override,0x70CB15B3,F-550,,0x68141703,Base and revised geometry
+hellion,'95 Nissan Patrol,Nissan,Annis,0x9257F5D5,0xFDF0D712CD97F52C,Separate make override,0xEA6A047F,'95 Patrol,,0x86DA4ECE,Base and revised geometry
+hermes,'50 Mercury Eight,Mercury,Albany,0x43F665B1,0xD15B07BA93B816BD,In model name,0x00E83C17,'50 Mercury Eight,0x09F8D750,0xE2BAB2E4,Base and revised geometry
+hustler,'32 Ford Model B,Ford,Vapid,0xD425FE2C,0x2F81C06CC0A606B0,Separate make override,0x23CA25F2,'32 Model B,,0x2E82F914,Base and revised geometry
+impaler5,'95 Chevrolet Impala SS,Chevrolet,Declasse,0x8E3131D9,0xA8F68CE7E46E0D83,In model name,0xE3788BB1,'95 Chevrolet Impala SS,0x866FC728,0x24CE6D0D,Base and revised geometry
+impaler6,'80 Chevrolet Impala,Chevrolet,Declasse,0x8E3131D9,0x263BED25BE0A4AFA,In model name,0xF55D2F7A,'80 Chevrolet Impala,0x451F9125,0x13E8CB42,Base and revised geometry
+infernus2,'96 Lamborghini Diablo,Lamborghini,Pegassi,0xBC06A36A,0x541613F9417C82BA,Separate make override,0xAC33179C,'96 Diablo,,0x7D34F7FD,Base and revised geometry
+intruder,Toyota Avalon,Toyota,Karin,0x2283966D,0xF859BABFBA9680C7,Separate make override,0x34DD8AA1,Avalon,,0xB71CBC3B,Base and revised geometry
+italirsx,Ferrari SF90 Stradale,Ferrari,Grotti,0x3D60C83D,0xFC18EF4CCE88602D,Separate make override,0xBB78956A,SF90 Stradale,,0x04958E4B 0x39A13708 0xC3AF42E9,Base and revised geometry
+jubilee,Rolls-Royce Cullinan,Rolls-Royce,Buckingham,0x5E278718,0xDFEDAFE6AF0544CA,In model name,0x1B8165D3,Rolls-Royce Cullinan,,0x2A8BFA7C 0xC3644CBE,Base and revised geometry
+jugular,Jaguar XE SV Project 8,Jaguar,Ocelot,0xE70FDAE9,0x910B1F8191B0BE04,Separate make override,0xF38C4245,XE SV Project 8,,0x87881428 0xDA0BD96D,Base and revised geometry
+kamacho,Jeep Gladiator,Jeep,Canis,0xE2640AF2,0x42DC813EB4C33611,In model name,0xF8C2E0E7,Jeep Gladiator,,0xC5B0F5B4,Base and revised geometry
+landstalker2,Lincoln Navigator,Lincoln,Dundreary,0x2C051A39,0x0969E976D376E60B,Separate make override,0xCE0B9F22,Navigator,,0x01519F03,Base and revised geometry
+lasso,'90 Buick Reatta,Buick,Willard,0x737DAEC2,0xEBFC100021CE01E2,In model name,0x2A083060,'90 Buick Reatta,0x542676C6,0x04F3BBF0,Base and revised geometry
+lectro,Ducati Streetfighter,Ducati,Principe,0xFBCEA1B7,0x3E6C5CF47EB6609D,Separate make override,0x26321E67,Streetfighter,,0x0C6D2ED0,Base geometry
+lowline,Ford Taurus,Ford,Vapid,0xD425FE2C,0xE72C86983FEF4C16,Separate make override,0x57A536C6,Taurus,,0x9A21708C,Base and revised geometry
+mambagt,'64 Shelby Daytona Coupe,Shelby,Declasse,0x8E3131D9,0x7BC49229355A3150,In model name,0x63171D46,'64 Shelby Daytona Coupe,0x629D02CC 0x636B832E,0x82578848,Base and revised geometry
+manana,'77 Cadillac Eldorado,Cadillac,Albany,0x43F665B1,0x3FF96578A9E94CCE,In model name,0x81634188,'77 Cadillac Eldorado,0xE74AD09B,0xD858AB9A,Base and revised geometry
+manchez,KTM 500 EXC,KTM,Maibatsu,0x64A6746F,0x502184DCCEADEC47,In model name,0xA5325278,KTM 500 EXC,,0x13E7F8DA,Base geometry
+marshall,Ford Monster Truck,Ford,Vapid,0xD425FE2C,0x218ED6596DF2B209,Separate make override,0x49863E9C,Monster Truck,,0xEA84C752,Base and revised geometry
+meritlx,'20 Chevrolet Malibu,Chevrolet,Declasse,0x8E3131D9,0xD955DFF62D34D472,In model name,0x8A6354B8,'20 Chevrolet Malibu,0x2CE8C1E0,0x36FBBD2B,Base and revised geometry
+mesa,Jeep Wrangler,Jeep,Canis,0xE2640AF2,0xBFB1B6CF400D352A,In model name,0x36848602,Jeep Wrangler,,0x176B6781,Base and revised geometry
+minivan,Dodge Grand Caravan,Dodge,Bravado,0xC33EC64C,0xAFB9906D03F76A66,In model name,0xED7EADA4,Dodge Grand Caravan,,0xAA9D4987,Base and revised geometry
+montagne,Ford Explorer,Ford,Vapid,0xD425FE2C,0xAB8A9425D879B1C4,Separate make override,0xE1B7C320,Explorer,,0x6C2BDC21,Base and revised geometry
+montagnepu,Ford Explorer Sport Trac,Ford,Vapid,0xD425FE2C,0xF8725D4D916C3935,Separate make override,0x4E393796,Explorer Sport Trac,,0x21B14035,Base and revised geometry
+montagnexl,Ford Explorer XLT,Ford,Vapid,0xD425FE2C,0xA50F1E0137DD851F,Separate make override,0x16C43D15,Explorer XLT,,0xAB03C968,Base and revised geometry
+neon,Porsche Taycan,Porsche,Pfister,0x55176180,0xE37CF089BDAFE9F0,Separate make override,0x91CA96EE,Taycan,,0x1009F931,Base and revised geometry
+nightblade2,Harley-Davidson Night Rod,Harley-Davidson,Western,0x705F9089,0xA31EFFE428B7274C,In model name,0x4B70D427,Harley-Davidson Night Rod,,0x25405521 0x3DB8889A 0xD237D00E,Base geometry
+paragon,Bentley Continental GT,Bentley,Ascot,0x59489036,0xD97CB42A0C5CC67D,Separate make override,0xE550775B,Continental GT,,0x25B4B9EC 0x74E900D6 0x8B58BFEF 0xF9529437,Base and revised geometry
+parkland,'71 Chevrolet Caprice,Chevrolet,Declasse,0x8E3131D9,0xB0BE6E84D970FC62,In model name,0x615872F5,'71 Chevrolet Caprice,0x98653EB9,0x93172C90,Base and revised geometry
+patriot3,'92 Hummer H1,Hummer,Mammoth,0xA0BE9A09,0x4F973E5E23201EB3,In model name,0xD80F4A44,'92 Hummer H1,0xA2E8FF9E,0x62A81B50,Base and revised geometry
+penumbra,Mitsubishi Eclipse,Mitsubishi,Maibatsu,0x64A6746F,0xF213540D1A44A7F7,In model name,0xE9805550,Mitsubishi Eclipse,,0xC48E95BE,Base and revised geometry
+penumbraff,'97 Mitsubishi Eclipse GSX,Mitsubishi,Maibatsu,0x64A6746F,0xAB82B7E169E2278E,In model name,0xD3BE5F0C,'97 Mitsubishi Eclipse GSX,0x3A96D083,0x1A3D59DD,Base and revised geometry
+phoenix,'77 Pontiac Firebird Trans Am,Pontiac,Imponte,0xA449DAD3,0x7D409A35DAD5745B,Separate make override,0x831A21D5,'77 Firebird Trans Am,,0xC1154DE3,Base and revised geometry
+picador,'72 Chevrolet El Camino,Chevrolet,Declasse,0x8E3131D9,0x0BF60E4074345147,In model name,0x59E0FBF3,'72 Chevrolet El Camino,0x3D3FA7D9,0x44FC364E,Base and revised geometry
+pmp700,Chrysler 300C,Chrysler,Schyster,0x844F38F7,0x3907B800D6180FB1,In model name,0x20FE4623,Chrysler 300C,0x55CA9055,0x0A79F3CC,Base and revised geometry
+primo,Cadillac Seville,Cadillac,Albany,0x43F665B1,0x334A71C4C0F2E29E,In model name,0xBB6B404F,Cadillac Seville,,0x8006F112,Base and revised geometry
+ragno,Vespa Primavera,Vespa,Taci,0x9E9CFC9D,0x5CC62112F58B4E42,Separate make override,0x8A7C7AC3,Primavera,,0x2949D15F,Base geometry
+raiden,Tesla Model S,Tesla,Coil,0x705B85BD,0xF2126B1FE8E6E83C,Separate make override,0xA4D99B7D,Model S,,0xB5284392,Base and revised geometry
+rancher,'86 Chevrolet K10,Chevrolet,Declasse,0x8E3131D9,0xFDC2384703533C75,In model name,0x52DB01E0,'86 Chevrolet K10,0xD44CF553,0x382D92B7,Base and revised geometry
+rebel,'84 Toyota Hilux,Toyota,Karin,0x2283966D,0xE6D023B848F1A02C,Separate make override,0xB802DD46,'84 Hilux,,0x543E4719,Base and revised geometry
+reblagts,BMW X5,BMW,Übermacht,0x9F5DEAEA,0x98DF87F7F6F8963D,Separate make override,0xD77E5276,X5,,0x653FCCA9,Base and revised geometry
+reclaimer,Ford F-150,Ford,Vapid,0xD425FE2C,0x2C53994D504CB073,Separate make override,0x39DD8BB8,F-150,,0x315B509A,Base and revised geometry
+reclaimerclassic,'70 Ford F-100,Ford,Vapid,0xD425FE2C,0x272CFEA2B47C0A26,Separate make override,0xB9AB1496,'70 F-100,,0x4894D561,Base and revised geometry
+riata,Ford Bronco,Ford,Vapid,0xD425FE2C,0x1798B68C10F9C5D6,Separate make override,0xA4A4E453,Bronco,,0x02E02C1D,Base and revised geometry
+riataclassic,'70 Ford Bronco,Ford,Vapid,0xD425FE2C,0xFD9FB6022CD2E727,Separate make override,0x457926D1,'70 Bronco,,0x38B0FA0D,Base and revised geometry
+ruiner,'82 Pontiac Firebird,Pontiac,Imponte,0xA449DAD3,0xFD7543F31248CA3A,Separate make override,0xF26CEFF9,'82 Firebird,,0x55216069,Base and revised geometry
+rumpo,Ford E-350 Van,Ford,Vapid,0xD425FE2C,0xF1F7FF01F23FE089,Separate make override,0x4543B74D,E-350 Van,,0xB0985881,Base and revised geometry
+sanchez,Yamaha YZ450F,Yamaha,Maibatsu,0x64A6746F,0x10D323D555AC74DB,In model name,0x2EF89E46,Yamaha YZ450F,,0x78E22BB0 0x98952249 0xDA77110C,Base geometry
+sandking_4dr,Ford F-250 Crew Cab,Ford,Vapid,0xD425FE2C,0x5414B212485DF7C9,Separate make override,0xDDC0337E,F-250 Crew Cab,,0x22050CBA,Base and revised geometry
+sandkingxt,Ford F-250,Ford,Vapid,0xD425FE2C,0x0BC314DB3E5FF14F,Separate make override,0x5255A737,F-250,,0x68BE683D,Base and revised geometry
+schafter3,Mercedes-AMG E 63 S,Mercedes-Benz,Benefactor,0xCFBB35AA,0x503D4B6178ED53FF,Separate make override,0xA774B5A6,E 63 S,,0xBBA84B85,Base and revised geometry
+schafters,Mercedes-AMG E 63,Mercedes-Benz,Benefactor,0xCFBB35AA,0xFC18BB001EEEAB2F,Separate make override,0xCFF986EB,E 63,,0x182983EA,Base and revised geometry
+sentinelclassic2,'85 BMW 3 Series,BMW,Übermacht,0x9F5DEAEA,0x4956E53AFB9AE09A,Separate make override,0xFC878C91,'85 3 Series,,0xCA01C28C,Base and revised geometry
+sfb1000,Suzuki GSX-R1000,Suzuki,Nagasaki,0xACD7918C,0x074C429DDE950BC5,In model name,0x4E4EFE36,Suzuki GSX-R1000,0x0881C14E,0x5D28091B 0xDB32E778,Base geometry
+shifter,Ford LCF,Ford,Vapid,0xD425FE2C,0x72B512241F9BB986,Separate make override,0xAE679517,LCF,,0x42910C28,Base and revised geometry
+shuttle,Ford Transit,Ford,Vapid,0xD425FE2C,0xC38702A78B32861B,Separate make override,0x875550CE,Transit,,0x60BBFFAF,Base and revised geometry
+slamvan,'56 Ford F-100,Ford,Vapid,0xD425FE2C,0xC5101D817A676095,Separate make override,0x2B7F9DE3,'56 F-100,,0xFDE424E7,Base and revised geometry
+sovereign107,Harley-Davidson Road King,Harley-Davidson,Western,0x705F9089,0x9E726DFFC8D22DEC,In model name,0x0AAA8B43,Harley-Davidson Road King,0xF703A778,0x0794A2F3,Base geometry
+speedo,Ford E-350,Ford,Vapid,0xD425FE2C,0xFBE64412FD712CE6,Separate make override,0xCFB3870C,E-350,,0x7FCE9F46,Base and revised geometry
+spritz,Mercedes-Benz Sprinter,Mercedes-Benz,Benefactor,0xCFBB35AA,0xCECE28CC3ED61D3E,Separate make override,0x5F1CDE43,Sprinter,,0x8E1E525F,Base and revised geometry
+stallion,'68 Oldsmobile Cutlass 442,Oldsmobile,Classique,0x75D5817E,0x48AE8B3AD2BCF538,Separate make override,0xA6A7128A,'68 Cutlass 442,,0xFEF27923,Base and revised geometry
+stanier,'98 Ford Crown Victoria,Ford,Vapid,0xD425FE2C,0x72373068D9E0599E,Separate make override,0xA7EDE74D,'98 Crown Victoria,,0x26A8DD4E,Base and revised geometry
+stanier55,'55 Ford Fairlane,Ford,Vapid,0xD425FE2C,0xE5735C4129014981,Separate make override,0x2BD3B846,'55 Fairlane,,0x44196C58,Base and revised geometry
+stanierg2,Ford Crown Victoria,Ford,Vapid,0xD425FE2C,0xBF0A70C52349C98F,Separate make override,0x33F2DEA5,Crown Victoria,,0xAB74FB7E,Base and revised geometry
+sugoi,Honda Civic Type R,Honda,Dinka,0xF6CC87D3,0x370BE17E0B6B7ED5,Separate make override,0x3ADB9758,Civic Type R,,0x0F6B1440,Base and revised geometry
+sultan,Lexus IS 300,Lexus,Emperor,0xA5EA3D46,0x17E47FD641C94862,Separate make override,0x39DA2754,IS 300,,0xC49DDACD,Base and revised geometry
+sungrazer,'61 Mercury Comet,Mercury,Sirius,0x60BC6183,0x4491DD0C59FF2889,Separate make override,0xCC891FEB,'61 Comet,,0x63B8805A,Base and revised geometry
+tailgater2,Audi S3,Audi,Obey,0xC1F2E09D,0x973E6181F0D879DD,In model name,0xB5D306A4,Audi S3,0x5D8D764D,0x6AB23E6C,Base and revised geometry
+tempesta,Lamborghini Huracán,Lamborghini,Pegassi,0xBC06A36A,0xC5DFEB180225A12A,Separate make override,0x1044926F,Huracán,,0x0D9F285D 0x360A3663 0xA440C8FC,Base and revised geometry
+thrax,Bugatti Divo,Bugatti,Truffade,0x388872FF,0x98616824B640027A,Separate make override,0x3E3D1F59,Divo,,0x7A60A59D 0x8C81A736 0x8D8D4E37 0x91AA392F 0xDF9D1E88,Base and revised geometry
+tiptruck,Chevrolet Kodiak,Chevrolet,Declasse,0x8E3131D9,0x81641535832FBD74,In model name,0x02E19879,Chevrolet Kodiak,,0x6A4449A6,Base and revised geometry
+toros,Lamborghini Urus,Lamborghini,Pegassi,0xBC06A36A,0xA01897A6CC17886A,Separate make override,0xBA5334AC,Urus,,0x1AF56593 0xC1D11AFE,Base and revised geometry
+transgressor,'67 Mercury Cougar,Mercury,Sirius,0x60BC6183,0x72439F02BA1A9AC3,Separate make override,0x31FF82BB,'67 Cougar,,0xCA3AACE3,Base and revised geometry
+tulip,'72 Chevrolet Chevelle,Chevrolet,Declasse,0x8E3131D9,0x3D45E1E69EC09232,In model name,0x56D42971,'72 Chevrolet Chevelle,0xFF93B502,0xF66762D6,Base and revised geometry
+tulip2,'78 Chevrolet Malibu,Chevrolet,Declasse,0x8E3131D9,0x606B327520962239,In model name,0x1004EDA4,'78 Chevrolet Malibu,0x69F6929E,0xE69BAC05,Base and revised geometry
+vamos,'74 Chevrolet Nova,Chevrolet,Declasse,0x8E3131D9,0x4D2A4F546914F0A4,In model name,0xFD128DFD,'74 Chevrolet Nova,,0x8EA76150,Base and revised geometry
+vectre,Lexus RC F,Lexus,Emperor,0xA5EA3D46,0xCAD62DB35E82D608,Separate make override,0xA42FC3A5,RC F,,0xCE9276A1,Base and revised geometry
+verus,Honda FourTrax,Honda,Dinka,0xF6CC87D3,0x4B82320CC5293143,Separate make override,0x11CBC051,FourTrax,,0xB4AE0285,Base geometry
+vigero3,Chevrolet Camaro SS Convertible,Chevrolet,Declasse,0x8E3131D9,0x30034415462A23E1,In model name,0x1635C007,Chevrolet Camaro SS Convertible,,0x24B34D8D,Base and revised geometry
+vitello,Lamborghini Aventador,Lamborghini,Pegassi,0xBC06A36A,0xB6D4DCD1E5ACCBE0,Separate make override,0x78529595,Aventador,,0x1A9460CE 0x1F12C572 0xE9BFB74A 0xE9CA2331,Base and revised geometry
+vivanite,Toyota Sienna,Toyota,Karin,0x2283966D,0xBCAF15C845737BDD,Separate make override,0xAE2CC02A,Sienna,,0x75254F68,Base and revised geometry
+vstr,Cadillac CTS-V,Cadillac,Albany,0x43F665B1,0xFD47A5EC186F2E11,In model name,0x56CDEE7D,Cadillac CTS-V,,0xF3575FF2,Base and revised geometry
+walton,'81 Chevrolet S-10,Chevrolet,Declasse,0x8E3131D9,0xB74B3DC9EF39491E,In model name,0x62D848C4,'81 Chevrolet S-10,0x3EEB5437,0xA5124652,Base and revised geometry
+willard,Buick Regal,Buick,Willard,0x737DAEC2,0xB30F87FE30CA5AC0,In model name,0xFE77EAE6,Buick Regal,,0x6520B92A,Base and revised geometry
+windsor2,Rolls-Royce Dawn,Rolls-Royce,Buckingham,0x5E278718,0xE35F4C932B2E9C3F,In model name,0x8CF5CAE1,Rolls-Royce Dawn,0x5BAB7D3F,0x2C42E1C5 0x569FB1C7 0x64BBF62F,Base and revised geometry
+woodland,'85 Chrysler Town & Country,Chrysler,Schyster,0x844F38F7,0x78BDE0055076A5DE,In model name,0xDCBE2E3F,'85 Chrysler Town & Country,0xA4C91100,0x00EFB3CE,Base and revised geometry
+wymankitcar,Kellison J4,Kellison,Reynolds,0x700921DC,0x4D7D198C1208432D,Separate make override,0x070DA056,J4,,0x2AA01198 0x581BC633,Base geometry
+xls,Mercedes-Benz GLS,Mercedes-Benz,Benefactor,0xCFBB35AA,0x4BAA0F622BBAB2AD,Separate make override,0x47BBCF2E,GLS,,0x03D78E1A,Base and revised geometry
+yosemite,'67 Chevrolet C10,Chevrolet,Declasse,0x8E3131D9,0x3A3B70BC9FAEDEE9,In model name,0x6F946279,'67 Chevrolet C10,0x07935274,0xC35FE33B,Base and revised geometry
+yosemite1500,Chevrolet Silverado 1500,Chevrolet,Declasse,0x8E3131D9,0x896C98E9E590C2EB,In model name,0x8EF5E388,Chevrolet Silverado 1500,0x0284BF88 0xB3B4BC71,0x39765D5C 0xB304CC86,Base and revised geometry
+youga2,'74 Ford Econoline,Ford,Bravado,0xC33EC64C,0x9694FFEC76339500,In model name,0x3D29CD2B,'74 Ford Econoline,0x7A64F672,0xA28F5649,Base and revised geometry
+zion2,BMW M6,BMW,Übermacht,0x9F5DEAEA,0x460AE9E4BC7992D1,Separate make override,0xB8E2AE18,M6,,0x30B83C28,Base and revised geometry
+zombieb,Harley-Davidson Street Bob,Harley-Davidson,Western,0x705F9089,0xABC6A0AF403D7B74,In model name,0xDE05FB87,Harley-Davidson Street Bob,0x4AA25307,0x4567AB75 0xF1E183E3 0xF8B250DA,Base geometry
+zorrusso,Italdesign Zerouno,Italdesign,Granforma,0x60D20B39,0xE2DB600C92AC9F01,Separate make override,0xD757D97D,Zerouno,,0x4F90B50D,Base and revised geometry

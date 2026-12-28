@@ -1,0 +1,169 @@
+Vehicle ID,English name,Class,Inspect,high triangles,high project file,high candidate maps,medium triangles,medium project file,medium candidate maps,low triangles,low project file,low candidate maps,high edited triangles,Offline review,Finding,In-game verification
+akane,Chevrolet Sonic,cars_compact,"Grille, trunk, fenders, wheel centers and steering wheel",132430,yes,0-232,72750,yes,0-232,2900,stock,0-232,184923,Base and revised geometry,,Pending
+aleutian,Ford Expedition,cars_suv,"Grille, side doors, rear doors or tailgate and wheels",181238,yes,0-420 / 0-8,99680,yes,0-420 / 0-8,2585,stock,0-420 / 0-8,257974,Base and revised geometry,,Pending
+allander,Toyota RAV4,cars_suv,"Grille, side doors, rear doors or tailgate and wheels",180356,yes,0-206,98131,yes,0-206,2853,stock,,240519,Base and revised geometry,,Pending
+alvinov1,Ducati Panigale V2,motorbikes,"Tank, fairings, fenders, wheel centers and rear",106515,stock,,34470,stock,,2258,stock,,,Base geometry,,Pending
+ambulance,Chevrolet Ambulance,ambulance,"Grille, trunk, fenders, wheel centers and steering wheel",179258,yes,0-165 / 0-718,79397,yes,0-165 / 0-718,3361,stock,,265485,Base and revised geometry,,Pending
+animus,Audi RS 7,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",148580,yes,0-163 / 0-42,82244,yes,0-163 / 0-42,2363,stock,,215652,Base and revised geometry,,Pending
+arcturus,'93 Lincoln Mark VIII,cars_coupe,Check variants of hood,143907,yes,0-177 / 0-292,80603,yes,0-177 / 0-292,2048,stock,,195704,Base and revised geometry,,Pending
+asterope2,Toyota Camry,cars_sedan,Check variants of hood,172457,yes,0-164,98973,yes,0-164,2321,stock,,215080,Base and revised geometry,,Pending
+astron,Porsche Cayenne,cars_suv,"Check variants of hood, spoiler",173293,yes,0-629 / 0-726,93664,yes,0-629 / 0-726,2293,stock,,238199,Base and revised geometry,,Pending
+baller2,Range Rover Sport,cars_suv,Check variants of hood,152809,yes,0-473 / 0-577,82659,yes,0-473 / 0-577,2819,stock,,203217,Base and revised geometry,,Pending
+baller8,Range Rover,cars_suv,Check variants of hood,178532,yes,0-153 / 0-61,77755,yes,0-153 / 0-61,2608,stock,,230162,Base and revised geometry,,Pending
+banshee,Dodge Viper SRT,cars_sport,Check variants of hood,136160,yes,0-24 / 0-531,74697,yes,0-24 / 0-531,2151,stock,,193021,Base and revised geometry,,Pending
+bfinjection4,'73 Volkswagen Baja Bug,cars_off-road,"Grille, side doors, rear doors or tailgate and wheels",138580,yes,0-415,76695,yes,0-415,2639,stock,,231879,Base and revised geometry,,Pending
+bison,Dodge Ram,cars_pickup,"Both front doors, tailgate",120028,yes,0-20 / 0-442 / 0-542 / 0-650 / 0-767,65569,yes,0-20 / 0-442 / 0-542 / 0-650 / 0-767,3531,stock,0-20 / 0-442 / 0-542 / 0-650,151398,Base and revised geometry,3 dedicated low-detail emblem files rebuilt to match the closer views.,Pending
+bison1800,Dodge Ram 1500,cars_pickup,Hood and both front doors,136526,yes,0-440 / 0-442 / 0-542,59903,yes,0-440 / 0-442 / 0-542,2227,stock,0-442,185251,Base and revised geometry,3 dedicated low-detail emblem files rebuilt to match the closer views.,Pending
+bison3800,Dodge Ram 3500,cars_pickup,Check variants of rear panel,140808,yes,0-442,81692,yes,0-442,3091,stock,,218634,Base and revised geometry,,Pending
+bison4,'95 Dodge Ram,cars_off-road,"Grille, side doors, rear doors or tailgate and wheels",101382,yes,0-157 / 0-593,55620,yes,0-157 / 0-593,2925,stock,0-157 / 0-593,197547,Base and revised geometry,,Pending
+bison900,'95 Dodge Ram 2500,cars_pickup,"Grille, side doors, rear doors or tailgate and wheels",104438,yes,0-390,56985,yes,0-390,2632,stock,0-390,149476,Base and revised geometry,,Pending
+blast,Polaris Ranger,quads,"Hood, side panels, cargo bed and steering wheel",108650,stock,0-336,59744,stock,0-336,3441,stock,,,Base geometry,The roll cage and cargo box identify a side-by-side. Updated both maps and the English name to Polaris Ranger.,Pending
+blazer4,Yamaha Raptor 700,quads,"Front rack, side panels, wheels and rear body",83776,stock,,27668,stock,,2952,stock,,,Base geometry,,Pending
+blista2,'85 Honda CRX,cars_compact,"Grille, trunk, fenders, wheel centers and steering wheel",137895,yes,0-150 / 0-543,77047,yes,0-150 / 0-543,2211,stock,,187571,Base and revised geometry,,Pending
+bobcatxl,'84 Chevrolet Silverado,cars_pickup,"Grille, side doors, rear doors or tailgate and wheels",109524,yes,0-354,59188,yes,0-354,2677,stock,,181872,Base and revised geometry,,Pending
+bogan,Dodge Stratus,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",148297,yes,0-10 / 0-642,81868,yes,0-10 / 0-642,2484,stock,,198947,Base and revised geometry,,Pending
+buccaneer,'65 Buick Riviera,cars_muscle,"Check variants of hood, rear panel",116766,yes,0-258 / 0-586,69404,yes,0-258 / 0-586,2654,stock,,167713,Base and revised geometry,,Pending
+buffalo,'07 Dodge Charger,cars_sedan,Check variants of hood,146888,yes,0-168 / 0-361,81274,yes,0-168 / 0-361,2299,stock,,191060,Base and revised geometry,,Pending
+buffalo6,'19 Dodge Charger Hellcat,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",165002,yes,0-156,69968,yes,0-156,2312,stock,,207582,Base and revised geometry,,Pending
+burrito,'98 Chevrolet Express,vans,Driver-side rear door and both front fenders,142892,yes,0-466 / 0-97,63496,yes,0-466 / 0-97,2408,stock,,186936,Base and revised geometry,,Pending
+caracara4x4,Ford F-150 Raptor,cars_pickup,Check variants of rear panel,134116,yes,0-365 / 0-461,73381,yes,0-365 / 0-461,3102,stock,,195874,Base and revised geometry,,Pending
+carbonizzare,Ferrari F12berlinetta,cars_sport,"Grille, trunk, fenders, wheel centers and steering wheel",171722,yes,0-372 / 0-560 / 0-72,93421,yes,0-372 / 0-560 / 0-72,2357,stock,0-560 / 0-72,238903,Base and revised geometry,,Pending
+carbonrs,Ducati 1199 Panigale,motorbikes,"Tank, fairings, fenders, wheel centers and rear",84667,stock,,28280,stock,,2407,stock,,,Base geometry,,Pending
+cavalcade3,Cadillac Escalade,cars_suv,"Grille, side doors, rear doors or tailgate and wheels",165386,yes,0-228 / 0-233 / 0-240,91759,yes,0-228 / 0-233 / 0-240,2728,stock,,223769,Base and revised geometry,,Pending
+chavosxs,Honda Accord Sport,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",156768,yes,0-267,86947,yes,0-267,2632,stock,,219814,Base and revised geometry,,Pending
+cheetah2,'95 Ferrari F512 M,cars_sport-classic,"Grille, trunk, fenders, wheel centers and steering wheel",173806,yes,0-142 / 0-307,95697,yes,0-142 / 0-307,2498,stock,,236774,Base and revised geometry,,Pending
+chino,'65 Lincoln Continental,cars_muscle,"Check variants of hood, rear panel, roof",118896,yes,0-426,64558,yes,0-426,2135,stock,,183218,Base and revised geometry,,Pending
+cliffhanger,'72 Harley-Davidson XR750,motorbikes,"Tank, fairings, fenders, wheel centers and rear",89394,stock,0-635,27236,stock,0-635,1827,stock,,,Base geometry,,Pending
+comet7,Porsche 911,cars_sport,Check variants of hood,165072,yes,0-267 / 0-293 / 0-601 / 0-772,93441,yes,0-267 / 0-293 / 0-601 / 0-772,3209,stock,,225268,Base and revised geometry,,Pending
+cometretro,'88 Porsche 911,cars_sport,"Check variants of hood, rear panel",135486,yes,0-293 / 0-601,74107,yes,0-293 / 0-601,2398,stock,0-293 / 0-601,200014,Base and revised geometry,,Pending
+contender,Toyota Tundra,cars_pickup,"Grille, side doors, rear doors or tailgate and wheels",145105,yes,0-380 / 0-485,85967,yes,0-380 / 0-485,3704,stock,,189980,Base and revised geometry,,Pending
+coquette,Chevrolet Corvette C7,cars_sport,"Grille, trunk, fenders, wheel centers and steering wheel",158165,yes,0-264 / 0-759,88031,yes,0-264 / 0-759,2118,stock,,234029,Base and revised geometry,,Pending
+coquette2,'64 Chevrolet Corvette Sting Ray,cars_sport-classic,Check variants of roof,127112,yes,0-202 / 0-286,70765,yes,0-202 / 0-286,2260,stock,0-202 / 0-286,220242,Base and revised geometry,,Pending
+coquette4,Chevrolet Corvette C8,cars_sport,"Grille, trunk, fenders, wheel centers and steering wheel",134158,yes,0-264 / 0-759,71976,yes,0-264 / 0-759,2800,stock,,204757,Base and revised geometry,,Pending
+cypher,BMW M2,cars_coupe,"Grille, trunk, fenders, wheel centers and steering wheel",140472,yes,0-465 / 0-719,78099,yes,0-465 / 0-719,2295,stock,0-465 / 0-719,200250,Base and revised geometry,,Pending
+declasse500,'55 Chevrolet 3100,cars_pickup,"Check variants of hood, fenders",107786,yes,0-14 / 0-87,57354,yes,0-14 / 0-87,2065,stock,,164795,Base and revised geometry,,Pending
+devanity,'59 Cadillac DeVille,cars_classic,Check variants of rear panel,150741,yes,0-212 / 0-46 / 0-535,87282,yes,0-46,2573,stock,,216402,Base and revised geometry,,Pending
+deviant,'72 AMC Javelin,cars_muscle,Check variants of rear panel,150604,yes,0-618,85359,yes,0-618,2212,stock,,201770,Base and revised geometry,,Pending
+dominator,Ford Mustang GT,cars_muscle,Check variants of hood,128248,yes,0-393,61420,yes,0-393,2409,stock,,192978,Base and revised geometry,,Pending
+dominator7,Ford Mustang GT SN95,cars_coupe,Check variants of hood,116460,yes,0-647 / 0-696 / 0-733,64856,yes,0-647 / 0-696 / 0-733,2066,stock,,179042,Base and revised geometry,,Pending
+dominator9,Ford Mustang GT 5.0,cars_muscle,Check variants of hood,206420,yes,0-393,113962,yes,0-393,4830,stock,,270332,Base and revised geometry,,Pending
+dominatorbuggy,'67 Ford Mustang Buggy,cars_off-road,Check variants of hood,138024,yes,,76824,yes,,2482,stock,,234997,Base and revised geometry,,Pending
+dominatorclassic,'65 Ford Mustang,cars_muscle,Check variants of hood,149777,yes,,81721,yes,,2339,stock,,231728,Base and revised geometry,,Pending
+dorado,Dodge Durango,cars_suv,Check variants of hood,172480,yes,0-173 / 0-66,97267,yes,0-173 / 0-66,2965,stock,0-173 / 0-66,214244,Base and revised geometry,,Pending
+double,Honda CBR600RR,motorbikes,"Tank, fairings, fenders, wheel centers and rear",94176,stock,,40664,stock,,1840,stock,,,Base geometry,,Pending
+drafter,Audi S5 Coupe,cars_coupe,"Grille, trunk, fenders, wheel centers and steering wheel",145830,yes,0-163 / 0-42,79145,yes,0-163 / 0-42,2386,stock,,190993,Base and revised geometry,,Pending
+dubsta,Mercedes-AMG G 63,cars_suv,"Check variants of hood, fenders, grille and bumper, spare wheel",170567,yes,0-101 / 0-4,94952,yes,0-101 / 0-4,2817,stock,,239852,Base and revised geometry,,Pending
+elegy,'90 Nissan Skyline GT-R,cars_sport,Check variants of hood,149094,yes,0-289 / 0-511 / 0-551,100991,yes,0-289 / 0-511 / 0-551,2104,stock,,208399,Base and revised geometry,,Pending
+emerus,McLaren Senna,cars_hyper,"Grille, trunk, fenders, wheel centers and steering wheel",169454,yes,0-501 / 0-748,96823,yes,0-501 / 0-748,2581,stock,,241044,Base and revised geometry,,Pending
+emperor,'85 Cadillac Fleetwood,cars_sedan,Check variants of rear panel,143080,yes,0-496 / 0-692,75998,yes,0-496 / 0-692,2273,stock,,255965,Base and revised geometry,,Pending
+enduro,'72 Honda XL350,motorbikes,"Tank, fairings, fenders, wheel centers and rear",89309,stock,0-497,33311,stock,0-497,1357,stock,,,Base geometry,,Pending
+esskey,Ducati Scrambler,motorbikes,"Tank, fairings, fenders, wheel centers and rear",130064,stock,0-296 / 0-689,40593,stock,0-296 / 0-689,2470,stock,,,Base geometry,,Pending
+fcr,BMW R nineT Racer,motorbikes,"Tank, fairings, fenders, wheel centers and rear",111213,stock,0-719,34832,stock,0-719,2198,stock,,,Base geometry,,Pending
+feroci,'96 Toyota Aristo,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",158004,yes,0-485 / 0-755,86699,yes,0-485 / 0-755,2814,stock,,203024,Base and revised geometry,,Pending
+fr36,Infiniti G35,cars_coupe,"Grille, trunk, fenders, wheel centers and steering wheel",164679,yes,0-127 / 0-666,90363,yes,0-127 / 0-666,1929,stock,,213546,Base and revised geometry,,Pending
+furia,Pininfarina Battista,cars_super,"Grille, trunk, fenders, wheel centers and steering wheel",137508,yes,0-479 / 0-667,76649,yes,0-479 / 0-667,2587,stock,0-479 / 0-667,203404,Base and revised geometry,,Pending
+futo,'85 Toyota Corolla AE86,cars_coupe,Check variants of rear panel,128766,yes,0-544,77452,yes,0-544,2386,stock,,168302,Base and revised geometry,,Pending
+ganado,'70 Ford Ranchero,cars_pickup,"Check variants of fenders, rear panel",132689,yes,0-39,57318,yes,0-39,2156,stock,,203773,Base and revised geometry,,Pending
+gauntlet4,Dodge Challenger Hellcat,cars_muscle,Check variants of hood,152884,yes,0-179 / 0-606,70482,yes,0-179 / 0-606,2075,stock,,208794,Base and revised geometry,,Pending
+gauntlet5,'70 Dodge Challenger,cars_muscle,"Check variants of hood, fenders",140901,yes,0-108 / 0-366,76563,yes,0-108 / 0-366,2154,stock,,200012,Base and revised geometry,,Pending
+granger,Chevrolet Suburban,cars_suv,Tailgate and both front doors,163484,yes,0-28 / 0-32,69673,yes,0-28 / 0-32,2514,stock,,205834,Base and revised geometry,3 dedicated low-detail emblem files rebuilt to match the closer views.,Pending
+granger3600lx,Chevrolet Suburban LTZ,cars_suv,"Grille, side doors, rear doors or tailgate and wheels",159531,yes,0-7,89092,yes,0-7,2609,stock,,205153,Base and revised geometry,,Pending
+gresleyxt,Dodge Durango SRT 392,cars_suv,"Grille, side doors, rear doors or tailgate and wheels",175568,yes,0-183 / 0-437 / 0-471 / 0-646,96019,yes,0-183 / 0-437 / 0-471,2360,stock,,229872,Base and revised geometry,,Pending
+greta,Volkswagen Jetta,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",146820,yes,0-300 / 0-546,79316,yes,0-300 / 0-546,2361,stock,,206244,Base and revised geometry,,Pending
+grouse,'92 Buick Skylark,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",132097,yes,0-271 / 0-728,69962,yes,0-271 / 0-728,2540,stock,,195085,Base and revised geometry,,Pending
+growler,Porsche 718 Cayman,cars_sport,Check variants of hood,129175,yes,0-229 / 0-384,69953,yes,0-229 / 0-384,2346,stock,0-229 / 0-384,193115,Base and revised geometry,,Pending
+guardiantx2,Ford F-550,trucks,"Grille, trunk, fenders, wheel centers and steering wheel",158484,yes,0-445 / 0-607,87990,yes,0-445 / 0-607,3553,stock,0-445 / 0-607,177967,Base and revised geometry,,Pending
+hellion,'95 Nissan Patrol,cars_suv,"Grille, side doors, rear doors or tailgate and wheels",150550,yes,0-216,83998,yes,0-216,2530,stock,,223885,Base and revised geometry,,Pending
+hermes,'50 Mercury Eight,cars_custom,Trunk and both front fenders,141284,yes,0-682 / 0-77,81967,yes,0-682 / 0-77,2448,stock,0-682 / 0-77,189211,Base and revised geometry,3 dedicated low-detail emblem files rebuilt to match the closer views.,Pending
+hustler,'32 Ford Model B,cars_custom,"Grille, hood sides and rear deck",126053,yes,0-608,71522,yes,0-608,4236,stock,,173130,Base and revised geometry,Ford oval relief on 0-608 is shared with the Stanier. Retained it and corrected the earlier 0-44 attribution.,Pending
+impaler5,'95 Chevrolet Impala SS,cars_sedan,"Check variants of hood, rear panel",169892,yes,0-469,94029,yes,0-469,3103,stock,0-469,249564,Base and revised geometry,,Pending
+impaler6,'80 Chevrolet Impala,cars_classic,Check variants of rear panel,190223,yes,0-53,102683,yes,0-53,2506,stock,,269866,Base and revised geometry,,Pending
+infernus2,'96 Lamborghini Diablo,cars_sport-classic,Check variants of hood,170482,yes,0-340 / 0-521 / 0-556,93305,yes,0-340 / 0-521 / 0-556,2924,stock,0-340 / 0-521 / 0-556,256663,Base and revised geometry,,Pending
+intruder,Toyota Avalon,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",180938,yes,0-367 / 0-47 / 0-703,99620,yes,0-703,2386,stock,,224241,Base and revised geometry,,Pending
+italirsx,Ferrari SF90 Stradale,cars_sport,Check variants of hood,158890,yes,0-180 / 0-316 / 0-737,88701,yes,0-180 / 0-316 / 0-737,2561,stock,0-316 / 0-737,230069,Base and revised geometry,,Pending
+jubilee,Rolls-Royce Cullinan,cars_luxury,"Grille, trunk, fenders, wheel centers and steering wheel",155780,yes,0-214 / 0-320 / 0-626,85836,yes,0-214 / 0-320 / 0-626,2739,stock,,217896,Base and revised geometry,,Pending
+jugular,Jaguar XE SV Project 8,cars_sport,"Grille, trunk, fenders, wheel centers and steering wheel",155155,yes,0-186 / 0-405 / 0-69,87759,yes,0-186 / 0-405 / 0-69,2923,stock,,216493,Base and revised geometry,,Pending
+kamacho,Jeep Gladiator,cars_pickup,"Grille, side doors, rear doors or tailgate and wheels",134459,yes,0-105 / 0-388,74685,yes,0-105 / 0-388,4007,stock,,194151,Base and revised geometry,,Pending
+landstalker2,Lincoln Navigator,cars_suv,"Grille, side doors, rear doors or tailgate and wheels",153700,yes,0-27 / 0-704,75789,yes,0-27 / 0-704,2677,stock,,196004,Base and revised geometry,,Pending
+lasso,'90 Buick Reatta,cars_sport-classic,Check variants of hood,147081,yes,0-626 / 0-738,79727,yes,0-626 / 0-738,2500,stock,,186973,Base and revised geometry,,Pending
+lectro,Ducati Streetfighter,motorbikes,"Tank, fairings, fenders, wheel centers and rear",119387,stock,0-5,37977,stock,,1746,stock,,,Base geometry,,Pending
+lowline,Ford Taurus,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",157451,yes,0-203 / 0-235,79369,yes,0-203 / 0-235,2496,stock,0-203 / 0-235,218492,Base and revised geometry,,Pending
+mambagt,'64 Shelby Daytona Coupe,cars_sport-classic,"Nose, fender script and tail panel",161259,yes,0-358 / 0-364,91830,yes,0-358 / 0-364,5750,stock,0-358 / 0-364,209209,Base and revised geometry,Shelby Daytona Coupe body. Preserved Cobra and Daytona artwork on the shared sheet. Renamed the VISE and Studio labels.,Pending
+manana,'77 Cadillac Eldorado,cars_classic,Check variants of roof,132420,yes,0-452 / 0-525,74109,yes,0-452 / 0-525,2270,stock,,196647,Base and revised geometry,,Pending
+manchez,KTM 500 EXC,motorbikes,"Tank, fairings, fenders, wheel centers and rear",95780,stock,,31514,stock,,2039,stock,,,Base geometry,,Pending
+marshall,Ford Monster Truck,cars_off-road,Check variants of rear panel,147582,yes,0-234 / 0-710,81710,yes,0-234 / 0-710,5389,stock,,246049,Base and revised geometry,,Pending
+meritlx,'20 Chevrolet Malibu,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",159746,yes,0-554,86264,yes,0-554,2757,stock,,217675,Base and revised geometry,,Pending
+mesa,Jeep Wrangler,cars_off-road,"Grille, side doors, rear doors or tailgate and wheels",149270,yes,0-197 / 0-33 / 0-687,85888,yes,0-197 / 0-33 / 0-687,3014,stock,,272860,Base and revised geometry,,Pending
+minivan,Dodge Grand Caravan,vans,"Grille, side doors, rear doors or tailgate and wheels",175016,yes,0-407 / 0-62,97031,yes,0-407 / 0-62,2609,stock,0-407 / 0-62,214913,Base and revised geometry,,Pending
+montagne,Ford Explorer,cars_suv,Check variants of hood,154513,yes,0-276 / 0-701,91764,yes,0-276 / 0-701,2398,stock,0-276 / 0-701,211002,Base and revised geometry,,Pending
+montagnepu,Ford Explorer Sport Trac,cars_pickup,Check variants of rear panel,138755,yes,0-190 / 0-585,75310,yes,0-190 / 0-585,5453,stock,,184374,Base and revised geometry,,Pending
+montagnexl,Ford Explorer XLT,cars_suv,"Grille, side doors, rear doors or tailgate and wheels",150238,yes,0-534 / 0-617,85560,yes,0-534 / 0-617,3018,stock,0-534 / 0-617,199330,Base and revised geometry,,Pending
+neon,Porsche Taycan,cars_sport,Check variants of hood,158590,yes,0-151 / 0-2 / 0-356,86981,yes,0-151 / 0-2 / 0-356,2414,stock,,226035,Base and revised geometry,,Pending
+nightblade2,Harley-Davidson Night Rod,motorbikes,"Tank, fairings, fenders, wheel centers and rear",92030,stock,0-279 / 0-50 / 0-59 / 0-735,35386,stock,0-279 / 0-50 / 0-59 / 0-735,1598,stock,,,Base geometry,,Pending
+paragon,Bentley Continental GT,cars_luxury,Check variants of hood,159109,yes,0-376 / 0-736,89186,yes,0-376 / 0-736,2364,stock,,265503,Base and revised geometry,,Pending
+parkland,'71 Chevrolet Caprice,cars_classic,"Check variants of hood, rear panel",148070,yes,0-439 / 0-634,79419,yes,0-439 / 0-634,2514,stock,,202950,Base and revised geometry,,Pending
+patriot3,'92 Hummer H1,military,"Grille, trunk, fenders, wheel centers and steering wheel",217957,yes,0-513,119815,yes,0-513,3032,stock,,317755,Base and revised geometry,,Pending
+penumbra,Mitsubishi Eclipse,cars_coupe,"Grille, trunk, fenders, wheel centers and steering wheel",135795,yes,0-139 / 0-595,74080,yes,0-139 / 0-595,2405,stock,0-139 / 0-595,185340,Base and revised geometry,,Pending
+penumbraff,'97 Mitsubishi Eclipse GSX,cars_coupe,"Grille, trunk, fenders, wheel centers and steering wheel",146879,yes,0-43 / 0-619,81142,yes,0-43 / 0-619,2248,stock,0-43 / 0-619,195096,Base and revised geometry,,Pending
+phoenix,'77 Pontiac Firebird Trans Am,cars_muscle,Check variants of grille and bumper,126106,yes,0-502 / 0-676,68988,yes,0-502 / 0-676,2366,stock,,177871,Base and revised geometry,,Pending
+picador,'72 Chevrolet El Camino,cars_pickup,Tailgate and both front fenders,114036,yes,0-262,64587,yes,0-262,2444,stock,,160975,Base and revised geometry,3 dedicated low-detail emblem files rebuilt to match the closer views.,Pending
+pmp700,Chrysler 300C,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",162409,yes,0-52 / 0-526,93234,yes,0-52 / 0-526,2533,stock,0-52 / 0-526,217193,Base and revised geometry,,Pending
+primo,Cadillac Seville,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",143224,yes,0-369 / 0-38,77981,yes,0-369 / 0-38,2238,stock,,215692,Base and revised geometry,,Pending
+ragno,Vespa Primavera,motorbikes,"Tank, fairings, fenders, wheel centers and rear",83929,stock,0-693,26210,stock,0-693,1566,stock,,,Base geometry,,Pending
+raiden,Tesla Model S,cars_electric,"Grille, trunk, fenders, wheel centers and steering wheel",133563,yes,0-299 / 0-754,72850,yes,0-299 / 0-754,2576,stock,,179589,Base and revised geometry,,Pending
+rancher,'86 Chevrolet K10,cars_pickup,Tailgate and both front fenders,118399,yes,0-261 / 0-436 / 0-449,68733,yes,0-261 / 0-436 / 0-449,2655,stock,,178796,Base and revised geometry,3 dedicated low-detail emblem files rebuilt to match the closer views.,Pending
+rebel,'84 Toyota Hilux,cars_pickup,Both front fenders,108193,yes,0-57,59717,yes,0-57,2996,stock,,166662,Base and revised geometry,2 dedicated low-detail emblem files rebuilt to match the closer views.,Pending
+reblagts,BMW X5,cars_suv,Check variants of hood,161982,yes,0-465 / 0-719,90344,yes,0-465 / 0-719,2921,stock,0-465 / 0-719,210586,Base and revised geometry,,Pending
+reclaimer,Ford F-150,cars_pickup,Check variants of rear panel,148220,yes,0-203 / 0-235,82722,yes,0-203 / 0-235,2355,stock,0-203 / 0-235,190985,Base and revised geometry,,Pending
+reclaimerclassic,'70 Ford F-100,cars_pickup,Check variants of rear panel,120345,yes,0-588 / 0-771,65191,yes,0-588 / 0-771,2673,stock,,208779,Base and revised geometry,,Pending
+riata,Ford Bronco,cars_pickup,"Grille, side doors, rear doors or tailgate and wheels",143955,yes,0-549 / 0-668,79061,yes,0-549 / 0-668,2718,stock,0-549,202019,Base and revised geometry,,Pending
+riataclassic,'70 Ford Bronco,cars_pickup,"Grille, side doors, rear doors or tailgate and wheels",114036,yes,0-244 / 0-44,64304,yes,0-244 / 0-44,2080,stock,,191927,Base and revised geometry,,Pending
+ruiner,'82 Pontiac Firebird,cars_muscle,Check variants of hood,134570,yes,0-451 / 0-85,75879,yes,0-451 / 0-85,2251,stock,,187739,Base and revised geometry,,Pending
+rumpo,Ford E-350 Van,vans,"Grille, side doors, rear doors or tailgate and wheels",147916,yes,0-346 / 0-48 / 0-56,84061,yes,0-346 / 0-48 / 0-56,2381,stock,0-48 / 0-56,222163,Base and revised geometry,,Pending
+sanchez,Yamaha YZ450F,motorbikes,"Tank, fairings, fenders, wheel centers and rear",84157,stock,,33526,stock,,1297,stock,,,Base geometry,,Pending
+sandking_4dr,Ford F-250 Crew Cab,cars_pickup,Check variants of rear panel,163680,yes,0-339 / 0-553 / 0-573,90134,yes,0-339 / 0-553 / 0-573,3379,stock,,218148,Base and revised geometry,,Pending
+sandkingxt,Ford F-250,cars_pickup,Check variants of rear panel,140944,yes,0-60 / 0-670,78712,yes,0-60 / 0-670,4244,stock,0-670,242315,Base and revised geometry,,Pending
+schafter3,Mercedes-AMG E 63 S,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",152915,yes,0-101 / 0-4,82723,yes,0-101 / 0-4,2426,stock,,210019,Base and revised geometry,,Pending
+schafters,Mercedes-AMG E 63,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",157127,yes,0-101 / 0-4,86856,yes,0-101 / 0-4,2455,stock,,212249,Base and revised geometry,,Pending
+sentinelclassic2,'85 BMW 3 Series,cars_classic,"Check variants of hood, rear panel",151382,yes,0-149 / 0-685 / 0-724,67546,yes,0-149 / 0-685 / 0-724,2322,stock,0-149 / 0-685,189148,Base and revised geometry,,Pending
+sfb1000,Suzuki GSX-R1000,motorbikes,"Tank, fairings, fenders, wheel centers and rear",105860,stock,,38333,stock,,2597,stock,,,Base geometry,,Pending
+shifter,Ford LCF,vans,Both rear doors,140845,yes,0-203 / 0-235,78072,yes,0-203 / 0-235,2974,stock,,185717,Base and revised geometry,2 dedicated low-detail emblem files rebuilt to match the closer views.,Pending
+shuttle,Ford Transit,bus,"Grille, side doors, rear doors or tailgate and wheels",123832,yes,0-103 / 0-112,67370,yes,0-103 / 0-112,3144,stock,,179189,Base and revised geometry,,Pending
+slamvan,'56 Ford F-100,cars_custom,Check variants of hood,101404,yes,0-335 / 0-592 / 0-743,57286,yes,0-335 / 0-592 / 0-743,2752,stock,0-335 / 0-743,144118,Base and revised geometry,,Pending
+sovereign107,Harley-Davidson Road King,motorbikes,Front mudguard,93370,stock,0-50,49359,stock,0-50,2033,stock,,,Base geometry,,Pending
+speedo,Ford E-350,vans,"Grille, side doors, rear doors or tailgate and wheels",143466,yes,0-145 / 0-86,86443,yes,0-145 / 0-86,2454,stock,0-145 / 0-86,193209,Base and revised geometry,,Pending
+spritz,Mercedes-Benz Sprinter,vans,"Grille, side doors, rear doors or tailgate and wheels",157636,yes,0-101 / 0-4,98363,yes,0-101 / 0-4,2589,stock,,248693,Base and revised geometry,,Pending
+stallion,'68 Oldsmobile Cutlass 442,cars_muscle,"Check variants of hood, fenders, rear panel, roof",132480,yes,0-118 / 0-611,71611,yes,0-118 / 0-611,2142,stock,,184723,Base and revised geometry,,Pending
+stanier,'98 Ford Crown Victoria,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",141490,yes,0-235 / 0-608,82029,yes,0-235 / 0-608,2290,stock,0-235 / 0-608,241041,Base and revised geometry,,Pending
+stanier55,'55 Ford Fairlane,cars_classic,"Check variants of hood, fenders, rear panel",144665,yes,0-259 / 0-445 / 0-481 / 0-662,80576,yes,0-445 / 0-662,2240,stock,,221326,Base and revised geometry,,Pending
+stanierg2,Ford Crown Victoria,cars_sedan,Check variants of hood,137142,yes,0-203 / 0-235,62653,yes,0-203 / 0-235,2196,stock,0-203 / 0-235,232881,Base and revised geometry,,Pending
+sugoi,Honda Civic Type R,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",173342,yes,0-219 / 0-579,95749,yes,0-219 / 0-579,2494,stock,0-219 / 0-579,210402,Base and revised geometry,,Pending
+sultan,Lexus IS 300,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",165488,yes,0-401 / 0-643,90002,yes,0-401 / 0-643,3062,stock,0-401 / 0-643,225636,Base and revised geometry,,Pending
+sungrazer,'61 Mercury Comet,cars_classic,"Check variants of hood, fenders",134782,yes,0-270 / 0-698,75482,yes,0-270 / 0-698,2321,stock,,199804,Base and revised geometry,,Pending
+tailgater2,Audi S3,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",144167,yes,0-113 / 0-158 / 0-359 / 0-417 / 0-599,77122,yes,0-113 / 0-359 / 0-599,2371,stock,,208363,Base and revised geometry,,Pending
+tempesta,Lamborghini Huracán,cars_super,Check variants of hood,128554,yes,0-392 / 0-627,68578,yes,0-392 / 0-627,2209,stock,,189888,Base and revised geometry,,Pending
+thrax,Bugatti Divo,cars_hyper,"Grille, trunk, fenders, wheel centers and steering wheel",154535,yes,0-475 / 0-518 / 0-591,82600,yes,0-475 / 0-518 / 0-591,2757,stock,,246202,Base and revised geometry,,Pending
+tiptruck,Chevrolet Kodiak,trucks,"Grille, trunk, fenders, wheel centers and steering wheel",152802,yes,0-590 / 0-699,82409,yes,0-590 / 0-699,3383,stock,,237654,Base and revised geometry,,Pending
+toros,Lamborghini Urus,cars_suv,"Grille, side doors, rear doors or tailgate and wheels",172337,yes,0-350 / 0-422 / 0-54 / 0-722,93427,yes,0-422 / 0-722,2620,stock,0-422 / 0-722,236213,Base and revised geometry,,Pending
+transgressor,'67 Mercury Cougar,cars_muscle,"Check variants of hood, rear panel",128391,yes,0-456 / 0-520,69321,yes,0-456 / 0-520,1917,stock,,192348,Base and revised geometry,,Pending
+tulip,'72 Chevrolet Chevelle,cars_muscle,"Grille, trunk, fenders, wheel centers and steering wheel",134357,yes,0-578 / 0-769,73512,yes,0-578 / 0-769,2358,stock,,180575,Base and revised geometry,,Pending
+tulip2,'78 Chevrolet Malibu,cars_muscle,Check variants of rear panel,147244,yes,0-396 / 0-98,84251,yes,0-396 / 0-98,2398,stock,,215425,Base and revised geometry,,Pending
+vamos,'74 Chevrolet Nova,cars_muscle,"Check variants of hood, fenders, rear panel",126178,yes,0-160 / 0-615,71898,yes,0-160 / 0-615,2391,stock,,235107,Base and revised geometry,,Pending
+vectre,Lexus RC F,cars_coupe,"Grille, trunk, fenders, wheel centers and steering wheel",146995,yes,0-152 / 0-587,80683,yes,0-152 / 0-587,2348,stock,,208294,Base and revised geometry,,Pending
+verus,Honda FourTrax,quads,"Front rack, side panels, wheels and rear body",114934,stock,0-497,37554,stock,0-497,2571,stock,,,Base geometry,,Pending
+vigero3,Chevrolet Camaro SS Convertible,cars_convertible,Check variants of hood,188684,yes,0-238 / 0-429,104723,yes,0-238 / 0-429,2713,stock,,259238,Base and revised geometry,,Pending
+vitello,Lamborghini Aventador,cars_super,"Grille, trunk, fenders, wheel centers and steering wheel",140348,yes,0-610 / 0-627,79572,yes,0-610 / 0-627,2272,stock,,211343,Base and revised geometry,,Pending
+vivanite,Toyota Sienna,vans,"Grille, side doors, rear doors or tailgate and wheels",188938,yes,0-57,105205,yes,0-57,2789,stock,0-57,243578,Base and revised geometry,,Pending
+vstr,Cadillac CTS-V,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",175122,yes,0-433 / 0-649,96210,yes,0-433 / 0-649,3210,stock,,247745,Base and revised geometry,,Pending
+walton,'81 Chevrolet S-10,cars_pickup,"Grille, side doors, rear doors or tailgate and wheels",122417,yes,0-166 / 0-768,70558,yes,0-166 / 0-768,2885,stock,,156172,Base and revised geometry,,Pending
+willard,Buick Regal,cars_sedan,"Grille, trunk, fenders, wheel centers and steering wheel",154786,yes,0-371 / 0-626,86461,yes,0-371 / 0-626,2531,stock,,198103,Base and revised geometry,,Pending
+windsor2,Rolls-Royce Dawn,cars_luxury,"Grille, trunk, fenders, wheel centers and steering wheel",182378,yes,0-214 / 0-320 / 0-626,101011,yes,0-214 / 0-320 / 0-626,2882,stock,,233731,Base and revised geometry,,Pending
+woodland,'85 Chrysler Town & Country,cars_classic,"Grille, trunk, fenders, wheel centers and steering wheel",146660,yes,0-600,79238,yes,0-600,1990,stock,,234731,Base and revised geometry,,Pending
+wymankitcar,Kellison J4,cars_sport-classic,"Front and rear monogram, side trim and wheel centers",136931,stock,0-602,78074,stock,0-602,1981,stock,,,Base geometry,"Replaced the Reynolds R on 0-602 with a custom J4 monogram at eight resolutions. This is a design choice, not a verified factory crest.",Pending
+xls,Mercedes-Benz GLS,cars_suv,"Grille, side doors, rear doors or tailgate and wheels",168894,yes,0-101 / 0-4,96182,yes,0-101 / 0-4,2608,stock,,229483,Base and revised geometry,,Pending
+yosemite,'67 Chevrolet C10,cars_pickup,Check variants of hood,134370,yes,0-308 / 0-570 / 0-582,72925,yes,0-308 / 0-570 / 0-582,2410,stock,,205078,Base and revised geometry,,Pending
+yosemite1500,Chevrolet Silverado 1500,cars_pickup,"Grille, side doors, rear doors or tailgate and wheels",128980,yes,0-304 / 0-92,76932,yes,0-304 / 0-92,2557,stock,,183928,Base and revised geometry,,Pending
+youga2,'74 Ford Econoline,vans,"Rear door lettering, grille and side badges",141534,yes,0-99,84831,yes,0-99,2402,yes,0-99,288048,Base and revised geometry,The Studio project removes raised BRAVADO lettering on the detailed rear doors and redirects eight Dodge relief references to neutral 0-99. Youga XL retains Dodge.,Pending
+zion2,BMW M6,cars_convertible,Check variants of hood,165642,yes,0-465 / 0-719,91924,yes,0-465 / 0-719,2461,stock,,207731,Base and revised geometry,,Pending
+zombieb,Harley-Davidson Street Bob,motorbikes,"Tank, fairings, fenders, wheel centers and rear",73070,stock,0-381 / 0-488,26810,stock,0-381 / 0-488,2077,stock,,,Base geometry,,Pending
+zorrusso,Italdesign Zerouno,cars_hyper,Check variants of hood,172367,yes,0-141 / 0-758,97909,yes,0-141 / 0-758,4011,stock,0-141 / 0-758,240819,Base and revised geometry,,Pending

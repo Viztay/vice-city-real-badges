@@ -1,0 +1,91 @@
+Vehicle ID,English name,File reference,Detail,Action,Previous triangles,Final triangles,Reopened,In-game test
+bison1800,Dodge Ram 1500,bison1800_bonnet_badge_hi.zft,high,Existing project edit,6286,6286,Yes,Pending
+bison1800,Dodge Ram 1500,bison1800_bonnet_badge_mid.zft,medium,Existing project edit,6286,6286,Yes,Pending
+bison1800,Dodge Ram 1500,bison1800_bonnet_badge.zft,low,Rebuilt for distance,228,840,Yes,Pending
+bison1800,Dodge Ram 1500,bison1800_door_dside_f_badge_hi.zft,high,Existing project edit,1480,1480,Yes,Pending
+bison1800,Dodge Ram 1500,bison1800_door_dside_f_badge_mid.zft,medium,Existing project edit,1480,1480,Yes,Pending
+bison1800,Dodge Ram 1500,bison1800_door_dside_f_badge.zft,low,Rebuilt for distance,98,420,Yes,Pending
+bison1800,Dodge Ram 1500,bison1800_door_pside_f_badge_hi.zft,high,Existing project edit,1498,1498,Yes,Pending
+bison1800,Dodge Ram 1500,bison1800_door_pside_f_badge_mid.zft,medium,Existing project edit,1498,1498,Yes,Pending
+bison1800,Dodge Ram 1500,bison1800_door_pside_f_badge.zft,low,Rebuilt for distance,97,420,Yes,Pending
+bison,Dodge Ram,bison_door_dside_f_badge_hi.zdr,high,Existing project edit,664,664,Yes,Pending
+bison,Dodge Ram,bison_door_dside_f_badge_mid.zdr,medium,Existing project edit,154,154,Yes,Pending
+bison,Dodge Ram,bison_door_dside_f_badge.zdr,low,Rebuilt for distance,97,154,Yes,Pending
+bison,Dodge Ram,bison_door_pside_f_badge_hi.zdr,high,Existing project edit,664,664,Yes,Pending
+bison,Dodge Ram,bison_door_pside_f_badge_mid.zdr,medium,Existing project edit,154,154,Yes,Pending
+bison,Dodge Ram,bison_door_pside_f_badge.zdr,low,Rebuilt for distance,98,154,Yes,Pending
+bison,Dodge Ram,bison_pickup_bootmesh_badge_hi.zdr,high,Existing project edit,748,748,Yes,Pending
+bison,Dodge Ram,bison_pickup_bootmesh_badge_mid.zdr,medium,Existing project edit,148,148,Yes,Pending
+bison,Dodge Ram,bison_pickup_bootmesh_badge.zdr,low,Rebuilt for distance,42,148,Yes,Pending
+blast,Polaris Ranger,blast_bonnet_mesh_badge_hi.zdr,high,Base part with texture reference,18,18,Yes,Pending
+blast,Polaris Ranger,blast_bonnet_mesh_badge_mid.zdr,medium,Base part with texture reference,18,18,Yes,Pending
+blast,Polaris Ranger,blast_bonnet_mesh_badge.zdr,low,Base part with texture reference,18,18,Yes,Pending
+burrito,'98 Chevrolet Express,burrito_door_dside_r_badge_hi.zft,high,Existing project edit,4357,4357,Yes,Pending
+burrito,'98 Chevrolet Express,burrito_door_dside_r_badge_mid.zft,medium,Existing project edit,1606,1606,Yes,Pending
+burrito,'98 Chevrolet Express,burrito_door_dside_r_badge.zft,low,Existing project edit,1606,1606,Yes,Pending
+burrito,'98 Chevrolet Express,burrito_wing_lf_badge_hi.zft,high,Existing project edit,4357,4357,Yes,Pending
+burrito,'98 Chevrolet Express,burrito_wing_lf_badge_mid.zft,medium,Existing project edit,1606,1606,Yes,Pending
+burrito,'98 Chevrolet Express,burrito_wing_lf_badge.zft,low,Existing project edit,1613,1613,Yes,Pending
+burrito,'98 Chevrolet Express,burrito_wing_rf_badge_hi.zft,high,Existing project edit,4357,4357,Yes,Pending
+burrito,'98 Chevrolet Express,burrito_wing_rf_badge_mid.zft,medium,Existing project edit,1606,1606,Yes,Pending
+burrito,'98 Chevrolet Express,burrito_wing_rf_badge.zft,low,Existing project edit,1629,1629,Yes,Pending
+fcr,BMW R nineT Racer,fcr_bodyshell_badge_hi.zdr,high,Base part with texture reference,88,88,Yes,Pending
+fcr,BMW R nineT Racer,fcr_bodyshell_badge_mid.zdr,medium,Base part with texture reference,42,42,Yes,Pending
+fcr,BMW R nineT Racer,fcr_bodyshell_badge.zdr,low,Base part with texture reference,42,42,Yes,Pending
+fcr,BMW R nineT Racer,fcr_fuel_tank_badge_hi.zdr,high,Base part with texture reference,176,176,Yes,Pending
+fcr,BMW R nineT Racer,fcr_fuel_tank_badge_mid.zdr,medium,Base part with texture reference,56,56,Yes,Pending
+fcr,BMW R nineT Racer,fcr_fuel_tank_badge.zdr,low,Base part with texture reference,41,41,Yes,Pending
+granger,Chevrolet Suburban,granger_boot_badge_hi.zdr,high,Existing project edit,2702,2702,Yes,Pending
+granger,Chevrolet Suburban,granger_boot_badge_mid.zdr,medium,Existing project edit,629,629,Yes,Pending
+granger,Chevrolet Suburban,granger_boot_badge.zdr,low,Rebuilt for distance,154,629,Yes,Pending
+granger,Chevrolet Suburban,granger_door_dside_f_badge_hi.zdr,high,Existing project edit,2930,2930,Yes,Pending
+granger,Chevrolet Suburban,granger_door_dside_f_badge_mid.zdr,medium,Existing project edit,638,638,Yes,Pending
+granger,Chevrolet Suburban,granger_door_dside_f_badge.zdr,low,Rebuilt for distance,154,638,Yes,Pending
+granger,Chevrolet Suburban,granger_door_pside_f_badge_hi.zdr,high,Existing project edit,2930,2930,Yes,Pending
+granger,Chevrolet Suburban,granger_door_pside_f_badge_mid.zdr,medium,Existing project edit,638,638,Yes,Pending
+granger,Chevrolet Suburban,granger_door_pside_f_badge.zdr,low,Rebuilt for distance,154,638,Yes,Pending
+hermes,'50 Mercury Eight,hermes_boot_badge_hi.zft,high,Existing project edit,2991,2991,Yes,Pending
+hermes,'50 Mercury Eight,hermes_boot_badge_mid.zft,medium,Existing project edit,2991,2991,Yes,Pending
+hermes,'50 Mercury Eight,hermes_boot_badge.zft,low,Rebuilt for distance,113,419,Yes,Pending
+hermes,'50 Mercury Eight,hermes_wing_lf_badge_hi.zft,high,Existing project edit,2943,2943,Yes,Pending
+hermes,'50 Mercury Eight,hermes_wing_lf_badge_mid.zft,medium,Existing project edit,2943,2943,Yes,Pending
+hermes,'50 Mercury Eight,hermes_wing_lf_badge.zft,low,Rebuilt for distance,154,420,Yes,Pending
+hermes,'50 Mercury Eight,hermes_wing_rf_badge_hi.zft,high,Existing project edit,2943,2943,Yes,Pending
+hermes,'50 Mercury Eight,hermes_wing_rf_badge_mid.zft,medium,Existing project edit,2943,2943,Yes,Pending
+hermes,'50 Mercury Eight,hermes_wing_rf_badge.zft,low,Rebuilt for distance,154,420,Yes,Pending
+picador,'72 Chevrolet El Camino,picador_bootmesh_badge_hi.zdr,high,Existing project edit,1485,1485,Yes,Pending
+picador,'72 Chevrolet El Camino,picador_bootmesh_badge_mid.zdr,medium,Existing project edit,405,405,Yes,Pending
+picador,'72 Chevrolet El Camino,picador_bootmesh_badge.zdr,low,Rebuilt for distance,501,405,Yes,Pending
+picador,'72 Chevrolet El Camino,picador_wing_lf_badge_hi.zdr,high,Existing project edit,5451,5451,Yes,Pending
+picador,'72 Chevrolet El Camino,picador_wing_lf_badge_mid.zdr,medium,Existing project edit,957,957,Yes,Pending
+picador,'72 Chevrolet El Camino,picador_wing_lf_badge.zdr,low,Rebuilt for distance,358,957,Yes,Pending
+picador,'72 Chevrolet El Camino,picador_wing_rf_badge_hi.zdr,high,Existing project edit,5451,5451,Yes,Pending
+picador,'72 Chevrolet El Camino,picador_wing_rf_badge_mid.zdr,medium,Existing project edit,957,957,Yes,Pending
+picador,'72 Chevrolet El Camino,picador_wing_rf_badge.zdr,low,Rebuilt for distance,362,957,Yes,Pending
+rancher,'86 Chevrolet K10,rancher_boot_badge_hi.zft,high,Existing project edit,2920,2920,Yes,Pending
+rancher,'86 Chevrolet K10,rancher_boot_badge_mid.zft,medium,Existing project edit,2920,2920,Yes,Pending
+rancher,'86 Chevrolet K10,rancher_boot_badge.zft,low,Rebuilt for distance,127,420,Yes,Pending
+rancher,'86 Chevrolet K10,rancher_wing_lf_badge_hi.zft,high,Existing project edit,7591,7591,Yes,Pending
+rancher,'86 Chevrolet K10,rancher_wing_lf_badge_mid.zft,medium,Existing project edit,7591,7591,Yes,Pending
+rancher,'86 Chevrolet K10,rancher_wing_lf_badge.zft,low,Rebuilt for distance,247,1149,Yes,Pending
+rancher,'86 Chevrolet K10,rancher_wing_rf_badge_hi.zft,high,Existing project edit,7590,7590,Yes,Pending
+rancher,'86 Chevrolet K10,rancher_wing_rf_badge_mid.zft,medium,Existing project edit,7590,7590,Yes,Pending
+rancher,'86 Chevrolet K10,rancher_wing_rf_badge.zft,low,Rebuilt for distance,245,1149,Yes,Pending
+rebel,'84 Toyota Hilux,rebel_wing_lf_badge_hi.zft,high,Existing project edit,7505,7505,Yes,Pending
+rebel,'84 Toyota Hilux,rebel_wing_lf_badge_mid.zft,medium,Existing project edit,7503,7503,Yes,Pending
+rebel,'84 Toyota Hilux,rebel_wing_lf_badge.zft,low,Rebuilt for distance,266,921,Yes,Pending
+rebel,'84 Toyota Hilux,rebel_wing_rf_badge_hi.zft,high,Existing project edit,7503,7503,Yes,Pending
+rebel,'84 Toyota Hilux,rebel_wing_rf_badge_mid.zft,medium,Existing project edit,7505,7505,Yes,Pending
+rebel,'84 Toyota Hilux,rebel_wing_rf_badge.zft,low,Rebuilt for distance,268,921,Yes,Pending
+shifter,Ford LCF,shifter_door_dside_r_badge_hi.zdr,high,Existing project edit,1278,1278,Yes,Pending
+shifter,Ford LCF,shifter_door_dside_r_badge_mid.zdr,medium,Existing project edit,168,168,Yes,Pending
+shifter,Ford LCF,shifter_door_dside_r_badge.zdr,low,Rebuilt for distance,143,168,Yes,Pending
+shifter,Ford LCF,shifter_door_pside_r_badge_hi.zdr,high,Existing project edit,4841,4841,Yes,Pending
+shifter,Ford LCF,shifter_door_pside_r_badge_mid.zdr,medium,Existing project edit,666,666,Yes,Pending
+shifter,Ford LCF,shifter_door_pside_r_badge.zdr,low,Rebuilt for distance,77,666,Yes,Pending
+sovereign107,Harley-Davidson Road King,sovereign107_fuel_tank_badge_hi.zft,high,Base part with texture reference,476,476,Yes,Pending
+sovereign107,Harley-Davidson Road King,sovereign107_fuel_tank_badge_mid.zft,medium,Base part with texture reference,151,151,Yes,Pending
+sovereign107,Harley-Davidson Road King,sovereign107_fuel_tank_badge.zft,low,Base part with texture reference,41,41,Yes,Pending
+sovereign107,Harley-Davidson Road King,sovereign107_mudguard_f_badge_hi.zdr,high,Existing project edit,2780,2780,Yes,Pending
+sovereign107,Harley-Davidson Road King,sovereign107_mudguard_f_badge_mid.zdr,medium,Existing project edit,1262,1262,Yes,Pending
+sovereign107,Harley-Davidson Road King,sovereign107_mudguard_f_badge.zdr,low,Existing project edit,1262,1262,Yes,Pending

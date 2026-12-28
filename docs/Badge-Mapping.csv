@@ -1,0 +1,14 @@
+Texture ID,Resource ID,Candidate vehicle or family,Replacement,Map,Evidence level,Reason,3D material binding,In-game test
+0-725,0xF150FA276D9E1176,reclaimerclassic,Ford F-100,Mask,High artwork match,Same original layout as 0-588. F-150 artwork is separate.,Not established,Pending
+0-352,0x7B53068448480FB7,riata / riataclassic,Ford,Color and alpha,Family only,Riata appears on the sheet. No Bronco trim or engine specification inferred.,Not established,Pending
+0-379,0x83E3937FA4A6D10C,riata / riataclassic,Ford,Relief,Family only,Paired design with 0-352.,Not established,Pending
+0-16,0x03C8C9447A34CE05,dominator family,Ford Mustang,Relief,Family only,Dominator lettering and the 0-733 replacement. Exact trim unknown.,Not established,Pending
+0-441,0x979957BE732117D0,dominator family,Ford Mustang,Relief,Family only,Same badge layout as 0-16. Exact trim unknown.,Not established,Pending
+0-538,0xB280A3ACA71CB19E,Unassigned,Ford,Color and alpha,Make only,Manufacturer only. Ford script from 0-259.,Not established,Pending
+0-345,0x77B06A9BADB0A4C9,Unassigned,Ford,Relief,Make only,Same lettering layout as 0-538.,Not established,Pending
+0-255,0x588FB88BA37A3A43,Unassigned,Chevrolet,Mask,Make only,Original layout matches 0-769. Used Chevrolet artwork from 0-718 and 0-28.,Not established,Pending
+0-285,0x6505516424C86B1C,Unassigned,Dodge / Ram,Color and alpha,Make only,Applied the Dodge / Ram convention of 0-10 and 0-390. No specific truck identified.,Not established,Pending
+0-408,0x8CE0CB0FAB0EF4E1,yougaxl,Dodge,Color,High artwork match,The XL label is explicit. This is separate from youga2. No English label was added.,Not established,Pending
+2-1269,0x3DEB1CDF4DA2958B,raiden is a test candidate,Tesla,Color and alpha,Make only,Round design resembles a wheel center. Other wheel sets may share it.,Not established,Pending
+2-1373,0x42D237CE4A466613,raiden is a test candidate,Tesla,Color and alpha,Make only,Matched COIL placement on 2-1269. Wheel set unknown.,Not established,Pending
+0-602,0xC5FD3E83E9F15CBB,wymankitcar,J4 custom monogram,Relief,Model resource match,Reynolds R on original artwork,High and medium resource ID,Pending

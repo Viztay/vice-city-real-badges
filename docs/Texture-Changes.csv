@@ -1,0 +1,64 @@
+Texture ID,Artwork,Map,Size,Levels checked,Levels changed,Resource ID,First changed in,Change
+0-52,Chrysler 300C,Relief,1024 x 256,7,7,0x117A4A39D062558A,2.3,Rebuilt the missing C and removed the Schyster baseline and the end of PMP 700 in the relief.
+0-53,Chevrolet Malibu,Relief,512 x 512,8,8,0x12AFDEB52AA5259B,2.3,Removed isolated relief at the top of the sheet above the Chevrolet bowtie.
+0-54,Lamborghini Diablo,Color,256 x 128,6,6,0x12B6334B131D3236,2.3,Cleared a small Infernus fragment below the script in the color map.
+0-69,Jaguar,Relief,512 x 512,8,8,0x1886006D8E7BA6AD,2.3,Removed Ocelot and Jugular arcs and bracket ends around the Jaguar badge and wordmark.
+0-98,Chevrolet Malibu,Relief,512 x 512,8,8,0x2350E902ABBC7B7A,2.3,Cleared both Declasse tips above the Chevrolet bowtie.
+0-118,Oldsmobile Cutlass,Relief,512 x 512,8,8,0x27D8A3A1C04E29B5,2.3,Cleared the Classique curl below the left emblem.
+0-127,Infiniti G35,Relief,512 x 512,8,8,0x2B412DD462C25CAB,2.3,Removed fragments below G and 5 from the earlier FR36 lettering.
+0-139,Mitsubishi Eclipse,Relief,512 x 512,8,8,0x2F78A9D15C6C2717,2.3,Removed a detached stroke above the P.
+0-153,Range Rover,Relief,512 x 512,8,8,0x32A072C9AFA88794,2.3,Removed a thin vertical line to the left of the oval.
+0-166,Chevrolet S-10,Relief,512 x 256,7,7,0x3702E0E951C90E61,2.3,Trimmed a detached corner above the bowtie.
+0-228,Cadillac Escalade,Relief,512 x 512,8,8,0x5046C9DEF31081C1,2.3,Cleared a small point above the left edge of the crest.
+0-249,Mercedes-Maybach,Relief,512 x 512,8,8,0x56E1205FDBE0F39D,2.3,Removed the short line between the smaller star and Maybach lettering.
+0-264,Chevrolet Corvette,Relief,512 x 256,7,7,0x5C2DD533F609F4A3,2.3,Cleared a strip and specks around the two Corvette wordmarks.
+0-276,Ford Explorer Sport Trac,Relief,512 x 512,8,8,0x6086F4EE5C0920C4,2.3,Cleared the Montagne lines at both sides of Explorer. Kept 4WD and Sport.
+0-279,Harley-Davidson,Relief,1024 x 1024,9,8,0x623D8436972C886C,2.3,Removed the lower stray relief fragment below the badges.
+0-293,Porsche 911,Relief,1024 x 512,8,8,0x6811C8C0A7427D20,2.3,Removed the end of the Comet S2 number beside Carrera. Kept 911 intact.
+0-307,Ferrari 512 M,Relief,1024 x 1024,9,9,0x6BFED0B98C147070,2.3,Cleared thin leftover marks above the coachbuilder script and below Ferrari.
+0-350,Lamborghini Diablo,Relief,256 x 128,6,6,0x7A0156D87E79AF4C,2.3,Matched the relief cleanup to the color map.
+0-354,Chevrolet Silverado,Relief,512 x 512,8,8,0x7BD51A41A1B2F761,2.3,Removed the detached tip of the earlier Declasse badge above the bowtie.
+0-372,Ferrari,Mask,512 x 512,8,8,0x8293008B83B2B2A5,2.3,Cleared the baseline left by the former Grotti script.
+0-381,Harley-Davidson,Mask,512 x 512,8,8,0x853C6EEBD4C77AEA,2.3,Removed a triangular Western tip beside the lower badge mask.
+0-384,Porsche,Color,512 x 512,8,8,0x85AFFDA52B9601EB,2.3,Removed the left-edge strip next to the crest.
+0-396,Chevrolet,Mask,512 x 512,8,8,0x8991A5F0E6E2E47A,2.3,Removed two small fragments flanking the Chevrolet mask.
+0-405,Jaguar,Mask,512 x 512,8,8,0x8C9930DAA4B50DF1,2.3,Removed both Ocelot ear fragments above the circular Jaguar badge.
+0-426,Lincoln Continental,Relief,1024 x 1024,9,9,0x92D36CB1899A3F46,2.3,Cleared Chino fragments by the end of Continental and above the Lincoln star.
+0-449,Chevrolet K10,Relief,512 x 512,8,8,0x9AB590C65B73E3F8,2.3,Cleared a point from the previous Rancher emblem beside K10.
+0-461,Ford F-150 Raptor,Relief,512 x 512,8,8,0x9C5A12717556789B,2.3,Removed the thin line beneath the Ford oval and Raptor lettering.
+0-475,Bugatti Divo,Relief,512 x 512,8,8,0xA0CC886BD0D412AC,2.3,Cleared the small line under the upper-right EB monogram.
+0-485,Toyota Tundra and Aristo,Relief,512 x 512,8,8,0xA24306AD098E2AA5,2.3,Cleared the Contender stroke and a Feroci baseline without changing Toyota or V6.
+0-488,Harley-Davidson,Relief,1024 x 1024,9,9,0xA29C92CED8151017,2.3,Cleared the two remaining Western badge tips. Kept the skull graphic.
+0-526,Chrysler 300C,Mask,1024 x 256,7,7,0xAF2A2CAF06090BB7,2.3,Completed and shifted the Chrysler mask to match the corrected relief.
+0-578,Chevrolet Chevelle,Relief,1024 x 512,8,8,0xC03C89519A1EE1BF,2.3,Removed a detached mark above the right end of Chevelle.
+0-599,Audi S3,Relief,512 x 512,8,8,0xC55A79E2ECABF4B5,2.3,Cleared the thin outer line left by the Sport plaque.
+0-606,Dodge Challenger,Relief,512 x 512,8,8,0xC8AFC36D03A34C44,2.3,Cleared a line above the smaller Hellcat emblem and a speck beside SRT.
+0-618,AMC Javelin,Relief,1024 x 512,8,8,0xCD88D4542BB41AE3,2.3,Removed a detached Deviant stroke beside Javelin.
+0-685,BMW M3,Relief,512 x 512,8,8,0xE2DB70A613EE131D,2.3,Removed a narrow remnant of the Sentinel ring on the right.
+0-692,Cadillac Fleetwood,Relief,512 x 512,8,8,0xE594E70723A8E5D4,2.3,Cleared the dot after the Fleetwood script.
+0-703,Toyota Avalon,Relief,512 x 512,8,7,0xE9FA232CB9475BF9,2.3,Removed the thin arc to the right of the Toyota emblem.
+0-728,Buick Skylark,Relief,512 x 512,8,8,0xF264CBB88EF05278,2.3,Removed a line below the Skylark script next to the shield.
+0-733,Ford Mustang,Relief,1024 x 1024,9,9,0xF3AAAB555B6E84AE,2.3,Cleared the Vapid arc below the Ford oval.
+0-743,Ford F-100,Relief,1024 x 512,8,8,0xF88D55DEF0F04529,2.3,Removed the arc from the former V8 design and a strip at the right edge.
+2-1616,Porsche wheel,Color,128 x 128,6,6,0x4E00D207101B673F,2.3,Replaced the Lamborghini shield on a Pfister wheel texture with the matching Porsche design from 1-3315.
+0-725,Ford F-100,Mask,1024 x 512,8,8,0xF150FA276D9E1176,2.3,Matched the Reclaimer wordmark to the F-100 lettering and relief on 0-588 and 0-771.
+0-352,Ford,Color and alpha,256 x 128,6,6,0x7B53068448480FB7,2.3,Replaced the Vapid oval and Riata text with Ford. Retained the engine and 4x4 details.
+0-379,Ford,Relief,256 x 128,6,6,0x83E3937FA4A6D10C,2.3,Rebuilt the relief for 0-352 and removed the Riata outline.
+0-16,Ford Mustang,Relief,256 x 256,7,7,0x03C8C9447A34CE05,2.3,"Replaced the oval, winged mark and Dominator lettering with Ford and Mustang artwork."
+0-441,Ford Mustang,Relief,512 x 512,8,8,0x979957BE732117D0,2.3,Matched the larger Dominator relief to the Mustang design on 0-16.
+0-538,Ford,Color and alpha,512 x 256,7,7,0xB280A3ACA71CB19E,2.3,Replaced Vapid Motor Company and Vapid with Ford script and block letters.
+0-345,Ford,Relief,512 x 256,7,7,0x77B06A9BADB0A4C9,2.3,Aligned the raised Ford marks with 0-538.
+0-255,Chevrolet,Mask,1024 x 512,8,8,0x588FB88BA37A3A43,2.3,Replaced BY DECLASSE and the secondary inscription with Chevrolet lettering and a bowtie. Kept the frame.
+0-285,Dodge / Ram,Color and alpha,512 x 256,7,7,0x6505516424C86B1C,2.3,Replaced two Bravado shields and the vertical name with ram-head badges and DODGE. Kept 4x4.
+0-408,Dodge,Color,512 x 512,8,8,0x8CE0CB0FAB0EF4E1,2.3,Replaced the bull and Youga XL badge with a ram-head shield and DODGE.
+2-1269,Tesla,Color and alpha,128 x 128,6,6,0x3DEB1CDF4DA2958B,2.3,Replaced COIL with the Tesla T from 0-299. Kept the translucent background.
+2-1373,Tesla,Color and alpha,128 x 128,6,6,0x42D237CE4A466613,2.3,Applied the matching Tesla T to the opaque black variant.
+0-754,Tesla Model S,Relief,512 x 512,2,2,0xFB8548E8A470839C,2.4,Rebuilt the final two smaller levels from the preceding 2.3 level. Preserved all larger levels.
+1-3756,KTM 500 EXC,Packed map,2048 x 2048,2,2,0xB8E93E85A40C77A6,2.4,Rebuilt the final two smaller levels from the preceding 2.3 level. Preserved all larger levels.
+2-1266,KTM 500 EXC,Packed map,512 x 256,2,2,0x3DCD670B22C2CC77,2.4,Rebuilt the final two smaller levels from the preceding 2.3 level. Preserved all larger levels.
+2-3049,Harley-Davidson Night Rod,Packed map,256 x 512,2,2,0x93AB54765CD35169,2.4,Rebuilt the final two smaller levels from the preceding 2.3 level. Preserved all larger levels.
+1-2191,Yamaha YZ450F,Packed map,2048 x 2048,2,2,0x6AF47690F4DA95C6,2.4,Rebuilt the final two smaller levels from the preceding 2.3 level. Preserved all larger levels.
+2-1706,Yamaha YZ450F,Packed map,2048 x 2048,2,2,0x521DF01B8DCA677D,2.4,Rebuilt the final two smaller levels from the preceding 2.3 level. Preserved all larger levels.
+0-602,Kellison J4 custom monogram,Relief,512 x 512,8,8,0xC5FD3E83E9F15CBB,2.5,Replaced the Reynolds R and regenerated seven smaller levels. Corrected the neutral normal channels in 2.6.
+0-336,Polaris Ranger,Relief,512 x 256,7,7,0x74CA8B35EAECF91C,2.6,New POLARIS and RANGER lettering in the two-channel relief.
+2-2307,Ranger,Red-channel mask,512 x 128,6,6,0x704C41A360FDB5A5,2.6,Replaced the previous ATV name with RANGER at six resolutions.

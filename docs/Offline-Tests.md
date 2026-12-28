@@ -1,0 +1,21 @@
+# Offline checks for 2.6.0
+
+| Test | Result |
+| --- | --- |
+| Windows setup | Both package layouts passed `Install.bat --check`. The window found the active Classic engine and Native under release 3.0.1. Older Suspect installations were excluded. |
+| Detection fixtures | 28 simulated VISE runner layouts were recognized. Other cases included a shared game path, outdated VISE, a missing Luau plugin, VISE disabled and the wrong game build. These are configuration tests only. |
+| Texture setup | Isolated copies passed clean installation, upgrades from 2.4 and 2.5, repeat installation, verification and restore. All three restored files matched their original SHA-256 values. |
+| Names | Both Luau profiles passed simulated registration of 477 and 463 labels, retry and error cases, and 168 model lookups per profile. |
+| Geometry | 504 base exports and 90 dedicated badge files were checked. All 22 rebuilt distant badges were reopened and rendered. The [mesh table](Mesh-Checks.csv) records indexed triangles and bounding extent changes in export units. |
+| Project | 1,056 resources include 921 model and part files, 133 metadata files and two English resources. Studio reported zero errors and one warning for an absent loader. The verifier checked the manifest and all expected files. It rejected an incomplete test copy. |
+
+These checks did not launch the game, install a loader or deploy the 3D project. Final paint, emblems on trim and detachable components, wheel centers, lighting and distance transitions remain unverified in-game.
+
+## SHA-256
+
+| Data | Digest |
+| --- | --- |
+| Badges.vcrb | `d66bad22ec465f3435cd653b22fc545a9dcd15269500705a1edb3588a8f5b682` |
+| Bodywork.vcm | `834ec388aca8227d3136494802fb1993535df47cf26f9fb6c0f8484675e51c70` |
+| VCRB_English.luau | `0cbb7e840d10488b5f265187a4f0d5fe52de8c136389b9d3180d00cd6550bd85` |
+| Supported Studio tool | `20676c240008897a917284eedc6d2d7370783f07fcb57d82a416833724936f98` |
