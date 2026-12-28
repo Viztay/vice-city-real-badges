@@ -1,0 +1,339 @@
+// Vice City Real Badges 2.6 | Viztay
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Web.Script.Serialization;
+using System.Data.OleDb;
+
+namespace Viztay {
+public sealed class Port {
+    public readonly string Folder, Name, Version, Status, Game, LogStatus;
+    public readonly bool Preferred, Ready, Unconfirmed, Modern, Direct;
+    public readonly string[] Processes;
+    public string Scripts { get {return Path.Combine(Folder,"scripts");} }
+    public string Script { get {return Path.Combine(Scripts,BadgeSetup.Script);} }
+    public const string Build="1.0.2.1";
+    public static readonly StringComparer CI=StringComparer.OrdinalIgnoreCase;
+    public static void Safe(string path) {
+        if (String.IsNullOrWhiteSpace(path) || path.Length<3 || path[1]!=':' || (path[2]!='\\' && path[2]!='/') ||
+            path.IndexOf(':',2)>=0) throw new IOException("Choose a local folder on a drive.");
+        for (var dir=new DirectoryInfo(path); dir!=null; dir=dir.Parent) {
+            try {
+                if ((File.GetAttributes(dir.FullName)&FileAttributes.ReparsePoint)!=0)
+                    throw new IOException("Linked folders are not supported.\n"+dir.FullName);
+            } catch(FileNotFoundException){} catch(DirectoryNotFoundException){}
+        }
+    }
+    public static bool Regular(string path) {
+        try {
+            var f=new FileInfo(path);
+            return f.Exists && f.Length>0 && (f.Attributes & FileAttributes.ReparsePoint)==0;
+        } catch {return false;}
+    }
+    internal static Dictionary<string,object> Json(string path) {
+        try {
+            if (Regular(path) && new FileInfo(path).Length<1048576) {
+                var j=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(File.ReadAllText(path));
+                if (j!=null) return j;
+            }
+        } catch {}
+        return new Dictionary<string,object>();
+    }
+    internal static string Val(Dictionary<string,object> obj,params string[] keys) {
+        foreach(string key in keys) {
+            object v;
+            if(obj.TryGetValue(key,out v) && v is string && !String.IsNullOrWhiteSpace((string)v)) return ((string)v).Trim();
+        }
+        return "";
+    }
+    static string Log(string file) {
+        try {
+            if (!Regular(file)) return "";
+            using (var f=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete)) {
+                using(var reader=new StreamReader(f,Encoding.UTF8)) {
+                    var chars=new char[65536];
+                    string head=new string(chars,0,reader.ReadBlock(chars,0,chars.Length));
+                    if (f.Length<=65536) return head;
+                    reader.DiscardBufferedData();
+                    f.Position=Math.Max(0,f.Length-131072);
+                    return head+"\n"+reader.ReadToEnd();
+                }
+            }
+        } catch {return "";}
+    }
+    internal static string ConfigGame(Dictionary<string,object> c) {
+        string path=Val(c,"game_dir","gameDir","gamePath","game_path","gameRoot","game_root");
+        if(path.Length==0) return "";
+        return Library.GameRoot(path);
+    }
+    public Port(string path) : this(path,false) {}
+    static string VersionAt(string path,string manifest) {
+        return Val(Json(Path.Combine(path,manifest)),"version","tag").TrimStart('v','V');
+    }
+    internal Port(string path,bool manual) {
+        Safe(path);
+        Folder=Path.GetFullPath(path).TrimEnd('\\');
+        if(!Directory.Exists(Folder) || Folder.Length<4) throw new IOException("Select a VISE port folder.");
+        string core=Path.Combine(Folder,"vise_core.dll");
+        string manifest=Path.Combine(Folder,"vise-bundle.json");
+        bool sc=Regular(Path.Combine(Folder,"suspect-classic.exe"));
+        bool sn=Regular(Path.Combine(Folder,"suspect-native.exe"));
+        Modern=sc||sn;
+        if(!Modern && (Regular(Path.Combine(Folder,"victory-suspect.exe")) || Regular(Path.Combine(Folder,"suspect-install.json")) ||
+            Regex.IsMatch(Folder,@"(?i)\\(?:VIctorySuspect|Suspect)\\versions\\[^\\]+(?:\\|$)")))
+            throw new IOException("Only the Suspect 3.0.1 release is listed.");
+        bool vise=Regular(core) || Regular(manifest) || Regular(Path.Combine(Folder,@"plugins\vise-luau.asi"));
+        if(!Modern && !vise && !manual)throw new IOException("A VISE installation is required for names.");
+        Direct=!Modern && !vise;
+        var dir=new DirectoryInfo(Folder);
+        var exes=Directory.GetFiles(Folder,"*.exe").Where(p=>!Regex.IsMatch(Path.GetFileName(p),
+            @"(?i)setup|install|launcher|helper|updater|crash|^unins|^vc_redist|^Vice City Real Badges|^game_")).ToArray();
+        Processes=exes.Select(p=>Path.GetFileNameWithoutExtension(p)).ToArray();
+        var runner=Processes.OrderByDescending(s=>Library.Known.IsMatch(s)).ThenBy(s=>s.Length).FirstOrDefault();
+        bool suspect=Processes.Any(p=>CI.Equals(p,"victory-suspect"));
+        bool native=Regular(Path.Combine(Folder,"hustler_game.dll")) || Regular(Path.Combine(Folder,"darner_native.dll"));
+        string label=suspect?"VIctory Suspect":runner??(native?"Native mode":"VISE");
+        if(CI.Equals(label,"victory")) label="VIctory";
+        if(CI.Equals(label,"vodka")) label="VODKA";
+        if(CI.Equals(label,"revictory")) label="ReVIctory";
+        if(CI.Equals(label,"lmb")) label="LMB";
+        if(CI.Equals(label,"cnf-larp")) label="CNF-Larp";
+        string suffix=dir.Name;
+        if(dir.Parent!=null && Regex.IsMatch(suffix,"^(bin|runtime|engine|native|release|diag|dist|fast)$",RegexOptions.IgnoreCase))
+            suffix=dir.Parent.Name;
+        Name=label+(CI.Equals(suffix,label)?"":"  /  "+suffix);
+        var cfg=new Dictionary<string,object>();
+        for(var d=dir;d!=null && d!=dir.Root;d=d.Parent) {
+            if(CI.Equals(d.Name,"versions") && d.Parent!=null) {
+                string home=d.Parent.FullName;
+                cfg=Json(Path.Combine(home,@"launcher\config.json"));
+                if(cfg.Count==0) cfg=Json(Path.Combine(home,"config.json"));
+                string sel=Val(cfg,"selected").TrimStart('v','V');
+                string relative=Folder.Substring(d.FullName.Length).TrimStart('\\').Split('\\')[0];
+                Preferred=!CI.Equals(Val(cfg,"engine"),"native") && sel.Length>0 && CI.Equals(sel,relative.TrimStart('v','V'));
+                break;
+            }
+            if(Folder.Length-d.FullName.Length>160) break;
+        }
+        if(sn && dir.Parent!=null) {
+            cfg=Json(Path.Combine(dir.Parent.FullName,@"launcher\config.json"));
+            if(cfg.Count==0)cfg=Json(Path.Combine(dir.Parent.FullName,"config.json"));
+            Preferred=CI.Equals(Val(cfg,"engine"),"native");
+        }
+        if(Modern) {
+            string build=VersionAt(Folder,sn?"suspect-native.json":"suspect-install.json");
+            if(build=="" && sc)build=dir.Name.TrimStart('V','v');
+            bool paired=false;
+            if(sc && build=="3.0.0" && dir.Parent!=null && dir.Parent.Parent!=null && CI.Equals(dir.Parent.Name,"versions")){
+                string nativePath=Path.Combine(dir.Parent.Parent.FullName,"native");
+                Safe(nativePath);
+                paired=Regular(Path.Combine(nativePath,"suspect-native.exe")) && VersionAt(nativePath,"suspect-native.json")=="3.0.1";
+            }
+            if(build!="3.0.1" && !paired)throw new IOException("Only Suspect 3.0.1 is listed.");
+            Name="Suspect 3.0.1  /  "+(sn?"Native":"Classic");
+        }
+        Game=ConfigGame(cfg);
+        if(Game=="") Game=ConfigGame(Json(Path.Combine(Folder,"config.json")));
+        if(Game=="") Game=ConfigGame(Json(Path.Combine(Folder,"launcher-config.json")));
+        if(Game=="" && Directory.Exists(Path.Combine(Folder,@"data\ttdb\vehicles")))Game=Library.GameRoot(Folder);
+        if(Direct){
+            if(Game=="" || !exes.Any()) throw new IOException("Select a folder with a runner and game files or a supported config file.");
+            Name=runner??dir.Name;Status="Shared textures";Version="";LogStatus="";return;
+        }
+        var bundle=Json(manifest);
+        string log=Log(Path.Combine(Folder,"vise.log"));
+        var labels=Regex.Matches(log,@"\[VCRB (2\.[123456])\] English labels submitted: (\d+/(?:413|463|477))");
+        LogStatus=labels.Count==0?"":labels[labels.Count-1].Groups[1].Value+" "+labels[labels.Count-1].Groups[2].Value;
+        string ver=Val(bundle,"version");
+        if(ver=="") ver=Regex.Match(log,@"(?im)vise_core bootstrap started;\s*version=v?([\d.]+)").Groups[1].Value;
+        if(ver=="" && Regular(core)) {
+            try {ver=System.Diagnostics.FileVersionInfo.GetVersionInfo(core).ProductVersion??"";}catch{}
+        }
+        Version=Regex.Match(ver,@"^[vV]?(\d+\.\d+\.\d+)").Groups[1].Value;
+        System.Version parsed;
+        string target=Val(bundle,"target_build");
+        string platform=Val(bundle,"platform");
+        string profile=Path.Combine(Folder,@"profiles\1.0.2.1.json");
+        string profileBuild=Val(Json(profile),"build");
+        bool provesBuild=target==Build || profileBuild==Build || log.Contains("matched target image: build='1.0.2.1'");
+        object menu;
+        bool off=!Modern && cfg.TryGetValue("mod_menu",out menu) && menu is bool && !(bool)menu;
+        bool proxyDisabled=File.Exists(Path.Combine(Folder,"xinput1_4.dll.off")) && !Regular(Path.Combine(Folder,"xinput1_4.dll"));
+        Unconfirmed=Version.Length==0;
+        if(!Regular(core)) Status=Modern?"Textures only":"Missing VISE core";
+        else if(platform!="" && !platform.StartsWith("win",StringComparison.OrdinalIgnoreCase)) Status="Windows only";
+        else if(!Regular(Path.Combine(Folder,@"plugins\vise-luau.asi"))) Status="Luau plugin missing";
+        else if(proxyDisabled || off) Status="VISE disabled";
+        else if((target!="" && target!=Build) || (profileBuild!="" && profileBuild!=Build) || !provesBuild) Status="Check build 1.0.2.1";
+        else if(Version!="" && (!System.Version.TryParse(Version,out parsed) || parsed<new System.Version(0,9,5))) Status="Update VISE";
+        else if(runner==null && !native && !Regular(Path.Combine(Folder,"xinput1_4.dll")) && log.Length==0) Status="Check port folder";
+        else {
+            Ready=true;
+            Status=Unconfirmed?"Confirm VISE version":Preferred?"Launcher selection":"Ready";
+        }
+    }
+}
+
+public sealed class Library {
+    public readonly List<Port> Ports=new List<Port>();
+    public readonly List<string> Games=new List<string>();
+    public bool Limited;
+    public int Examined;
+    readonly HashSet<string> visited=new HashSet<string>(Port.CI);
+    readonly HashSet<string> gamePaths=new HashSet<string>(Port.CI);
+    readonly HashSet<string> portPaths=new HashSet<string>(Port.CI);
+    internal static readonly Regex Known=new Regex(
+        @"(?i)gta[\s._-]*(6|vi)|vice[\s._-]*city|vise|victory|suspect|vodka|larp|vesper|bandaid|^lmb|larpmorebetter|cnf|aura|coroq|xmem|cointosser|fidelity|inevitable|scarlett|thanos|kittygasm|dilih|jaxe|sousa|gimz|gimmz|minixs|minivi|darner|oceandrive|clancy|ctavi|darlinglucia|fatality|flint.vi|justcity|kestrel|kovak|leila|leonida|palmline|pengvin|ravana|revive|sixmoon|vivid|^xcl|whiskey|vice.tay|foxhound|ditto|hustler|americas|ignition|xsemu|vilauncher|vicelauncher|^ports?$|^games?$|^mods$|^gaming$|^launchers?$|^runners?$|^xboxgames$|^juegos$|^jeux$|^jogos$|^spiele$|^bin$|^runtime$|^versions$|^engine$|^target$|^native$|^vice$|whiplash|sandbar|slaktarnvi|cgbj|delusion|mandy|longroad|oldwolf|razda4a|kilo.nvidia|cool.fox|hitman.v7");
+    static readonly Regex Ignore=new Regex(@"(?i)^(\..*|node_modules|__pycache__|windows|system volume information|recycle.bin|\$recycle.bin|cache|code cache|gpucache|temp|shadercache|logs|profiles|plugins|scripts|saves|screenshots|crashdumps|data|packages|obj|intermediate|appdata|d3d12|licenses)$");
+    public static string GameRoot(string raw) {
+        try {
+            if(String.IsNullOrWhiteSpace(raw)) return "";
+            string p=raw.Trim().Trim('"');
+            Port.Safe(p);
+            if(File.Exists(p)) p=Path.GetDirectoryName(p);
+            return TextureSetup.GameFolder(p);
+        } catch{return "";}
+    }
+    void Game(string raw) {
+        string p=GameRoot(raw);
+        if(p.Length>0 && gamePaths.Add(p)) Games.Add(p);
+    }
+    void Probe(string p) {
+        if(Directory.Exists(Path.Combine(p,@"data\ttdb\vehicles"))) Game(p);
+        bool direct=Directory.Exists(Path.Combine(p,@"data\ttdb\vehicles")) ||
+            File.Exists(Path.Combine(p,"launcher-config.json")) || File.Exists(Path.Combine(p,"config.json"));
+        if(!direct && !File.Exists(Path.Combine(p,"suspect-classic.exe")) && !File.Exists(Path.Combine(p,"suspect-native.exe")) &&
+           !File.Exists(Path.Combine(p,"vise_core.dll")) && !File.Exists(Path.Combine(p,"vise-bundle.json")) &&
+           !File.Exists(Path.Combine(p,@"plugins\vise-luau.asi"))) return;
+        try {
+            var b=new Port(p,direct);
+            if(portPaths.Add(b.Folder)) Ports.Add(b);
+            Game(b.Game);
+        }catch{}
+    }
+    void Walk(string raw,int depth,int budget,bool targeted) {
+        if(String.IsNullOrWhiteSpace(raw)) return;
+        int stop=Examined+budget;
+        var pending=new Queue<KeyValuePair<string,int>>();
+        try {
+            string root=raw.Trim().Trim('"');
+            Port.Safe(root);
+            if(File.Exists(root)) root=Path.GetDirectoryName(root);
+            if(!Directory.Exists(root)) return;
+            pending.Enqueue(new KeyValuePair<string,int>(Path.GetFullPath(root),0));
+        }catch{return;}
+        while(pending.Count>0) {
+            if(Examined>=stop){Limited=true;break;}
+            var next=pending.Dequeue();
+            string p=next.Key;
+            try {
+                if((File.GetAttributes(p)&FileAttributes.ReparsePoint)!=0) continue;
+                string key=p.TrimEnd('\\');
+                if(visited.Add(key)){ Examined++; Probe(p); }
+                if(next.Value>=depth || Directory.Exists(Path.Combine(p,@"data\ttdb\vehicles")) && next.Value>1) continue;
+                foreach(string child in Directory.EnumerateDirectories(p)) {
+                    if(pending.Count+Examined>=stop){Limited=true;break;}
+                    string name=Path.GetFileName(child);
+                    if(Ignore.IsMatch(name))continue;
+                    if(next.Value==0 && targeted && !Known.IsMatch(name)) {
+                        if(File.Exists(Path.Combine(child,"vise_core.dll")) || File.Exists(Path.Combine(child,"vise-bundle.json")) || Directory.Exists(Path.Combine(child,@"data\ttdb\vehicles"))) {
+                            try { Port.Safe(child); Probe(child); }catch{}
+                        }
+                        continue;
+                    }
+                    pending.Enqueue(new KeyValuePair<string,int>(child,next.Value+1));
+                }
+            }catch{}
+        }
+    }
+    void Launcher(string folder) {
+        string json=Path.Combine(folder,"launcher-config.json");
+        var c=Port.Json(json);
+        object paths;
+        if(c.TryGetValue("paths",out paths) && paths is Dictionary<string,object>) {
+            var x=(Dictionary<string,object>)paths;
+            Walk(Port.Val(x,"larpExe","larp_exe","runnerExe","runner_exe"),2,130,false);
+            Game(Port.ConfigGame(x));
+        }
+        Game(Port.ConfigGame(c));
+    }
+    // Query only local VISE installations. A missing Windows Search service is fine.
+    void Indexed() {
+        try {
+            using(var db=new OleDbConnection("Provider=Search.CollatorDSO;Extended Properties='Application=Windows';Connect Timeout=2")) {
+                db.Open();
+                using(var query=db.CreateCommand()) {
+                    query.CommandText="SELECT TOP 512 System.ItemPathDisplay FROM SYSTEMINDEX WHERE System.FileName = 'vise_core.dll' OR System.FileName = 'vise-bundle.json'";
+                    query.CommandTimeout=3;
+                    using(var rows=query.ExecuteReader()) {
+                        while(rows.Read()) {
+                            try {
+                                string path=rows.GetString(0);
+                                if(path.Length<4 || path[1]!=':' || !(Port.CI.Equals(Path.GetFileName(path),"vise_core.dll") || Port.CI.Equals(Path.GetFileName(path),"vise-bundle.json")))continue;
+                                if(new DriveInfo(path.Substring(0,3)).DriveType!=DriveType.Fixed)continue;
+                                Walk(Path.GetDirectoryName(path),0,1,false);
+                            }catch{}
+                        }
+                    }
+                }
+            }
+        }catch{}
+    }
+    public static Library Search(string[] extra,bool auto) {
+        var lib=new Library();
+        if(extra!=null) foreach(var p in extra){
+            lib.Walk(p,10,12000,false);
+            try {lib.Launcher(p);} catch{}
+        }
+        if(auto) {
+            var local=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            var roaming=Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            lib.Game(Environment.GetEnvironmentVariable("VCRB_GAME_DIR"));
+            lib.Walk(Environment.GetEnvironmentVariable("VICTORY_SUSPECT_HOME"),5,500,false);
+            lib.Walk(Environment.GetEnvironmentVariable("SUSPECT_HOME"),5,500,false);
+            foreach(string home in new[]{"Suspect","VIctorySuspect"}) {
+                string baseDir=Path.Combine(local,home);
+                try {
+                    string path=Path.Combine(baseDir,"home.txt");
+                    Port.Safe(path);
+                    if(Port.Regular(path) && new FileInfo(path).Length<4096)lib.Walk(File.ReadAllText(path).Trim(),5,500,false);
+                }catch{}
+                lib.Walk(baseDir,5,500,false);
+            }
+            lib.Walk(Path.Combine(local,"VIctoryBogdy"),6,500,false);
+            lib.Indexed();
+            foreach(string k in new[]{"VCRB_PORTS","VISE_ROOT","VISE_HOME"}) {
+                string roots=Environment.GetEnvironmentVariable(k)??"";
+                foreach(var p in roots.Split(';'))lib.Walk(p,8,4500,false);
+            }
+            foreach(string b in new[]{local,roaming}) {
+                foreach(string sub in new[]{"app.skuza.vodka","VODKA","AmericasLauncher","Ignition"}) lib.Launcher(Path.Combine(b,sub));
+                lib.Walk(b,6,1800,true);
+                lib.Walk(Path.Combine(b,"Programs"),6,750,true);
+            }
+            string user=Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            foreach(string root in new[]{Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
+                    Path.Combine(user,"Downloads"), Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                    Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
+                    Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),Path.Combine(user,"Games"),
+                    Path.Combine(user,@"source\repos"), Path.Combine(user,"Saved Games")})
+                lib.Walk(root,6,1800,true);
+            foreach(var d in DriveInfo.GetDrives()) {
+                try {if(d.DriveType==DriveType.Fixed && d.IsReady)lib.Walk(d.Name,7,3200,true);} catch{}
+            }
+        }
+        lib.Ports.Sort(delegate(Port a,Port b) {
+            if(a.Preferred!=b.Preferred)return a.Preferred?-1:1;
+            if(a.Modern!=b.Modern)return a.Modern?-1:1;
+            if(a.Ready!=b.Ready)return a.Ready?-1:1;
+            if(a.Unconfirmed!=b.Unconfirmed)return a.Unconfirmed?1:-1;
+            int c=Port.CI.Compare(a.Name,b.Name);
+            return c!=0?c:Port.CI.Compare(a.Folder,b.Folder);
+        });
+        return lib;
+    }
+}
+}
