@@ -1,6 +1,18 @@
-VICE CITY REAL BADGES 2.4 | COMPLETE BADGE EDITION
+VICE CITY REAL BADGES 2.6 | MULTI-PORT EDITION
 Viztay - English vehicle names, VISE integration, Windows port
 detection, texture improvements, installer and restoration tools.
+
+2.6 adds 22 low-detail emblem revisions, new Polaris Ranger artwork and
+label changes, a J4 relief correction, Suspect release filtering and a
+local project verifier by Viztay. Blast identification reference
+https://www.gtabase.com/vehicles/gta-6/polaris-ranger
+
+2.5 adds an offline 3D project builder, Suspect 3.x detection, a custom
+J4 relief and vehicle corrections by Viztay. The model and static label
+differences are based on the original supplied Real Car Logos data.
+Vice City Studio by DVS-code and Blender were used for offline checks.
+https://github.com/DVS-code/Vice-City-Studio/releases/tag/v0.7.0
+https://www.blender.org/
 
 2.4 adds shared make handling, alternate labels, a vehicle inspection
 display, six texture updates and direct setup upgrades by Viztay.

@@ -4,3 +4,4 @@
 *.png -text
 *.luau -text
 *.bat text eol=crlf
+*.vcm.* -text

@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-title Vice City Real Badges 2.4 - Complete Badge Edition
+title Vice City Real Badges 2.6 - Multi-Port Edition
 set "APP=%~dp0Vice City Real Badges.exe"
 if not exist "%APP%" goto missing
 if /i "%~1"=="--check" goto check
