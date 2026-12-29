@@ -1,9 +1,23 @@
-# Offline checks for 2.6.0
+# Installer and offline checks for 2.6 Stable
+
+## Installer 2.6.0.4
+
+| Test | Result |
+| --- | --- |
+| Package | Windows startup and the asset check passed from source, player folder and extracted player ZIP. |
+| Suspect | Read-only discovery of 3.0.1 reported three available updates. A simulated 3.1.1 installation reported the launcher and Native at 3.1.1 and Classic at 3.1.0 as current. Direct and nested Native layouts were checked. Old log sessions did not qualify an engine for names. |
+| Other ports | Verified release markers from Larp More Better 0.9.1 and SandBar 0.3.2 in isolated folders. Checked a custom repository, unrecognized ports, numeric ordering, rejected pre-releases and unavailable metadata. |
+| Online checks | Compared the four public projects using GitHub. Tested the public release page fallback during an API quota limit. VISE 1.2.0 in a test folder showed an available update to 1.2.1. |
+| VISE Manager | Downloaded the official 1.2.1 Manager through the new code without running it. A modified archive, invalid checksum list, altered executable and unexpected download address were rejected. |
+
+The screenshot uses simulated engine folders. These tests did not update a port, install VISE, run the game or establish in-game compatibility.
+
+## Previous 2.6 checks
 
 | Test | Result |
 | --- | --- |
 | Windows setup | Both package layouts passed `Install.bat --check`. The window found the active Classic engine and Native under release 3.0.1. Older Suspect installations were excluded. |
-| Optional VISE Manager | The live 1.2.0 download and both hashes passed. Tests checked cache reuse, damaged ZIP and executable rejection, incomplete responses, and a simulated Suspect log with and without Luau. Simulated focus changes triggered one check on return and preserved the selected path. Split-session and oversized log tests passed. The Manager was not launched. VISE installation and game startup were not tested. |
+| Previous installer 2.6.0.3 | The live 1.2.0 download and both hashes passed. Tests checked cache reuse, damaged ZIP and executable rejection, incomplete responses, and a simulated Suspect log with and without Luau. Simulated focus changes triggered one check on return and preserved the selected path. Split-session and oversized log tests passed. The Manager was not launched. VISE installation and game startup were not tested. |
 | Suspect 3.0.1 layouts | Classic alone, Native alone and both engines passed discovery in isolated folders. An old or malformed launcher record did not qualify Classic 3.0.0. The texture component installed on a clean copy through the Classic game path. Native verified and reused the same three files. Restore recovered all originals. |
 | Separate name scripts | With simulated VISE sessions and a mocked process check in a private test harness, both engine folders received matching scripts. Verification and removal passed. An unready engine blocked a partial install. The public EXE kept its running-launcher guard. No real VISE session was tested. |
 | Detection fixtures | 28 simulated VISE runner layouts were recognized. Other cases included a shared game path, outdated VISE, a missing Luau plugin, VISE disabled and the wrong game build. These are configuration tests only. |
