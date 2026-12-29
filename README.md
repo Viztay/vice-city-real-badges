@@ -6,43 +6,59 @@
 
 Vice City Real Badges updates vehicle lettering and emblems for GTA VI, Xbox build 1.0.2.1. Install / Update applies the shared textures and any selected VISE scripts. The new distant 3D lettering is part of the separate Studio project.
 
-## Suspect 3.0.1 setup
+## Suspect 3.1.1 and installer 2.6.0.4
 
-**Logos** work from the game's texture files. Close the game and launcher, extract the player ZIP, open **Vice City Real Badges.exe** and select **Badge textures**. Check the game folder, then choose **Install / Update** and **Verify files**. Install once if Classic and Native share the same game folder.
+[Suspect 3.1.1](https://github.com/DKSus17/Suspect/releases/tag/v3.1.1) ships **Native 3.1.1** and **Classic 3.1.0**. Both engine numbers are correct. Badges checks each engine independently.
 
-**English names** require VISE with Luau and Game UI. [VISE 1.2.1](https://github.com/letilav0/VISE/releases/tag/v1.2.1) adds detection of **Suspect Native v3** in its installer and Manager. Classic support is still unconfirmed. Neither engine has been verified in game here.
+**Already using Badges 2.6?** Extract the current player ZIP into a new folder for the updated launcher. Select **Verify files**. If your checks pass, keep your installed textures and scripts. Recheck if the port changes a game folder, replaces files or moves the VISE runtime.
 
-> **Using Native?** Download **VISE Manager 1.2.1** from the official release above. The **Install VISE...** button in the current Badges installer (2.6.0.3) still downloads **1.2.0**. The Badges ZIP and EXE are unchanged.
+**First installation?** Close the game and its launcher. Extract the full ZIP, open **Vice City Real Badges.exe**, select **Badge textures** and confirm the game folder. Choose **Install / Update** and then **Verify files**. Install textures once per shared game folder.
 
-[Check the English names](#english-name-validation) · [Install or update](#install-or-update) · [Set up VISE](#install-vise-for-english-names)
+**English vehicle names** require VISE with Luau and Game UI. [VISE 1.2.1](https://github.com/letilav0/VISE/releases/tag/v1.2.1) adds Native v3 detection. Classic support is unconfirmed. Neither engine has been verified in game here.
 
-![Setup for Suspect 3.0.1 showing both engines and the Studio project controls](docs/setup.png)
+[Port updates](#check-for-updates) · [Install or update](#install-or-update) · [Set up VISE](#install-vise-for-english-names) · [Check the English names](#english-name-validation)
+
+![Installer showing a simulated Suspect 3.1.1 setup with both engines and the Updates button](docs/setup.png)
+
+## Check for updates
+
+Open **Updates** in the top right. The number counts components with a newer stable release. Select **Check now** to refresh GitHub information. Use **Rescan** to refresh local files after changing a port.
+
+| Component | What the launcher checks | How to update |
+| --- | --- | --- |
+| Suspect | Launcher, Classic and Native separately | Use the Suspect launcher or **Release page** |
+| VISE | Installed runtime on each detected port | Select **Get VISE Manager...**, confirm, then install in Manager |
+| [Larp More Better](https://github.com/larp-more-better/larp-more-better/releases/latest) and [SandBar](https://github.com/SandBar-developer/VIctory-SandBar/releases/latest) | Recognized executables or package markers | Select **Release page** and follow the port's instructions |
+| Other detected ports | Select the port and use **Track port...** to add its public GitHub repository | Enter `owner/repository`. Supply a local version only if detection fails. Update a manual version marked * after each change. |
+
+Checks run at startup and every 30 minutes while the window is open. Turn off automatic checks in **Updates** for manual use. No background service runs after you exit. Online checks request public release information from GitHub. Paths and installed versions stay on your PC. Settings are stored in `%LOCALAPPDATA%\Viztay\VCRB\updates.json`.
+
+Only stable numeric versions are compared. **Unavailable** can indicate a connection problem, a changed release format or a request limit. **Unknown version** means setup cannot compare your local copy. Version checks do not prove compatibility. Offline installation and verification still work.
 
 ## Changes in 2.6
 
-- Installer 2.6.0.3 detects Classic on its own using the Suspect 3.0.1 launcher record. The VISE dialog shows the status of each detected engine separately.
-- Added **Install VISE...** for the official VISE Manager, with a confirmation prompt, SHA-256 checks and a verified local cache. Setup checks ports once when you return from Manager. Suspect needs matching build and Luau evidence from the most recent session before English names can be selected.
+- Installer 2.6.0.4 recognizes Suspect 3.1.1 and nested Native runtime folders. It checks for port updates and offers the current official VISE Manager after confirmation.
+- The VISE check runs again when you return from Manager. Suspect requires matching build and Luau evidence from the most recent session before English names can be selected.
 - Rebuilt 22 distant emblem meshes for eight vehicles. The revised doors, fenders and tailgates keep the closer lettering as the camera moves away.
 - Corrected the Blast to Polaris Ranger. Updated the two artwork maps, VISE names and American English project entries.
 - Corrected the J4 relief map so that flat areas keep a neutral surface normal. The J4 monogram remains custom artwork.
-- Filtered older Suspect releases out of setup. The 3.0.1 release shows Classic and Native separately. The active engine is highlighted.
 - Added project verification and a Copy result button. You can double-click a detected port to use its game path.
 
 ## Compatibility
 
 | Environment | Install / Update | English names |
 | --- | --- | --- |
-| Suspect 3.0.1 / Classic | Shared textures | VISE compatibility unconfirmed |
-| Suspect 3.0.1 / Native | Shared textures | VISE 1.2.1 detects Native v3. In-game names unverified. |
+| Suspect 3.1.1 / Classic 3.1.0 | Shared textures | VISE compatibility unconfirmed |
+| Suspect 3.1.1 / Native 3.1.1 | Shared textures | VISE 1.2.1 detects Native v3. In-game names unverified. |
 | Other Windows ports with matching game files | Shared textures after file checks | Requires compatible VISE |
 | Windows VISE 0.9.5+ with Luau and Game UI | Optional script for each selected port | 168 catalog entries |
 | Vice City Studio 0.7.0 | Separate local export | Two American English resources in the export |
 
-The Suspect 3.0.1 release includes Classic engine 3.0.0 and Native engine 3.0.1. The setup labels refer to the release. Older Suspect rows are hidden. Existing versions remain on disk. Neither engine includes VISE by default.
+Suspect 3.1.1 includes Classic 3.1.0 and Native 3.1.1. Badges shows the selected Classic version when available, otherwise the newest detected Classic engine. The earlier Suspect 3.0.1 layout is still recognized. Existing installations remain on disk.
 
 Other Windows ports can use the texture installer if their game folder has the exact supported files. An English name script requires a matching VISE 0.9.5+ installation with Luau and Game UI overrides. A recognized port name alone does not establish compatibility.
 
-See the [official Suspect installation guide](https://github.com/DKSus17/Suspect/blob/v3.0.1/docs/INSTALLATION.md) and [VISE integration guide](https://github.com/letilav0/VISE/blob/main/docs/runner-integration.md). Setup checks the Suspect home folders, the configured game path and common port directories. If automatic detection misses a port, use **Add folder** or select the game directory directly.
+See the [official Suspect installation guide](https://github.com/DKSus17/Suspect/blob/v3.1.1/docs/INSTALLATION.md) and [VISE integration guide](https://github.com/letilav0/VISE/blob/main/docs/runner-integration.md). Setup checks the Suspect home folders, the configured game path and common port directories. If automatic detection misses a port, use **Add folder** or select the game directory directly.
 
 ## Install or update
 
@@ -59,12 +75,14 @@ To undo the changes, choose the same game path and components, then select Resto
 
 ## Install VISE for English names
 
-1. Close the game and launcher. For Native, download `VISE-Manager-1.2.1-windows-x64.zip` from the [official VISE 1.2.1 release](https://github.com/letilav0/VISE/releases/tag/v1.2.1), extract it and open Manager. Windows x64, WebView2 and internet access are required. The Badges installer's built-in download is pinned to [Manager 1.2.0](https://github.com/letilav0/VISE/releases/tag/v1.2.0).
+1. Close the game and its launcher. Select **Install VISE...**, **Update VISE...** or **Updates → Get VISE Manager...**. Check the version and confirm to download and open the [official Manager](https://github.com/letilav0/VISE/releases/latest). This step requires Windows x64, WebView2 and internet access.
 2. In Manager, select a recognized engine and install VISE with Luau. If the engine is missing or unsupported, use textures only. Do not force a custom install.
 3. In Badges, select **Rescan**. On Suspect, the latest session in `vise.log` must show a match for build `1.0.2.1` and a successful Luau plugin load. A fresh setup may lack this evidence. If you see **Textures only** or **VISE load unverified**, leave **English names** off.
 4. For a ready engine, select its checkbox and **English names**. If the textures are already installed, clear **Badge textures**. Select **Install / Update**, then **Verify files**. Repeat for each compatible engine. Checking one engine does not confirm the other.
 
-Some Native layouts use a [nested runtime folder](https://github.com/letilav0/VISE/blob/v1.2.1/tools/vise-manager/src-tauri/src/runners.rs). If Manager recognizes Native but Badges does not show it as ready, keep the texture installation and report the two version numbers and the status shown. Do not move DLLs or scripts between folders.
+Badges follows the [nested Native layout](https://github.com/letilav0/VISE/blob/v1.2.1/tools/vise-manager/src-tauri/src/runners.rs) when present. If setup cannot verify the host, keep textures only. Do not copy DLLs or scripts between folders.
+
+The launcher checks the Manager ZIP against GitHub's SHA-256 digest and the official `SHA256SUMS.txt`. It checks the extracted executable again before opening it. Missing hashes, unexpected packaging or a modified cached file stop the download or launch. VISE 1.2.1 is the minimum Manager download. Future releases must retain the supported packaging.
 
 Use Manager to manage or remove VISE. **Restore selected** in Badges only affects the mod. Neither tool deploys the separate 3D project.
 
