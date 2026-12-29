@@ -153,12 +153,22 @@ public sealed class SetupWindow : Form {
         ResumeLayout(true);
         verify.Select();
     }
+    static string SuspectSummary(IEnumerable<Port> found) {
+        var engines=found.Where(p=>p.Modern).ToList();
+        if(engines.Count==0)return "";
+        return String.Join("  /  ",engines.Select(p=>
+            (p.Name.EndsWith("Classic")?"Classic":"Native")+" - "+
+            (p.Ready && !p.Unconfirmed?"VISE ready":p.Status)).Distinct().ToArray());
+    }
     void OfferVise() {
         if(busy)return;
+        string engines=SuspectSummary(ports.Items.Cast<ListViewItem>().Select(row=>(Port)row.Tag));
         string message="VISE Manager 1.2.0  /  Windows x64\r\n\r\n"+
             "Use this for English names on a supported port. Badge textures work without VISE. "+
             "VISE does not install the 3D project.\r\n\r\n"+
-            "Suspect 3.0.1 support is unconfirmed. If Manager does not recognize the port, stop and use textures only. "+
+            (engines==""?"":"Suspect 3.0.1\r\n"+engines+"\r\n\r\n")+
+            "VISE support for Classic and Native is unconfirmed. A ready engine does not confirm the other. "+
+            "If Manager does not recognize the engine, use textures only. "+
             "Do not force a custom install.\r\n\r\n"+
             "Close the game and its launcher. In Manager, select your supported port and install VISE with Luau. "+
             "Return here for an automatic check. Use Rescan to check again.\r\n\r\n"+
@@ -225,7 +235,7 @@ public sealed class SetupWindow : Form {
             bar.Value=0;
             if(!names.Checked && !textures.Checked)status.Text="Choose a component to install or use the independent 3D project tools.";
             else if(names.Checked && picks.Length==0)status.Text="Check a compatible port above or uncheck English names for a texture-only install.";
-            else if(names.Checked && picks.Any(p=>!p.Ready))status.Text="Review the Environment column. Uncheck unavailable ports before installing.";
+            else if(names.Checked && picks.Any(p=>!p.Ready))status.Text="Review the Support column. Uncheck unavailable ports before installing.";
             else if(textures.Checked && String.IsNullOrWhiteSpace(game.Text))status.Text="Choose your game folder. Setup looks for data\\ttdb\\vehicles.";
             else status.Text="Verify files is read-only. Install / Update applies the selected items. Build project exports models separately and does not install them.";
         }
@@ -242,8 +252,9 @@ public sealed class SetupWindow : Form {
         else if(list.Any(p=>p.Status=="VISE disabled"))hint="VISE is disabled. Check your port settings, then Rescan.";
         else if(list.All(p=>p.Direct || p.Status=="Textures only" || p.Status=="Missing VISE core"))
             hint="No VISE core detected. Use textures only if Manager does not recognize your port.";
-        else hint="No ready port. Check the Environment column and use Rescan after any changes.";
-        return "VISE check: "+hint+" No files changed.";
+        else hint="No ready port. Check the Support column and use Rescan after any changes.";
+        string engines=SuspectSummary(list);
+        return "VISE check: "+(engines==""?"":engines+"\r\n")+hint+" No files changed.";
     }
     void Scan() {
         if(busy)return;
@@ -287,8 +298,14 @@ public sealed class SetupWindow : Form {
             if(String.IsNullOrWhiteSpace(keep))keep=active!=null && active.Preferred && active.Game!=""?active.Game:initial!=null && initial.Game!=""?initial.Game:lib.Games.Count==1?lib.Games[0]:"";
             game.Text=keep;
             changing=false;ShowPath();RefreshState();
-            if(!names.Enabled && active!=null && !active.Ready && game.Text!="" && lib.Ports.Where(p=>p.Modern).Select(p=>p.Game).Distinct(Port.CI).Count()==1)
-                status.Text="Suspect 3.0.1 uses shared game textures. No compatible VISE script host was found. Install once for Classic and Native. The 3D project is a separate export.";
+            if(!names.Enabled && active!=null && !active.Ready && game.Text!="") {
+                var engines=lib.Ports.Where(p=>p.Modern).ToList();
+                bool shared=engines.Select(p=>p.Name).Distinct().Count()==2 &&
+                    engines.All(p=>Port.CI.Equals(game.Text,p.Game));
+                status.Text=shared?
+                    "Suspect 3.0.1 uses shared game textures. No compatible VISE script host was found. Install once for Classic and Native. The 3D project is a separate export.":
+                    "Suspect 3.0.1: check your game folder. Install badge textures once per game folder. English names need a compatible VISE host for each engine.";
+            }
             if(returning)status.Text=ViseResult(lib.Ports);
             if(lib.Limited && lib.Ports.Count==0)status.AppendText("\r\nSearch limit reached. Use Add folder to search a specific port or library.");
         };

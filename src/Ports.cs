@@ -76,6 +76,20 @@ public sealed class Port {
     static string VersionAt(string path,string manifest) {
         return Val(Json(Path.Combine(path,manifest)),"version","tag").TrimStart('v','V');
     }
+    // The 3.0.1 launcher still uses Classic 3.0.0, even when Native is absent.
+    static bool ClassicIn301(string home) {
+        string signal=Path.Combine(home,@"launcher\launcher-started.txt");
+        Safe(signal);
+        if(File.Exists(signal)) {
+            if(!Regular(signal) || new FileInfo(signal).Length>128)return false;
+            return Regex.IsMatch(File.ReadAllText(signal).Trim(),@"\A3\.0\.1 [1-9][0-9]{0,9}\z");
+        }
+        // Older layouts may only have the paired Native release manifest.
+        string nativePath=Path.Combine(home,"native");
+        Safe(nativePath);
+        return Regular(Path.Combine(nativePath,"suspect-native.exe")) &&
+            VersionAt(nativePath,"suspect-native.json")=="3.0.1";
+    }
     internal Port(string path,bool manual) {
         Safe(path);
         Folder=Path.GetFullPath(path).TrimEnd('\\');
@@ -129,12 +143,8 @@ public sealed class Port {
         if(Modern) {
             string build=VersionAt(Folder,sn?"suspect-native.json":"suspect-install.json");
             if(build=="" && sc)build=dir.Name.TrimStart('V','v');
-            bool paired=false;
-            if(sc && build=="3.0.0" && dir.Parent!=null && dir.Parent.Parent!=null && CI.Equals(dir.Parent.Name,"versions")){
-                string nativePath=Path.Combine(dir.Parent.Parent.FullName,"native");
-                Safe(nativePath);
-                paired=Regular(Path.Combine(nativePath,"suspect-native.exe")) && VersionAt(nativePath,"suspect-native.json")=="3.0.1";
-            }
+            bool paired=sc && !sn && build=="3.0.0" && dir.Parent!=null && dir.Parent.Parent!=null &&
+                CI.Equals(dir.Parent.Name,"versions") && ClassicIn301(dir.Parent.Parent.FullName);
             if(build!="3.0.1" && !paired)throw new IOException("Only Suspect 3.0.1 is listed.");
             Name="Suspect 3.0.1  /  "+(sn?"Native":"Classic");
         }
