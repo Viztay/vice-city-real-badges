@@ -1,8 +1,8 @@
-# Vice City Real Badges 2.6
+# Vice City Real Badges 2.6 Stable
 
 **Multi-Port Edition by Viztay** · Windows · English · Offline use
 
-[Player downloads](https://github.com/Viztay/vice-city-real-badges/releases) · [Vehicle audit](docs/Mesh-Checks.csv) · [Badge review](docs/Model-Review.md) · [Report a problem](https://github.com/Viztay/vice-city-real-badges/issues/new)
+[Download the player ZIP](https://github.com/Viztay/vice-city-real-badges/releases/download/v2.6.0/Vice-City-Real-Badges-2.6-Multi-Port.zip) · [Vehicle audit](docs/Mesh-Checks.csv) · [Badge review](docs/Model-Review.md) · [Report a problem](https://github.com/Viztay/vice-city-real-badges/issues/new)
 
 Vice City Real Badges updates vehicle lettering and emblems for GTA VI, Xbox build 1.0.2.1. Install / Update applies the shared textures and any selected VISE scripts. The new distant 3D lettering is part of the separate Studio project.
 
@@ -12,6 +12,7 @@ Vice City Real Badges updates vehicle lettering and emblems for GTA VI, Xbox bui
 
 ## Changes in 2.6
 
+- Added **Install VISE...** for the official VISE Manager, with a confirmation prompt, SHA-256 checks and a verified local cache. Suspect needs runtime log evidence before English names can be selected.
 - Rebuilt 22 distant emblem meshes for eight vehicles. The revised doors, fenders and tailgates keep the closer lettering as the camera moves away.
 - Corrected the Blast to Polaris Ranger. Updated the two artwork maps, VISE names and American English project entries.
 - Corrected the J4 relief map so that flat areas keep a neutral surface normal. The J4 monogram remains custom artwork.
@@ -47,6 +48,18 @@ Download **`Vice-City-Real-Badges-2.6-Multi-Port.zip`** from the 2.6 release. Us
 
 To undo the changes, choose the same game path and components, then select Restore selected. This restores the original game textures for all ports using that folder. It also removes recognized scripts from checked ports. Your separate Studio project is unaffected.
 
+## Install VISE for English names
+
+1. Close the game and its launcher. For badge textures alone, skip VISE entirely.
+2. Select **Install VISE...** and confirm to get the official [VISE Manager 1.2.0](https://github.com/letilav0/VISE/releases/tag/v1.2.0) for Windows x64. This requires WebView2 and internet access on first use. Setup verifies both the archive and the executable with SHA-256. A verified copy is cached under `%LOCALAPPDATA%\Viztay\VCRB\VISE-Manager-1.2.0`.
+3. In Manager, select a recognized port and install VISE with Luau. If the port is missing or unsupported, stop and use textures only. Do not force a custom install. Setup never installs VISE silently.
+4. Return to this window and select **Rescan**. If the port is missing, use **Add folder** to select its runtime folder. Once ready, check that port and **English names**. Select **Install / Update**, then **Verify files**.
+5. On Suspect 3.0.1, the installer also looks for evidence in `vise.log` that the target build matched and the Luau plugin loaded. If loading is unverified, leave English names off. A successful file check cannot confirm how the game renders the labels.
+
+Use VISE Manager separately to manage or remove VISE. **Restore selected** in this app only affects the mod. VISE Manager does not deploy the Studio project.
+
+[Suspect installation notes](https://github.com/DKSus17/Suspect/blob/v3.0.1/docs/INSTALLATION.md) · [Native 3.0.0 detection report](https://github.com/letilav0/VISE/issues/584). The report concerns the earlier Native build. Compatibility with 3.0.1 remains unconfirmed.
+
 ## Optional English names
 
 Enable **English names** and check only the ports you want to update. A script installed for one port has no effect on a different port. **Hide shared prefixes** suppresses 14 shared make labels and may leave make-only text blank on 27 other vehicles. Clear the option and reinstall the script to keep the prefixes. **Shift+F7** opens the ID overlay in supported environments.
@@ -65,7 +78,7 @@ The project is an offline export. Building or verifying it does not deploy 3D me
 
 The offline review covered 168 base vehicles at three detail levels and 90 separate emblem resources. Studio reported zero errors and a warning about the missing loader in the isolated test directory. **In-game verification is pending.** See the [offline tests](docs/Offline-Tests.md), [90 badge files](docs/Badge-Parts.csv), [texture changes](docs/Texture-Changes.csv) and [vehicle checklist](docs/Model-Checklist.csv).
 
-Run `src\Build.bat` to compile the Windows app. Keep all numbered data files. Run `Install.bat --check` from a terminal to verify package contents and startup without installing the mod.
+Use the current `main` branch for the Stable installer. The original `v2.6.0` tag predates the Manager button. Run `src\Build.bat` to compile the Windows app. Keep all numbered data files. Run `Install.bat --check` from a terminal to verify package contents and startup without installing the mod.
 
 Include the vehicle ID, engine version, installation type and near and distant screenshots when reporting a problem. Review copied diagnostic text for personal paths before posting.
 
