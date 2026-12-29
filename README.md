@@ -2,15 +2,15 @@
 
 **Multi-Port Edition by Viztay** · Windows · English · Offline use
 
-[Latest release](https://github.com/Viztay/vice-city-real-badges/releases/latest) · [Download the player ZIP](https://github.com/Viztay/vice-city-real-badges/releases/download/v2.6.0/Vice-City-Real-Badges-2.6-Multi-Port.zip) · [Vehicle audit](docs/Mesh-Checks.csv) · [Badge review](docs/Model-Review.md) · [Report a problem](https://github.com/Viztay/vice-city-real-badges/issues/new)
+[Latest release](https://github.com/Viztay/vice-city-real-badges/releases/latest) · [Download the player ZIP](https://github.com/Viztay/vice-city-real-badges/releases/latest/download/Vice-City-Real-Badges-2.6-Multi-Port.zip) · [Vehicle audit](docs/Mesh-Checks.csv) · [Badge review](docs/Model-Review.md) · [Report a problem](https://github.com/Viztay/vice-city-real-badges/issues/new)
 
-Vice City Real Badges updates vehicle lettering and emblems for GTA VI, Xbox build 1.0.2.1. Install / Update applies the shared textures and any selected VISE scripts. The new distant 3D lettering is part of the separate Studio project.
+Real badges and lettering for GTA VI on Windows. The optional English name catalog covers **168 vehicles from 44 makes**, including the Ford Mustang GT and Porsche 911. Badge textures work without VISE on supported Xbox 1.0.2.1 game files. The distant 3D lettering requires a separate Studio export.
 
-## Suspect 3.1.1 and installer 2.6.0.4
+## Installer 2.6.0.5 · Suspect and VISE updates
 
 [Suspect 3.1.1](https://github.com/DKSus17/Suspect/releases/tag/v3.1.1) ships **Native 3.1.1** and **Classic 3.1.0**. Both engine numbers are correct. Badges checks each engine independently.
 
-**Already using Badges 2.6?** Extract the current player ZIP into a new folder for the updated launcher. Select **Verify files**. If your checks pass, keep your installed textures and scripts. Recheck if the port changes a game folder, replaces files or moves the VISE runtime.
+**Already using Badges 2.6?** Extract the current player ZIP into a new folder. Open **Vice City Real Badges.exe** and select **Verify files**. If the checks pass, keep your installed textures and scripts. This update changes the installer and documentation only.
 
 **First installation?** Close the game and its launcher. Extract the full ZIP, open **Vice City Real Badges.exe**, select **Badge textures** and confirm the game folder. Choose **Install / Update** and then **Verify files**. Install textures once per shared game folder.
 
@@ -18,26 +18,28 @@ Vice City Real Badges updates vehicle lettering and emblems for GTA VI, Xbox bui
 
 [Port updates](#check-for-updates) · [Install or update](#install-or-update) · [Set up VISE](#install-vise-for-english-names) · [Check the English names](#english-name-validation)
 
-![Installer showing a simulated Suspect 3.1.1 setup with both engines and the Updates button](docs/setup.png)
+![Simulated Suspect 3.1.1 installation with a VISE update available for Native and textures only for Classic](docs/setup.png)
 
 ## Check for updates
 
-Open **Updates** in the top right. The number counts components with a newer stable release. Select **Check now** to refresh GitHub information. Use **Rescan** to refresh local files after changing a port.
+Open **Updates** to compare local versions with stable GitHub releases. The number counts available updates. **Check now** rereads the installed files and requests fresh release data. **Rescan** refreshes local detection. Use it after moving a port or adding a new installation.
+
+While the installer is open, it checks known installation files for changes every 45 seconds and when you return to the window. An update made elsewhere can therefore clear an old alert without restarting Badges. The top bar shows available port and VISE updates. Click the notice to see details.
 
 | Component | What the launcher checks | How to update |
 | --- | --- | --- |
 | Suspect | Launcher, Classic and Native separately | Use the Suspect launcher or **Release page** |
 | VISE | Installed runtime on each detected port | Select **Get VISE Manager...**, confirm, then install in Manager |
-| [Larp More Better](https://github.com/larp-more-better/larp-more-better/releases/latest) and [SandBar](https://github.com/SandBar-developer/VIctory-SandBar/releases/latest) | Recognized executables or package markers | Select **Release page** and follow the port's instructions |
+| [Larp More Better](https://github.com/larp-more-better/larp-more-better/releases/latest), [SandBar](https://github.com/SandBar-developer/VIctory-SandBar/releases/latest) and [LA-Port](https://github.com/linkoovosh/LA-Port/releases/latest) | Recognized executables or package markers | Select **Release page** and follow the port's instructions |
 | Other detected ports | Select the port and use **Track port...** to add its public GitHub repository | Enter `owner/repository`. Supply a local version only if detection fails. Update a manual version marked * after each change. |
 
-Checks run at startup and every 30 minutes while the window is open. Turn off automatic checks in **Updates** for manual use. No background service runs after you exit. Online checks request public release information from GitHub. Paths and installed versions stay on your PC. Settings are stored in `%LOCALAPPDATA%\Viztay\VCRB\updates.json`.
+GitHub checks run at startup and every 30 minutes while the window is open. Turn off automatic checks in **Updates** to check GitHub manually. Local monitoring still runs. No background service runs after you exit. Online checks request public release information from GitHub. Paths and installed versions stay on your PC. Settings are stored in `%LOCALAPPDATA%\Viztay\VCRB\updates.json`.
 
 Only stable numeric versions are compared. **Unavailable** can indicate a connection problem, a changed release format or a request limit. **Unknown version** means setup cannot compare your local copy. Version checks do not prove compatibility. Offline installation and verification still work.
 
 ## Changes in 2.6
 
-- Installer 2.6.0.4 recognizes Suspect 3.1.1 and nested Native runtime folders. It checks for port updates and offers the current official VISE Manager after confirmation.
+- Installer 2.6.0.5 refreshes installed versions while open, shows VISE alerts and detects LA-Port. It reads Suspect launcher and engine versions independently, including nested Native layouts. When a release omits an engine asset, setup can use the verified stable catalog.
 - The VISE check runs again when you return from Manager. Suspect requires matching build and Luau evidence from the most recent session before English names can be selected.
 - Rebuilt 22 distant emblem meshes for eight vehicles. The revised doors, fenders and tailgates keep the closer lettering as the camera moves away.
 - Corrected the Blast to Polaris Ranger. Updated the two artwork maps, VISE names and American English project entries.
@@ -77,7 +79,7 @@ To undo the changes, choose the same game path and components, then select Resto
 
 1. Close the game and its launcher. Select **Install VISE...**, **Update VISE...** or **Updates → Get VISE Manager...**. Check the version and confirm to download and open the [official Manager](https://github.com/letilav0/VISE/releases/latest). This step requires Windows x64, WebView2 and internet access.
 2. In Manager, select a recognized engine and install VISE with Luau. If the engine is missing or unsupported, use textures only. Do not force a custom install.
-3. In Badges, select **Rescan**. On Suspect, the latest session in `vise.log` must show a match for build `1.0.2.1` and a successful Luau plugin load. A fresh setup may lack this evidence. If you see **Textures only** or **VISE load unverified**, leave **English names** off.
+3. Return to Badges for a fresh scan. Use **Rescan** if needed. On Suspect, the latest session in `vise.log` must show a match for build `1.0.2.1` and a successful Luau plugin load. A fresh setup may lack this evidence. If you see **Textures only** or **VISE load unverified**, leave **English names** off.
 4. For a ready engine, select its checkbox and **English names**. If the textures are already installed, clear **Badge textures**. Select **Install / Update**, then **Verify files**. Repeat for each compatible engine. Checking one engine does not confirm the other.
 
 Badges follows the [nested Native layout](https://github.com/letilav0/VISE/blob/v1.2.1/tools/vise-manager/src-tauri/src/runners.rs) when present. If setup cannot verify the host, keep textures only. Do not copy DLLs or scripts between folders.
@@ -122,10 +124,10 @@ The project is an offline export. Building or verifying it does not deploy 3D me
 
 The offline review covered 168 base vehicles at three detail levels and 90 separate emblem resources. Studio reported zero errors and a warning about the missing loader in the isolated test directory. **In-game verification is pending.** See the [offline tests](docs/Offline-Tests.md), [90 badge files](docs/Badge-Parts.csv), [texture changes](docs/Texture-Changes.csv) and [vehicle checklist](docs/Model-Checklist.csv).
 
-Use the current `main` branch for the Stable installer. The original `v2.6.0` tag predates the Manager button. Run `src\Build.bat` to compile the Windows app. Keep all numbered data files. Run `Install.bat --check` from a terminal to verify package contents and startup without installing the mod.
+Use the source linked in the release notes for this installer. Run `src\Build.bat` to compile the Windows app. Keep all numbered data files. Run `Install.bat --check` from a terminal to verify package contents and startup without installing the mod.
 
 Include the vehicle ID, engine version, installation type and near and distant screenshots when reporting a problem. Review copied diagnostic text for personal paths before posting.
 
 [Credits](CREDITS.txt) · [License](LICENSE) · [Vehicle names](docs/Vehicles.csv)
 
-This independent fan project is unaffiliated with Rockstar Games, Take-Two and vehicle manufacturers. All trademarks belong to their owners.
+An independent fan project. All trademarks belong to their respective owners.
