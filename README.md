@@ -6,13 +6,22 @@
 
 Vice City Real Badges updates vehicle lettering and emblems for GTA VI, Xbox build 1.0.2.1. Install / Update applies the shared textures and any selected VISE scripts. The new distant 3D lettering is part of the separate Studio project.
 
-**Suspect 3.0.1** · Use **Badge textures** for Classic and Native. The standard installation supports shared textures only. English names need a separate VISE host. The 3D project requires a separate workflow and has not been tested in the running game.
+## Suspect 3.0.1 setup
+
+**Classic only, Native only, or both** · Download the player ZIP and extract it. Open **Vice City Real Badges.exe** with the game and Suspect launcher closed.
+
+1. For **logos**, check **Badge textures** and confirm the game folder. Leave **English names** off. Select **Install / Update**, then **Verify files**. If both engines use the same folder, install once. For separate game folders, repeat for each copy.
+2. For **English names**, use **Install VISE...** to open the official Manager. Check each engine separately. Only continue if Manager recognizes that engine and setup confirms VISE with Luau. If setup shows **Textures only** or **VISE load unverified**, leave names off for that engine. The checkboxes next to the engines select name scripts.
+3. For an existing 2.6 installation, download the updated ZIP for installer **2.6.0.3**. The texture data is unchanged. Choose **Verify files** to check an existing installation.
+
+VISE support remains unconfirmed on both Suspect engines. The installer cannot add runtime support to an engine. The 3D project requires a separate export.
 
 ![Setup for Suspect 3.0.1 showing both engines and the Studio project controls](docs/setup.png)
 
 ## Changes in 2.6
 
-- Added **Install VISE...** for the official VISE Manager, with a confirmation prompt, SHA-256 checks and a verified local cache. Setup checks ports once when you return from Manager. Suspect needs matching build and Luau evidence from the same latest session before English names can be selected.
+- Installer 2.6.0.3 detects Classic on its own using the Suspect 3.0.1 launcher record. The VISE dialog shows the status of each detected engine separately.
+- Added **Install VISE...** for the official VISE Manager, with a confirmation prompt, SHA-256 checks and a verified local cache. Setup checks ports once when you return from Manager. Suspect needs matching build and Luau evidence from the most recent session before English names can be selected.
 - Rebuilt 22 distant emblem meshes for eight vehicles. The revised doors, fenders and tailgates keep the closer lettering as the camera moves away.
 - Corrected the Blast to Polaris Ranger. Updated the two artwork maps, VISE names and American English project entries.
 - Corrected the J4 relief map so that flat areas keep a neutral surface normal. The J4 monogram remains custom artwork.
@@ -54,7 +63,7 @@ To undo the changes, choose the same game path and components, then select Resto
 2. Select **Install VISE...** and confirm to get the official [VISE Manager 1.2.0](https://github.com/letilav0/VISE/releases/tag/v1.2.0) for Windows x64. This requires WebView2 and internet access on first use. Setup verifies both the archive and the executable with SHA-256. A verified copy is cached under `%LOCALAPPDATA%\Viztay\VCRB\VISE-Manager-1.2.0`.
 3. In Manager, select a recognized port and install VISE with Luau. If the port is missing or unsupported, stop and use textures only. Do not force a custom install. Setup never installs VISE silently.
 4. Return to setup for an automatic check. Select **Rescan** to check again. If the port is missing, use **Add folder** to select its runtime folder. Once ready, check that port and **English names**. Select **Install / Update**, then **Verify files**.
-5. On Suspect 3.0.1, the installer checks the latest session in `vise.log` that the target build matched and the Luau plugin loaded. If loading is unverified, leave English names off. A successful file check cannot confirm how the game renders the labels.
+5. On Suspect 3.0.1, the installer checks each engine's latest `vise.log` session for a matching game build and a successful Luau plugin load. If loading is unverified, leave English names off. A successful file check cannot confirm how the game renders the labels.
 
 Use VISE Manager separately to manage or remove VISE. **Restore selected** in this app only affects the mod. VISE Manager does not deploy the Studio project.
 
