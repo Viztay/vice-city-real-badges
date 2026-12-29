@@ -169,6 +169,9 @@ public sealed class Port {
         else if(proxyDisabled || off) Status="VISE disabled";
         else if((target!="" && target!=Build) || (profileBuild!="" && profileBuild!=Build) || !provesBuild) Status="Check build 1.0.2.1";
         else if(Version!="" && (!System.Version.TryParse(Version,out parsed) || parsed<new System.Version(0,9,5))) Status="Update VISE";
+        else if(Modern && (log.IndexOf("matched target image: build='1.0.2.1'",StringComparison.OrdinalIgnoreCase)<0 ||
+                log.IndexOf("loaded plugin 'vise-luau.asi'",StringComparison.OrdinalIgnoreCase)<0))
+            Status="VISE load unverified";
         else if(runner==null && !native && !Regular(Path.Combine(Folder,"xinput1_4.dll")) && log.Length==0) Status="Check port folder";
         else {
             Ready=true;

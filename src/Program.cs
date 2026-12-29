@@ -4,12 +4,12 @@ using System.Reflection;
 using System.Windows.Forms;
 using System.Drawing;
 
-[assembly: AssemblyTitle("Vice City Real Badges 2.6 - Multi-Port Edition")]
+[assembly: AssemblyTitle("Vice City Real Badges 2.6 Stable - Multi-Port Edition")]
 [assembly: AssemblyDescription("Vehicle textures, VISE names and offline Studio project builder")]
 [assembly: AssemblyCompany("Viztay")]
 [assembly: AssemblyProduct("Vice City Real Badges")]
 [assembly: AssemblyVersion("2.6.0.0")]
-[assembly: AssemblyFileVersion("2.6.0.0")]
+[assembly: AssemblyFileVersion("2.6.0.1")]
 
 namespace Viztay {
     internal static class Program {
@@ -42,7 +42,7 @@ namespace Viztay {
                     return check && !shown ? 3 : 0;
                 }
             } catch (Exception ex) {
-                if (!check) MessageBox.Show(ex.GetBaseException().Message, "Vice City Real Badges 2.6 - Multi-Port Edition",
+                if (!check) MessageBox.Show(ex.GetBaseException().Message, "Vice City Real Badges 2.6 Stable - Multi-Port Edition",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return 1;
             }

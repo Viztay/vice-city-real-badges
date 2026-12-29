@@ -14,7 +14,7 @@ public sealed class SetupWindow : Form {
     readonly ListView ports=new ListView();
     readonly ComboBox game=new ComboBox();
     readonly CheckBox names, textures, hide;
-    readonly Button scan,add,all,browse,install,verify,restore,studio,checkProject,copy;
+    readonly Button scan,add,all,browse,install,verify,restore,studio,checkProject,copy,vise;
     readonly ProgressBar bar=new ProgressBar();
     readonly TextBox status=new TextBox();
     readonly Label count,detail;
@@ -38,14 +38,14 @@ public sealed class SetupWindow : Form {
     public SetupWindow(string assets) {
         data=assets;
         SuspendLayout();
-        Text="Vice City Real Badges 2.6 - Multi-Port Edition  |  Viztay";
+        Text="Vice City Real Badges 2.6 Stable - Multi-Port Edition  |  Viztay";
         Font=new Font("Segoe UI",10);AutoScaleMode=AutoScaleMode.None;
         ClientSize=new Size(806,700);
         AutoScroll=true; FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
         Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         BackColor=Color.FromArgb(246,249,252);
         var head=new Panel{BackColor=ink,Location=Point.Empty,Size=new Size(806,86)};Controls.Add(head);
-        Line(head,"VIZTAY      /      2.6      /      MULTI-PORT EDITION",22,7,500,24,9,Color.FromArgb(99,232,205),FontStyle.Bold);
+        Line(head,"VIZTAY      /      2.6 STABLE      /      MULTI-PORT EDITION",22,7,500,24,9,Color.FromArgb(99,232,205),FontStyle.Bold);
         Line(head,"Vice City Real Badges",19,27,530,51,23,Color.White,FontStyle.Bold);
         Line(head,"XBOX  1.0.2.1",640,15,144,26,10,Color.FromArgb(235,240,246),FontStyle.Bold);
         Line(head,"WINDOWS    /    OFFLINE",640,39,154,24,8,Color.FromArgb(143,193,202),FontStyle.Bold);
@@ -63,7 +63,10 @@ public sealed class SetupWindow : Form {
         ports.Columns.Add("Port / release",257);ports.Columns.Add("VISE",84);
         ports.Columns.Add("Support",181);ports.Columns.Add("English names",203);Controls.Add(ports);
         detail=Line(this,"",23,245,760,24,9,muted,FontStyle.Regular);
-        Line(this,"Requires VISE 0.9.5+ with Luau. Select a compatible port above.",246,272,530,28,9.5f,muted,FontStyle.Regular);
+        Line(this,"Requires a compatible VISE host with Luau and Game UI.",246,272,387,28,9.2f,muted,FontStyle.Regular);
+        vise=Make("Install VISE...",640,270,141,32,Color.FromArgb(21,62,81),Color.White);
+        vise.AccessibleDescription="Get and open the official VISE Manager for supported Windows ports.";
+        vise.Click+=delegate{OfferVise();};
         hide=Toggle("Hide shared prefixes",303);
         Line(this,"Hides 14 shared labels. This may also affect 27 other vehicles.",246,303,538,28,9.3f,muted,FontStyle.Regular);
         var sep=new Panel{Bounds=new Rectangle(25,338,756,1),BackColor=Color.FromArgb(205,219,229)};Controls.Add(sep);
@@ -102,7 +105,7 @@ public sealed class SetupWindow : Form {
             var p=(Port)ports.Items[e.Index].Tag;
             if(!p.Ready && !File.Exists(p.Script)){
                 e.NewValue=CheckState.Unchecked;
-                status.Text="This port has no compatible VISE setup. Use Badge textures and select its game folder.";
+                status.Text="No compatible VISE host detected. Use Badge textures. Install VISE is optional for supported ports.";
             } else if(!names.Checked)names.Checked=true;
         };
         ports.ItemChecked+=delegate {if(!changing)RefreshState();};
@@ -146,6 +149,43 @@ public sealed class SetupWindow : Form {
         ResumeLayout(true);
         verify.Select();
     }
+    void OfferVise() {
+        if(busy)return;
+        string message="VISE Manager 1.2.0  /  Windows x64\r\n\r\n"+
+            "Use this for English names on a supported port. Badge textures work without VISE. "+
+            "VISE does not install the 3D project.\r\n\r\n"+
+            "Suspect 3.0.1 support is unconfirmed. If Manager does not recognize the port, stop and use textures only. "+
+            "Do not force a custom install.\r\n\r\n"+
+            "Close the game and its launcher. In Manager, select your supported port and install VISE with Luau. "+
+            "Return here and click Rescan.\r\n\r\n"+
+            "Download and open the official Manager from github.com/letilav0/VISE? "+
+            "Setup checks the SHA-256 hashes and reuses a verified local copy when available.";
+        if(MessageBox.Show(this,message,"Install VISE with the official Manager",
+            MessageBoxButtons.YesNo,MessageBoxIcon.Information,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
+        busy=true;RefreshState();bar.Style=ProgressBarStyle.Marquee;
+        status.Text="Checking the official VISE Manager download. No game files will be changed by this step.";
+        var worker=new BackgroundWorker();
+        worker.DoWork+=delegate(object sender,DoWorkEventArgs e) {
+            e.Result=ViseManager.Prepare(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
+        };
+        worker.RunWorkerCompleted+=delegate(object sender,RunWorkerCompletedEventArgs e) {
+            worker.Dispose();
+            if(IsDisposed || Disposing || !IsHandleCreated)return;
+            bar.Style=ProgressBarStyle.Blocks;busy=false;RefreshState();
+            try {
+                if(e.Error!=null)throw e.Error;
+                ViseManager.Open((string)e.Result);
+                status.Text="VISE Manager opened. Install only on a recognized port, then click Rescan. "+
+                    "If ready, check the port and English names, then select Install / Update.";
+            } catch(Exception ex) {
+                status.Text="VISE Manager could not open. "+ex.GetBaseException().Message+
+                    "\r\nManual download: "+ViseManager.Release;
+                MessageBox.Show(this,status.Text+"\r\n\r\nBadge textures are still available offline.",
+                    "VISE Manager unavailable",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+            }
+        };
+        worker.RunWorkerAsync();
+    }
     void ShowPath() {
         var it=ports.SelectedItems.Count==0?null:ports.SelectedItems[0];
         detail.Text=it==null?"Select a row to see its folder. Double-click to use its game path.":((Port)it.Tag).Folder;
@@ -168,7 +208,7 @@ public sealed class SetupWindow : Form {
         bool selectable=ports.Items.Cast<ListViewItem>().Any(item=>((Port)item.Tag).Ready || File.Exists(((Port)item.Tag).Script));
         names.Enabled=!busy && selectable;
         all.Enabled=!busy && names.Checked && selectable;
-        checkProject.Enabled=copy.Enabled=!busy;
+        vise.Enabled=checkProject.Enabled=copy.Enabled=!busy;
         game.Enabled=browse.Enabled=!busy;
         studio.Enabled=!busy && !String.IsNullOrWhiteSpace(game.Text);
         verify.Enabled=restore.Enabled=!busy && valid;
