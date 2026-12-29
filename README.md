@@ -2,19 +2,19 @@
 
 **Multi-Port Edition by Viztay** · Windows · English · Offline use
 
-[Download the player ZIP](https://github.com/Viztay/vice-city-real-badges/releases/download/v2.6.0/Vice-City-Real-Badges-2.6-Multi-Port.zip) · [Vehicle audit](docs/Mesh-Checks.csv) · [Badge review](docs/Model-Review.md) · [Report a problem](https://github.com/Viztay/vice-city-real-badges/issues/new)
+[Latest release](https://github.com/Viztay/vice-city-real-badges/releases/latest) · [Download the player ZIP](https://github.com/Viztay/vice-city-real-badges/releases/download/v2.6.0/Vice-City-Real-Badges-2.6-Multi-Port.zip) · [Vehicle audit](docs/Mesh-Checks.csv) · [Badge review](docs/Model-Review.md) · [Report a problem](https://github.com/Viztay/vice-city-real-badges/issues/new)
 
 Vice City Real Badges updates vehicle lettering and emblems for GTA VI, Xbox build 1.0.2.1. Install / Update applies the shared textures and any selected VISE scripts. The new distant 3D lettering is part of the separate Studio project.
 
 ## Suspect 3.0.1 setup
 
-**Classic only, Native only, or both** · Download the player ZIP and extract it. Open **Vice City Real Badges.exe** with the game and Suspect launcher closed.
+**Logos** work from the game's texture files. Close the game and launcher, extract the player ZIP, open **Vice City Real Badges.exe** and select **Badge textures**. Check the game folder, then choose **Install / Update** and **Verify files**. Install once if Classic and Native share the same game folder.
 
-1. For **logos**, check **Badge textures** and confirm the game folder. Leave **English names** off. Select **Install / Update**, then **Verify files**. If both engines use the same folder, install once. For separate game folders, repeat for each copy.
-2. For **English names**, use **Install VISE...** to open the official Manager. Check each engine separately. Only continue if Manager recognizes that engine and setup confirms VISE with Luau. If setup shows **Textures only** or **VISE load unverified**, leave names off for that engine. The checkboxes next to the engines select name scripts.
-3. For an existing 2.6 installation, download the updated ZIP for installer **2.6.0.3**. The texture data is unchanged. Choose **Verify files** to check an existing installation.
+**English names** require VISE with Luau and Game UI. [VISE 1.2.1](https://github.com/letilav0/VISE/releases/tag/v1.2.1) adds detection of **Suspect Native v3** in its installer and Manager. Classic support is still unconfirmed. Neither engine has been verified in game here.
 
-VISE support remains unconfirmed on both Suspect engines. The installer cannot add runtime support to an engine. The 3D project requires a separate export.
+> **Using Native?** Download **VISE Manager 1.2.1** from the official release above. The **Install VISE...** button in the current Badges installer (2.6.0.3) still downloads **1.2.0**. The Badges ZIP and EXE are unchanged.
+
+[Check the English names](#english-name-validation) · [Install or update](#install-or-update) · [Set up VISE](#install-vise-for-english-names)
 
 ![Setup for Suspect 3.0.1 showing both engines and the Studio project controls](docs/setup.png)
 
@@ -32,8 +32,8 @@ VISE support remains unconfirmed on both Suspect engines. The installer cannot a
 
 | Environment | Install / Update | English names |
 | --- | --- | --- |
-| Suspect 3.0.1 / Classic | Shared textures | No bundled VISE |
-| Suspect 3.0.1 / Native | Shared textures | No bundled VISE |
+| Suspect 3.0.1 / Classic | Shared textures | VISE compatibility unconfirmed |
+| Suspect 3.0.1 / Native | Shared textures | VISE 1.2.1 detects Native v3. In-game names unverified. |
 | Other Windows ports with matching game files | Shared textures after file checks | Requires compatible VISE |
 | Windows VISE 0.9.5+ with Luau and Game UI | Optional script for each selected port | 168 catalog entries |
 | Vice City Studio 0.7.0 | Separate local export | Two American English resources in the export |
@@ -59,19 +59,36 @@ To undo the changes, choose the same game path and components, then select Resto
 
 ## Install VISE for English names
 
-1. Close the game and its launcher. For badge textures alone, skip VISE entirely.
-2. Select **Install VISE...** and confirm to get the official [VISE Manager 1.2.0](https://github.com/letilav0/VISE/releases/tag/v1.2.0) for Windows x64. This requires WebView2 and internet access on first use. Setup verifies both the archive and the executable with SHA-256. A verified copy is cached under `%LOCALAPPDATA%\Viztay\VCRB\VISE-Manager-1.2.0`.
-3. In Manager, select a recognized port and install VISE with Luau. If the port is missing or unsupported, stop and use textures only. Do not force a custom install. Setup never installs VISE silently.
-4. Return to setup for an automatic check. Select **Rescan** to check again. If the port is missing, use **Add folder** to select its runtime folder. Once ready, check that port and **English names**. Select **Install / Update**, then **Verify files**.
-5. On Suspect 3.0.1, the installer checks each engine's latest `vise.log` session for a matching game build and a successful Luau plugin load. If loading is unverified, leave English names off. A successful file check cannot confirm how the game renders the labels.
+1. Close the game and launcher. For Native, download `VISE-Manager-1.2.1-windows-x64.zip` from the [official VISE 1.2.1 release](https://github.com/letilav0/VISE/releases/tag/v1.2.1), extract it and open Manager. Windows x64, WebView2 and internet access are required. The Badges installer's built-in download is pinned to [Manager 1.2.0](https://github.com/letilav0/VISE/releases/tag/v1.2.0).
+2. In Manager, select a recognized engine and install VISE with Luau. If the engine is missing or unsupported, use textures only. Do not force a custom install.
+3. In Badges, select **Rescan**. On Suspect, the latest session in `vise.log` must show a match for build `1.0.2.1` and a successful Luau plugin load. A fresh setup may lack this evidence. If you see **Textures only** or **VISE load unverified**, leave **English names** off.
+4. For a ready engine, select its checkbox and **English names**. If the textures are already installed, clear **Badge textures**. Select **Install / Update**, then **Verify files**. Repeat for each compatible engine. Checking one engine does not confirm the other.
 
-Use VISE Manager separately to manage or remove VISE. **Restore selected** in this app only affects the mod. VISE Manager does not deploy the Studio project.
+Some Native layouts use a [nested runtime folder](https://github.com/letilav0/VISE/blob/v1.2.1/tools/vise-manager/src-tauri/src/runners.rs). If Manager recognizes Native but Badges does not show it as ready, keep the texture installation and report the two version numbers and the status shown. Do not move DLLs or scripts between folders.
 
-[Suspect installation notes](https://github.com/DKSus17/Suspect/blob/v3.0.1/docs/INSTALLATION.md) · [Native 3.0.0 detection report](https://github.com/letilav0/VISE/issues/584). The report concerns the earlier Native build. Compatibility with 3.0.1 remains unconfirmed.
+Use Manager to manage or remove VISE. **Restore selected** in Badges only affects the mod. Neither tool deploys the separate 3D project.
 
-## Optional English names
+## English name validation
 
-Enable **English names** and check only the ports you want to update. A script installed for one port has no effect on a different port. **Hide shared prefixes** suppresses 14 shared make labels and may leave make-only text blank on 27 other vehicles. Clear the option and reinstall the script to keep the prefixes. **Shift+F7** opens the ID overlay in supported environments.
+**168 of 168 vehicle IDs passed offline** with the 2.6 script and VISE 1.2.1. The checks covered the [vehicle catalog](docs/Vehicles.csv), makes, model labels and variants. Counts below include multiple text labels per vehicle.
+
+| Hide shared prefixes | Labels accepted offline | Vehicle IDs matched |
+| --- | ---: | ---: |
+| On (default) | 477 / 477 | 168 / 168 |
+| Off | 463 / 463 | 168 / 168 |
+
+The default profile hides 14 shared make labels. This may leave make-only text blank on 27 other vehicles. Clear **Hide shared prefixes** and reinstall the script to keep those prefixes. The two 1995 Dodge Ram models share a primary label. The 2500 has separate full-name and variant labels.
+
+**Check your installation.** After a normal offline game session, look in the active engine's latest `vise.log` for `[VCRB 2.6] English labels submitted: 477/477.` or `463/463.` for the other profile. A lower count means some labels were rejected. **Verify files** checks the installed files. Only an in-game check can confirm the text shown on screen. **Shift+F7** opens the optional vehicle ID overlay on supported hosts.
+
+<details>
+<summary>How the offline checks were run</summary>
+
+The [stock VISE test host](https://github.com/letilav0/VISE/blob/v1.2.1/hosts/mod-test/main.cpp#L1860-L1875) omits the `text_override` callback [required by Luau](https://github.com/letilav0/VISE/blob/v1.2.1/plugins/luau/src/plugin.cpp#L15051-L15065). It returned `not_supported` for both profiles.
+
+A local test host connected the official Luau plugin to [VISE Core's text override function](https://github.com/letilav0/VISE/blob/v1.2.1/core/src/game_ui.cpp#L27145-L27148), with the text service and test thread marked ready. The host simulated the game and supplied exact 64-bit model IDs. Each profile ran in a fresh process. All submitted keys and text matched the [label table](docs/Manufacturers.csv), and all simulated model lookups returned the expected ID. These results cover the script and API under test conditions. Live engine loading and rendering remain untested.
+
+</details>
 
 ## Optional [Vice City Studio 0.7.0](https://github.com/DVS-code/Vice-City-Studio/releases/tag/v0.7.0) project
 
