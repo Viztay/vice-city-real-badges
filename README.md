@@ -12,7 +12,7 @@ Vice City Real Badges updates vehicle lettering and emblems for GTA VI, Xbox bui
 
 ## Changes in 2.6
 
-- Added **Install VISE...** for the official VISE Manager, with a confirmation prompt, SHA-256 checks and a verified local cache. Suspect needs runtime log evidence before English names can be selected.
+- Added **Install VISE...** for the official VISE Manager, with a confirmation prompt, SHA-256 checks and a verified local cache. Setup checks ports once when you return from Manager. Suspect needs matching build and Luau evidence from the same latest session before English names can be selected.
 - Rebuilt 22 distant emblem meshes for eight vehicles. The revised doors, fenders and tailgates keep the closer lettering as the camera moves away.
 - Corrected the Blast to Polaris Ranger. Updated the two artwork maps, VISE names and American English project entries.
 - Corrected the J4 relief map so that flat areas keep a neutral surface normal. The J4 monogram remains custom artwork.
@@ -53,8 +53,8 @@ To undo the changes, choose the same game path and components, then select Resto
 1. Close the game and its launcher. For badge textures alone, skip VISE entirely.
 2. Select **Install VISE...** and confirm to get the official [VISE Manager 1.2.0](https://github.com/letilav0/VISE/releases/tag/v1.2.0) for Windows x64. This requires WebView2 and internet access on first use. Setup verifies both the archive and the executable with SHA-256. A verified copy is cached under `%LOCALAPPDATA%\Viztay\VCRB\VISE-Manager-1.2.0`.
 3. In Manager, select a recognized port and install VISE with Luau. If the port is missing or unsupported, stop and use textures only. Do not force a custom install. Setup never installs VISE silently.
-4. Return to this window and select **Rescan**. If the port is missing, use **Add folder** to select its runtime folder. Once ready, check that port and **English names**. Select **Install / Update**, then **Verify files**.
-5. On Suspect 3.0.1, the installer also looks for evidence in `vise.log` that the target build matched and the Luau plugin loaded. If loading is unverified, leave English names off. A successful file check cannot confirm how the game renders the labels.
+4. Return to setup for an automatic check. Select **Rescan** to check again. If the port is missing, use **Add folder** to select its runtime folder. Once ready, check that port and **English names**. Select **Install / Update**, then **Verify files**.
+5. On Suspect 3.0.1, the installer checks the latest session in `vise.log` that the target build matched and the Luau plugin loaded. If loading is unverified, leave English names off. A successful file check cannot confirm how the game renders the labels.
 
 Use VISE Manager separately to manage or remove VISE. **Restore selected** in this app only affects the mod. VISE Manager does not deploy the Studio project.
 
