@@ -1,5 +1,17 @@
 # Installer and offline checks for 2.6 Stable
 
+## Installer 2.6.0.5
+
+| Test | Result |
+| --- | --- |
+| Local update while open | A simulated Native 3.0.1 and VISE 1.2.0 installation changed to 3.1.1 and 1.2.1. The local change check cleared both alerts. The manual Check now button also refreshed the disk and remote data. |
+| Engine versions | Separate Classic and Native numbers passed with real and simulated release metadata. A simulated future Classic 3.1.1 asset was recognized. A catalog with the wrong digest was rejected. |
+| Other ports | Verified Larp More Better and SandBar metadata, LA-Port launcher tag parsing, custom mapping and rediscovery of a saved folder. |
+| VISE | The main window showed an available update and offered Update VISE. Downloaded and verified Manager 1.2.1 without running it. Invalid archives, checksums and download origins were rejected. |
+| Distribution | Verified installer startup and data from the source directory, player directory and extracted ZIP. The mod data remains unchanged. |
+
+These checks did not install VISE, update a port, run the game or establish compatibility in game. The screenshot uses simulated data.
+
 ## Installer 2.6.0.4
 
 | Test | Result |
