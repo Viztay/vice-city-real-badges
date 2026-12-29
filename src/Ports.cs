@@ -53,13 +53,16 @@ public sealed class Port {
         try {
             if (!Regular(file)) return "";
             using (var f=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete)) {
+                // Never combine build and plugin evidence from different boots.
+                const int limit=1048576;
+                bool truncated=f.Length>limit;
+                if(truncated)f.Position=f.Length-limit;
                 using(var reader=new StreamReader(f,Encoding.UTF8)) {
-                    var chars=new char[65536];
-                    string head=new string(chars,0,reader.ReadBlock(chars,0,chars.Length));
-                    if (f.Length<=65536) return head;
-                    reader.DiscardBufferedData();
-                    f.Position=Math.Max(0,f.Length-131072);
-                    return head+"\n"+reader.ReadToEnd();
+                    var chars=new char[limit];
+                    string text=new string(chars,0,reader.ReadBlock(chars,0,chars.Length));
+                    int start=text.LastIndexOf("vise_core bootstrap started",StringComparison.OrdinalIgnoreCase);
+                    if(start>=0)return text.Substring(start);
+                    return truncated?"":text;
                 }
             }
         } catch {return "";}

@@ -19,7 +19,7 @@ public sealed class SetupWindow : Form {
     readonly TextBox status=new TextBox();
     readonly Label count,detail;
     readonly List<string> extra=new List<string>();
-    bool busy,changing;
+    bool busy,changing,managerPending,leftForManager;
     Label Line(Control parent,string text,int x,int y,int w,int h,float em,Color color,FontStyle style) {
         var label=new Label{Text=text,Location=new Point(x,y),Size=new Size(w,h),Font=new Font("Segoe UI",em,style),
             ForeColor=color,UseMnemonic=false,BackColor=Color.Transparent,TextAlign=ContentAlignment.MiddleLeft,AutoEllipsis=true};
@@ -145,6 +145,10 @@ public sealed class SetupWindow : Form {
         verify.Click+=delegate{StartTask("Verify");};
         restore.Click+=delegate{StartTask("Restore");};
         FormClosing+=delegate(object s,FormClosingEventArgs e){if(busy && bar.Style!=ProgressBarStyle.Marquee){e.Cancel=true;System.Media.SystemSounds.Beep.Play();}};
+        Deactivate+=delegate{if(managerPending)leftForManager=true;};
+        Activated+=delegate{
+            if(managerPending && leftForManager && !busy && !Disposing && !IsDisposed)Scan();
+        };
         Shown+=delegate{Scan();};
         ResumeLayout(true);
         verify.Select();
@@ -157,7 +161,7 @@ public sealed class SetupWindow : Form {
             "Suspect 3.0.1 support is unconfirmed. If Manager does not recognize the port, stop and use textures only. "+
             "Do not force a custom install.\r\n\r\n"+
             "Close the game and its launcher. In Manager, select your supported port and install VISE with Luau. "+
-            "Return here and click Rescan.\r\n\r\n"+
+            "Return here for an automatic check. Use Rescan to check again.\r\n\r\n"+
             "Download and open the official Manager from github.com/letilav0/VISE? "+
             "Setup checks the SHA-256 hashes and reuses a verified local copy when available.";
         if(MessageBox.Show(this,message,"Install VISE with the official Manager",
@@ -174,10 +178,12 @@ public sealed class SetupWindow : Form {
             bar.Style=ProgressBarStyle.Blocks;busy=false;RefreshState();
             try {
                 if(e.Error!=null)throw e.Error;
+                status.Text="Install VISE with Luau only on a recognized port. Return here for an automatic check or click Rescan.";
+                managerPending=true;
+                leftForManager=Form.ActiveForm!=this;
                 ViseManager.Open((string)e.Result);
-                status.Text="VISE Manager opened. Install only on a recognized port, then click Rescan. "+
-                    "If ready, check the port and English names, then select Install / Update.";
             } catch(Exception ex) {
+                managerPending=leftForManager=false;
                 status.Text="VISE Manager could not open. "+ex.GetBaseException().Message+
                     "\r\nManual download: "+ViseManager.Release;
                 MessageBox.Show(this,status.Text+"\r\n\r\nBadge textures are still available offline.",
@@ -224,11 +230,28 @@ public sealed class SetupWindow : Form {
             else status.Text="Verify files is read-only. Install / Update applies the selected items. Build project exports models separately and does not install them.";
         }
     }
+    static string ViseResult(IEnumerable<Port> found) {
+        var list=found.ToList();
+        int ready=list.Count(p=>p.Ready && !p.Unconfirmed);
+        string hint;
+        if(ready>0)hint=ready+" ready. Check the desired port and English names, then select Install / Update.";
+        else if(list.Any(p=>p.Ready))hint="Confirm the VISE version before selecting English names.";
+        else if(list.Count==0)hint="No port found. Use Add folder to locate the port, then Rescan.";
+        else if(list.Any(p=>p.Status=="VISE load unverified"))hint="The latest Suspect log does not confirm the build and Luau together. Use textures only.";
+        else if(list.Any(p=>p.Status=="Luau plugin missing"))hint="Luau is missing. Check the plugin in Manager, then Rescan.";
+        else if(list.Any(p=>p.Status=="VISE disabled"))hint="VISE is disabled. Check your port settings, then Rescan.";
+        else if(list.All(p=>p.Direct || p.Status=="Textures only" || p.Status=="Missing VISE core"))
+            hint="No VISE core detected. Use textures only if Manager does not recognize your port.";
+        else hint="No ready port. Check the Environment column and use Rescan after any changes.";
+        return "VISE check: "+hint+" No files changed.";
+    }
     void Scan() {
         if(busy)return;
         var roots=extra.ToArray();
         var previous=new HashSet<string>(Selected().Select(p=>p.Folder),Port.CI);
-        bool first=ports.Items.Count==0;
+        bool returning=managerPending;
+        managerPending=leftForManager=false;
+        bool first=!returning && ports.Items.Count==0;
         busy=true;RefreshState();status.Text="Searching local Suspect and VISE folders and launcher settings...";
         bar.Style=ProgressBarStyle.Marquee;
         var worker=new BackgroundWorker();
@@ -266,6 +289,7 @@ public sealed class SetupWindow : Form {
             changing=false;ShowPath();RefreshState();
             if(!names.Enabled && active!=null && !active.Ready && game.Text!="" && lib.Ports.Where(p=>p.Modern).Select(p=>p.Game).Distinct(Port.CI).Count()==1)
                 status.Text="Suspect 3.0.1 uses shared game textures. No compatible VISE script host was found. Install once for Classic and Native. The 3D project is a separate export.";
+            if(returning)status.Text=ViseResult(lib.Ports);
             if(lib.Limited && lib.Ports.Count==0)status.AppendText("\r\nSearch limit reached. Use Add folder to search a specific port or library.");
         };
         worker.RunWorkerAsync();
