@@ -35,7 +35,11 @@ public sealed class SetupWindow : Form {
             Font=new Font("Segoe UI",11,FontStyle.Bold),ForeColor=ink};
         Controls.Add(c);return c;
     }
-    public SetupWindow(string assets) {
+    public SetupWindow(string assets,bool enableUpdates=true) {
+        online=enableUpdates;
+        preferences=online?UpdateSettings.Load():new UpdateSettings();
+        interval.Tick+=delegate{if(!preferences.Manual && !busy && !checking)Poll(true);};
+        FormClosed+=delegate{interval.Dispose();};
         data=assets;
         SuspendLayout();
         Text="Vice City Real Badges 2.6 Stable - Multi-Port Edition  |  Viztay";
@@ -48,7 +52,9 @@ public sealed class SetupWindow : Form {
         Line(head,"VIZTAY      /      2.6 STABLE      /      MULTI-PORT EDITION",22,7,500,24,9,Color.FromArgb(99,232,205),FontStyle.Bold);
         Line(head,"Vice City Real Badges",19,27,530,51,23,Color.White,FontStyle.Bold);
         Line(head,"XBOX  1.0.2.1",640,15,144,26,10,Color.FromArgb(235,240,246),FontStyle.Bold);
-        Line(head,"WINDOWS    /    OFFLINE",640,39,154,24,8,Color.FromArgb(143,193,202),FontStyle.Bold);
+        updates=Make("Updates",634,42,146,31,light,ink);
+        updates.Click+=delegate{ShowUpdates();};
+        head.Controls.Add(updates);
         var stripe=new Panel{Bounds=new Rectangle(610,18,2,46),BackColor=Color.FromArgb(57,92,105)};head.Controls.Add(stripe);
         Line(this,"Detected ports",22,94,217,38,13,ink,FontStyle.Bold);
         names=Toggle("English names",272);
@@ -149,7 +155,7 @@ public sealed class SetupWindow : Form {
         Activated+=delegate{
             if(managerPending && leftForManager && !busy && !Disposing && !IsDisposed)Scan();
         };
-        Shown+=delegate{Scan();};
+        Shown+=delegate{if(online)interval.Start();Scan();};
         ResumeLayout(true);
         verify.Select();
     }
@@ -157,30 +163,186 @@ public sealed class SetupWindow : Form {
         var engines=found.Where(p=>p.Modern).ToList();
         if(engines.Count==0)return "";
         return String.Join("  /  ",engines.Select(p=>
-            (p.Name.EndsWith("Classic")?"Classic":"Native")+" - "+
+            p.Name+" - "+
             (p.Ready && !p.Unconfirmed?"VISE ready":p.Status)).Distinct().ToArray());
     }
-    void OfferVise() {
+readonly bool online;
+    readonly Button updates;
+    readonly Timer interval=new Timer{Interval=30*60*1000};
+    readonly UpdateSettings preferences;
+    UpdateService releases=new UpdateService();
+    bool checking,waitingForVise;
+    Form dashboard;
+    ListView table;
+    Button refresh,getManager,source,page;
+    Label checkedAt;
+    Port[] Detected(){return ports.Items.Cast<ListViewItem>().Select(row=>(Port)row.Tag).ToArray();}
+    string[] Projects(){
+        return new[]{UpdateService.Vise,UpdateService.Suspect}
+            .Concat(Detected().Select(p=>UpdateService.Source(p,preferences))).Where(UpdateService.Valid).Distinct(Port.CI).ToArray();
+    }
+    void Poll(bool force){
+        if(!online || checking || busy)return;
+        string[] repos=Projects();
+        if(!force && (preferences.Manual || ((DateTime.Now-releases.Last).TotalMinutes<25 && repos.All(x=>releases.Found.ContainsKey(x))))) {
+            PaintUpdates();return;
+        }
+        checking=true;
+        PaintUpdates();
+        var worker=new BackgroundWorker();
+        worker.DoWork+=delegate(object sender,DoWorkEventArgs e){
+            var result=new UpdateService();
+            result.Query(repos);
+            e.Result=result;
+        };
+        worker.RunWorkerCompleted+=delegate(object sender,RunWorkerCompletedEventArgs e){
+            worker.Dispose();
+            if(IsDisposed || Disposing)return;
+            releases=e.Error==null?(UpdateService)e.Result:new UpdateService();
+            checking=false;
+            PaintUpdates();
+            if(waitingForVise){waitingForVise=false;OfferVise(true);}
+            else if(e.Error==null && Projects().Any(x=>!repos.Contains(x,Port.CI)))Poll(false);
+        };
+        worker.RunWorkerAsync();
+    }
+    UpdateRow Pick(){
+        return table.SelectedItems.Count==1?(UpdateRow)table.SelectedItems[0].Tag:null;
+    }
+    void RowFocus(){
+        var choice=Pick();
+        page.Enabled=choice!=null && UpdateService.Valid(choice.Repo);
+        source.Enabled=!checking && choice!=null && choice.Target!=null && !choice.Target.Modern;
+        checkedAt.Text=choice==null?"Select a component to see its source.":(choice.Repo==""?"Choose a repository for this port.":"github.com/"+choice.Repo)+
+            (choice.Hint==""?"":"\r\n"+choice.Hint);
+    }
+    void PaintUpdates(){
+        var rows=releases.Rows(Detected(),preferences);
+        int n=rows.Count(x=>x.New);
+        bool failed=rows.Any(x=>x.Status=="Unavailable");
+        updates.Text=checking?"Checking...":n>0?"Updates ("+n+")":failed?"Updates  !":"Updates";
+        updates.BackColor=n>0?Color.FromArgb(99,232,205):light;
+        updates.Enabled=!busy && !waitingForVise;
+        vise.Enabled=!busy && !waitingForVise;
+        vise.Text=rows.Any(x=>x.New && x.Repo==UpdateService.Vise)?"Update VISE...":"Install VISE...";
+        if(dashboard==null || dashboard.IsDisposed)return;
+        refresh.Enabled=getManager.Enabled=!checking;
+        refresh.Text=checking?"Checking...":"Check now";
+        dashboard.Text="Updates  /  Vice City Real Badges 2.6.0.4"+(releases.Last==DateTime.MinValue?"":"  /  Checked "+releases.Last.ToString("HH:mm"));
+        int i=table.SelectedIndices.Count==0?0:table.SelectedIndices[0];
+        table.BeginUpdate();
+        table.Items.Clear();
+        foreach(var row in rows){
+            var item=new ListViewItem(new[]{row.Label,row.Local==""?"-":row.Local,row.Remote==""?"-":row.Remote,row.Status});
+            item.Tag=row;item.ToolTipText=row.Hint;
+            item.ForeColor=row.New?Color.FromArgb(0,109,91):row.Status=="Unavailable"?Color.FromArgb(157,65,21):ink;
+            if(row.New)item.BackColor=Color.FromArgb(227,249,242);
+            table.Items.Add(item);
+        }
+        table.EndUpdate();
+        table.Items[Math.Min(i,rows.Count-1)].Selected=true;
+        RowFocus();
+    }
+    void Track(){
+        var choice=Pick();
+        if(choice==null || choice.Target==null || choice.Target.Modern)return;
+        var p=choice.Target;
+        using(var form=new Form{Text="Track a GitHub release",StartPosition=FormStartPosition.CenterParent,Font=Font,BackColor=BackColor,
+                FormBorderStyle=FormBorderStyle.FixedDialog,ClientSize=new Size(493,278),MaximizeBox=false,MinimizeBox=false,Icon=Icon}){
+            Line(form,p.Name,19,10,455,28,12,ink,FontStyle.Bold);
+            Line(form,"Public GitHub project (owner/repository)",19,47,455,25,10,muted,FontStyle.Regular);
+            var project=new TextBox{Bounds=new Rectangle(22,75,448,27),Text=choice.Repo};
+            var local=new TextBox{Bounds=new Rectangle(22,139,448,27),Text=choice.Local,ReadOnly=p.PortVersion!=""};
+            form.Controls.AddRange(new Control[]{project,local});
+            Line(form,"Installed version, if unknown (optional, e.g. 1.3.2)",19,110,455,26,10,muted,FontStyle.Regular);
+            Line(form,"Clear the project to restore automatic detection. Manual versions need editing after every port update.",19,170,452,46,9.3f,muted,FontStyle.Regular);
+            var ok=Make("Save",339,227,131,34,ink,Color.White);
+            form.Controls.Add(ok);form.AcceptButton=ok;
+            ok.Click+=delegate{
+                string repo=project.Text.Trim(),version=UpdateService.Numeric(local.Text);
+                if(repo.StartsWith("https://github.com/",StringComparison.OrdinalIgnoreCase))repo=repo.Substring(19).TrimEnd('/');
+                if(repo!="" && (!UpdateService.Valid(repo) || (version=="" && local.Text.Trim()!=""))){
+                    MessageBox.Show(form,"Use owner/repository and a numeric version, or leave the version empty.");return;
+                }
+                var previous=preferences.Watches;
+                preferences.Watches=previous.Where(x=>!Port.CI.Equals(x.Folder,p.PortRoot)).ToList();
+                if(repo!="")preferences.Watches.Add(new Watch{Folder=p.PortRoot,Project=repo,Version=p.PortVersion==""?version:""});
+                try{preferences.Save();form.DialogResult=DialogResult.OK;}
+                catch(Exception ex){preferences.Watches=previous;MessageBox.Show(form,ex.Message);}
+            };
+            if(form.ShowDialog(dashboard)==DialogResult.OK){PaintUpdates();Poll(false);}
+        }
+    }
+    void ShowUpdates(){
         if(busy)return;
-        string engines=SuspectSummary(ports.Items.Cast<ListViewItem>().Select(row=>(Port)row.Tag));
-        string message="VISE Manager 1.2.0  /  Windows x64\r\n\r\n"+
-            "Use this for English names on a supported port. Badge textures work without VISE. "+
-            "VISE does not install the 3D project.\r\n\r\n"+
-            (engines==""?"":"Suspect 3.0.1\r\n"+engines+"\r\n\r\n")+
-            "VISE support for Classic and Native is unconfirmed. A ready engine does not confirm the other. "+
-            "If Manager does not recognize the engine, use textures only. "+
-            "Do not force a custom install.\r\n\r\n"+
-            "Close the game and its launcher. In Manager, select your supported port and install VISE with Luau. "+
-            "Return here for an automatic check. Use Rescan to check again.\r\n\r\n"+
-            "Download and open the official Manager from github.com/letilav0/VISE? "+
-            "Setup checks the SHA-256 hashes and reuses a verified local copy when available.";
-        if(MessageBox.Show(this,message,"Install VISE with the official Manager",
+        using(dashboard=new Form{StartPosition=FormStartPosition.CenterParent,Font=Font,BackColor=BackColor,
+            FormBorderStyle=FormBorderStyle.FixedDialog,ClientSize=new Size(754,476),MaximizeBox=false,MinimizeBox=false,Icon=Icon}){
+            var title=new Panel{Bounds=new Rectangle(0,0,754,73),BackColor=ink};
+            dashboard.Controls.Add(title);
+            Line(title,"Port and VISE updates",17,6,634,34,16,Color.White,FontStyle.Bold);
+            Line(title,"Stable releases on GitHub   /   Update engines through their own launchers.",19,39,710,26,10,Color.FromArgb(153,229,212),FontStyle.Regular);
+            table=new ListView{Bounds=new Rectangle(21,93,712,203),FullRowSelect=true,MultiSelect=false,View=View.Details,HideSelection=false,
+                HeaderStyle=ColumnHeaderStyle.Nonclickable,ShowItemToolTips=true,AccessibleName="Release versions"};
+            table.Columns.Add("Component",271);table.Columns.Add("Local",113);table.Columns.Add("Latest",113);table.Columns.Add("Status",190);
+            dashboard.Controls.Add(table);
+            checkedAt=Line(dashboard,"",20,300,715,48,9,muted,FontStyle.Regular);
+            var automatic=new CheckBox{Bounds=new Rectangle(23,353,704,26),Text="Check on startup and every 30 minutes while open",Checked=!preferences.Manual,ForeColor=ink};
+            dashboard.Controls.Add(automatic);
+            Line(dashboard,"Unavailable? Check your connection or GitHub request limit. Version checks do not confirm compatibility.",20,379,717,26,9,muted,FontStyle.Regular);
+            refresh=Make("Check now",21,419,137,37,ink,Color.White);
+            source=Make("Track port...",170,419,152,37,light,ink);
+            page=Make("Release page",334,419,157,37,light,ink);
+            getManager=Make("Get VISE Manager...",503,419,230,37,Color.FromArgb(0,108,95),Color.White);
+            dashboard.Controls.AddRange(new Control[]{refresh,source,page,getManager});
+            table.SelectedIndexChanged+=delegate{RowFocus();};
+            refresh.Click+=delegate{Poll(true);};
+            source.Click+=delegate{Track();};
+            page.Click+=delegate{
+                var row=Pick();
+                if(row!=null && UpdateService.Valid(row.Repo))try{
+                    System.Diagnostics.Process.Start("https://github.com/"+row.Repo+"/releases/latest");
+                }catch(Exception ex){MessageBox.Show(dashboard,ex.Message);}
+            };
+            automatic.CheckedChanged+=delegate{
+                if(preferences.Manual==!automatic.Checked)return;
+                preferences.Manual=!automatic.Checked;
+                try{preferences.Save();}
+                catch(Exception ex){preferences.Manual=!preferences.Manual;automatic.Checked=!preferences.Manual;MessageBox.Show(dashboard,ex.Message);return;}
+                if(automatic.Checked)Poll(false);
+            };
+            getManager.DialogResult=DialogResult.OK;
+            PaintUpdates();
+            dashboard.Shown+=delegate{PaintUpdates();};
+            bool request=dashboard.ShowDialog(this)==DialogResult.OK;
+            if(request)BeginInvoke(new MethodInvoker(delegate{OfferVise();}));
+        }
+        dashboard=null;
+    }
+    void OfferVise(bool justChecked=false) {
+        if(busy || !online)return;
+        if(!justChecked && (checking || releases.Latest(UpdateService.Vise)==null || (DateTime.Now-releases.Last).TotalMinutes>=5)){
+            waitingForVise=true;Poll(true);PaintUpdates();return;
+        }
+        ViseManager manager;
+        try{manager=new ViseManager(releases.Latest(UpdateService.Vise));}
+        catch(Exception ex){
+            MessageBox.Show(this,ex.Message+"\r\nUse Updates > Check now or visit "+ViseManager.ReleasePage,
+                "VISE Manager unavailable",MessageBoxButtons.OK,MessageBoxIcon.Warning);return;
+        }
+        string engines=SuspectSummary(Detected());
+        string message="VISE Manager "+manager.Number+"  /  Windows x64\r\n\r\n"+
+            (engines==""?"":"Suspect\r\n"+engines+"\r\n\r\n")+
+            "Download, verify and open the official Manager from github.com/letilav0/VISE?\r\n\r\n"+
+            "Close the game and its launcher. In Manager, select a recognized port and install or update VISE with Luau. "+
+            "Return here for an automatic rescan. Do not force a custom install.\r\n\r\n"+
+            "Classic support is unconfirmed. Native detection alone does not confirm script support. Badge textures work without VISE.";
+        if(MessageBox.Show(this,message,"Install or update VISE with the official Manager",
             MessageBoxButtons.YesNo,MessageBoxIcon.Information,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
         busy=true;RefreshState();bar.Style=ProgressBarStyle.Marquee;
-        status.Text="Checking the official VISE Manager download. No game files will be changed by this step.";
+        status.Text="Verifying VISE Manager "+manager.Number+" against the GitHub release and SHA256SUMS.txt...";
         var worker=new BackgroundWorker();
         worker.DoWork+=delegate(object sender,DoWorkEventArgs e) {
-            e.Result=ViseManager.Prepare(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
+            e.Result=manager.Prepare(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
         };
         worker.RunWorkerCompleted+=delegate(object sender,RunWorkerCompletedEventArgs e) {
             worker.Dispose();
@@ -189,13 +351,11 @@ public sealed class SetupWindow : Form {
             try {
                 if(e.Error!=null)throw e.Error;
                 status.Text="Install VISE with Luau only on a recognized port. Return here for an automatic check or click Rescan.";
-                managerPending=true;
-                leftForManager=Form.ActiveForm!=this;
-                ViseManager.Open((string)e.Result);
+                managerPending=true;leftForManager=Form.ActiveForm!=this;
+                ((ViseManager.Verified)e.Result).Open();
             } catch(Exception ex) {
                 managerPending=leftForManager=false;
-                status.Text="VISE Manager could not open. "+ex.GetBaseException().Message+
-                    "\r\nManual download: "+ViseManager.Release;
+                status.Text="VISE Manager could not open. "+ex.GetBaseException().Message+"\r\nManual download: "+ViseManager.ReleasePage;
                 MessageBox.Show(this,status.Text+"\r\n\r\nBadge textures are still available offline.",
                     "VISE Manager unavailable",MessageBoxButtons.OK,MessageBoxIcon.Warning);
             }
@@ -224,7 +384,8 @@ public sealed class SetupWindow : Form {
         bool selectable=ports.Items.Cast<ListViewItem>().Any(item=>((Port)item.Tag).Ready || File.Exists(((Port)item.Tag).Script));
         names.Enabled=!busy && selectable;
         all.Enabled=!busy && names.Checked && selectable;
-        vise.Enabled=checkProject.Enabled=copy.Enabled=!busy;
+        checkProject.Enabled=copy.Enabled=!busy;
+        updates.Enabled=vise.Enabled=!busy && !waitingForVise;
         game.Enabled=browse.Enabled=!busy;
         studio.Enabled=!busy && !String.IsNullOrWhiteSpace(game.Text);
         verify.Enabled=restore.Enabled=!busy && valid;
@@ -287,7 +448,7 @@ public sealed class SetupWindow : Form {
                 item.Tag=p;item.ToolTipText=p.Folder+(p.LogStatus==""?"":"\nLast reported labels: "+p.LogStatus);
                 item.ForeColor=state=="Conflict"?Color.FromArgb(146,56,35):ink;
                 if(p.Preferred){item.BackColor=Color.FromArgb(220,247,239);item.Font=new Font(ports.Font,FontStyle.Bold);}
-                if(p.Modern && p.Name.EndsWith("Classic"))item.ToolTipText+="\nClassic from Suspect 3.0.1. Engine version is separate from the launcher.";
+                if(p.Modern && p.LauncherVersion!="")item.ToolTipText+="\nSuspect launcher "+p.LauncherVersion;
                 ports.Items.Add(item);
                 item.Checked=previous.Contains(p.Folder) || (first && p==initial && state!="Conflict");
                 if(item.Checked && ports.SelectedItems.Count==0)item.Selected=true;
@@ -303,10 +464,11 @@ public sealed class SetupWindow : Form {
                 bool shared=engines.Select(p=>p.Name).Distinct().Count()==2 &&
                     engines.All(p=>Port.CI.Equals(game.Text,p.Game));
                 status.Text=shared?
-                    "Suspect 3.0.1 uses shared game textures. No compatible VISE script host was found. Install once for Classic and Native. The 3D project is a separate export.":
-                    "Suspect 3.0.1: check your game folder. Install badge textures once per game folder. English names need a compatible VISE host for each engine.";
+                    "Suspect uses shared game textures. No compatible VISE script host was found. Install once for Classic and Native. The 3D project is a separate export.":
+                    "Suspect: check your game folder. Install badge textures once per game folder. English names need a compatible VISE host for each engine.";
             }
             if(returning)status.Text=ViseResult(lib.Ports);
+            PaintUpdates();Poll(false);
             if(lib.Limited && lib.Ports.Count==0)status.AppendText("\r\nSearch limit reached. Use Add folder to search a specific port or library.");
         };
         worker.RunWorkerAsync();

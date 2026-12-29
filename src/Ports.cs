@@ -13,6 +13,9 @@ public sealed class Port {
     public readonly string Folder, Name, Version, Status, Game, LogStatus;
     public readonly bool Preferred, Ready, Unconfirmed, Modern, Direct;
     public readonly string[] Processes;
+    public readonly string EngineVersion="", LauncherVersion="", SuspectHome="", PortVersion="", RuntimeExe="";
+    public readonly bool IsClassic;
+    public readonly string PortRoot="";
     public string Scripts { get {return Path.Combine(Folder,"scripts");} }
     public string Script { get {return Path.Combine(Scripts,BadgeSetup.Script);} }
     public const string Build="1.0.2.1";
@@ -76,48 +79,84 @@ public sealed class Port {
     static string VersionAt(string path,string manifest) {
         return Val(Json(Path.Combine(path,manifest)),"version","tag").TrimStart('v','V');
     }
-    // The 3.0.1 launcher still uses Classic 3.0.0, even when Native is absent.
-    static bool ClassicIn301(string home) {
-        string signal=Path.Combine(home,@"launcher\launcher-started.txt");
-        Safe(signal);
-        if(File.Exists(signal)) {
-            if(!Regular(signal) || new FileInfo(signal).Length>128)return false;
-            return Regex.IsMatch(File.ReadAllText(signal).Trim(),@"\A3\.0\.1 [1-9][0-9]{0,9}\z");
-        }
-        // Older layouts may only have the paired Native release manifest.
-        string nativePath=Path.Combine(home,"native");
-        Safe(nativePath);
-        return Regular(Path.Combine(nativePath,"suspect-native.exe")) &&
-            VersionAt(nativePath,"suspect-native.json")=="3.0.1";
+    static string Started(string home) {
+        try {
+            string signal=Path.Combine(home,@"launcher\launcher-started.txt");
+            Safe(signal);
+            if(!Regular(signal) || new FileInfo(signal).Length>128)return "";
+            return Regex.Match(File.ReadAllText(signal).Trim(),@"\A(\d+\.\d+\.\d+) [1-9][0-9]{0,9}\z").Groups[1].Value;
+        }catch{return "";}
     }
+    static bool IsPackage(string path) {
+        if(String.IsNullOrEmpty(path) || !Regular(Path.Combine(path,"suspect-native.exe")))return false;
+        string inner=Path.Combine(path,"native");
+        Safe(inner);
+        return Regular(Path.Combine(inner,"darner_native.dll")) || Regular(Path.Combine(inner,"suspect_native.dll"));
+    }
+    static string Header(string path) {
+        try {
+            if(Regular(path) && new FileInfo(path).Length<131072)
+                using(var stream=File.OpenText(path))return stream.ReadLine()??"";
+        }catch{}
+        return "";
+    }
+    // Match VISE 1.2.1's package root. The launcher receipt stays outside the runtime.
     internal Port(string path,bool manual) {
         Safe(path);
-        Folder=Path.GetFullPath(path).TrimEnd('\\');
-        if(!Directory.Exists(Folder) || Folder.Length<4) throw new IOException("Select a VISE port folder.");
+        string requested=Path.GetFullPath(path).TrimEnd('\\');
+        if(!Directory.Exists(requested) || requested.Length<4)throw new IOException("Select a VISE port folder.");
+        string parent=Path.GetDirectoryName(requested);
+        bool inner=CI.Equals(Path.GetFileName(requested),"native") && IsPackage(parent);
+        PortRoot=inner?parent:requested;
+        Folder=inner || IsPackage(PortRoot)?Path.Combine(PortRoot,"native"):PortRoot;
+        Safe(Folder);
         string core=Path.Combine(Folder,"vise_core.dll");
         string manifest=Path.Combine(Folder,"vise-bundle.json");
-        bool sc=Regular(Path.Combine(Folder,"suspect-classic.exe"));
-        bool sn=Regular(Path.Combine(Folder,"suspect-native.exe"));
+        bool sc=Regular(Path.Combine(PortRoot,"suspect-classic.exe"));
+        bool sn=Regular(Path.Combine(PortRoot,"suspect-native.exe"));
+        if(sc && sn)throw new IOException("Ambiguous Suspect engine folder.");
         Modern=sc||sn;
+        IsClassic=sc;
         if(!Modern && (Regular(Path.Combine(Folder,"victory-suspect.exe")) || Regular(Path.Combine(Folder,"suspect-install.json")) ||
             Regex.IsMatch(Folder,@"(?i)\\(?:VIctorySuspect|Suspect)\\versions\\[^\\]+(?:\\|$)")))
-            throw new IOException("Only the Suspect 3.0.1 release is listed.");
+            throw new IOException("Select a supported Suspect 3.x engine folder.");
         bool vise=Regular(core) || Regular(manifest) || Regular(Path.Combine(Folder,@"plugins\vise-luau.asi"));
-        if(!Modern && !vise && !manual)throw new IOException("A VISE installation is required for names.");
+        // A generic victory.exe or larp.exe alone cannot identify its publisher.
+        bool sand=!Modern && Regular(Path.Combine(Folder,"victory.exe")) &&
+            Header(Path.Combine(Folder,"SOURCE.txt")).StartsWith("VIctory-SandBar ",StringComparison.OrdinalIgnoreCase);
+        bool lmb=!Modern && Regular(Path.Combine(Folder,"larp-launcher.exe")) &&
+            Regular(Path.Combine(Folder,"release-manifest.json")) &&
+            Header(Path.Combine(Folder,"README.txt")).StartsWith("LMB LAUNCHER ",StringComparison.OrdinalIgnoreCase);
+        if(!Modern && !vise && !manual && !lmb && !sand)throw new IOException("A VISE installation is required for names.");
         Direct=!Modern && !vise;
-        var dir=new DirectoryInfo(Folder);
+        var dir=new DirectoryInfo(PortRoot);
         var exes=Directory.GetFiles(Folder,"*.exe").Where(p=>!Regex.IsMatch(Path.GetFileName(p),
             @"(?i)setup|install|launcher|helper|updater|crash|^unins|^vc_redist|^Vice City Real Badges|^game_")).ToArray();
-        Processes=exes.Select(p=>Path.GetFileNameWithoutExtension(p)).ToArray();
+        Processes=exes.Select(p=>Path.GetFileNameWithoutExtension(p))
+            .Concat(sn?new[]{"suspect-native"}:new string[0]).Distinct(CI).ToArray();
         var runner=Processes.OrderByDescending(s=>Library.Known.IsMatch(s)).ThenBy(s=>s.Length).FirstOrDefault();
+        RuntimeExe=sand?"VIctory-SandBar":lmb?"LMB":runner??"";
+        if(!Modern && runner!=null) {
+            var file=exes.FirstOrDefault(e=>CI.Equals(Path.GetFileNameWithoutExtension(e),runner));
+            if(file!=null && Regular(file))try {
+                PortVersion=UpdateService.Numeric(System.Diagnostics.FileVersionInfo.GetVersionInfo(file).ProductVersion);
+            }catch{}
+            foreach(string f in new[]{"larp-manifest.json","release.json","version.json"}) {
+                string version=UpdateService.Numeric(VersionAt(Folder,f));
+                if(version!=""){PortVersion=version;break;}
+            }
+        }
+        if(lmb)PortVersion=UpdateService.Numeric(VersionAt(Folder,"release-manifest.json"));
+        if(sand)PortVersion=UpdateService.Numeric(Header(Path.Combine(Folder,"SOURCE.txt")).Substring("VIctory-SandBar ".Length));
         bool suspect=Processes.Any(p=>CI.Equals(p,"victory-suspect"));
-        bool native=Regular(Path.Combine(Folder,"hustler_game.dll")) || Regular(Path.Combine(Folder,"darner_native.dll"));
+        bool native=Regular(Path.Combine(Folder,"suspect_native.dll")) || Regular(Path.Combine(Folder,"hustler_game.dll")) || Regular(Path.Combine(Folder,"darner_native.dll"));
         string label=suspect?"VIctory Suspect":runner??(native?"Native mode":"VISE");
         if(CI.Equals(label,"victory")) label="VIctory";
         if(CI.Equals(label,"vodka")) label="VODKA";
         if(CI.Equals(label,"revictory")) label="ReVIctory";
         if(CI.Equals(label,"lmb")) label="LMB";
         if(CI.Equals(label,"cnf-larp")) label="CNF-Larp";
+        if(lmb || sand)label=RuntimeExe;
         string suffix=dir.Name;
         if(dir.Parent!=null && Regex.IsMatch(suffix,"^(bin|runtime|engine|native|release|diag|dist|fast)$",RegexOptions.IgnoreCase))
             suffix=dir.Parent.Name;
@@ -141,18 +180,37 @@ public sealed class Port {
             Preferred=CI.Equals(Val(cfg,"engine"),"native");
         }
         if(Modern) {
-            string build=VersionAt(Folder,sn?"suspect-native.json":"suspect-install.json");
+            string build=VersionAt(PortRoot,sn?"suspect-native.json":"suspect-install.json");
             if(build=="" && sc)build=dir.Name.TrimStart('V','v');
-            bool paired=sc && !sn && build=="3.0.0" && dir.Parent!=null && dir.Parent.Parent!=null &&
-                CI.Equals(dir.Parent.Name,"versions") && ClassicIn301(dir.Parent.Parent.FullName);
-            if(build!="3.0.1" && !paired)throw new IOException("Only Suspect 3.0.1 is listed.");
-            Name="Suspect 3.0.1  /  "+(sn?"Native":"Classic");
+            var root=dir.Parent;
+            if(sc && root!=null && CI.Equals(root.Name,"versions"))root=root.Parent;
+            SuspectHome=root==null?"":root.FullName;
+            LauncherVersion=SuspectHome==""?"":Started(SuspectHome);
+            EngineVersion=UpdateService.Numeric(build);
+            PortVersion=EngineVersion;
+            if(EngineVersion=="" || !EngineVersion.StartsWith("3.") || EngineVersion!=build)
+                throw new IOException("Select a Suspect 3.x engine with a stable version receipt.");
+            // In the 3.0.1 distribution only Classic used the earlier 3.0.0 engine.
+            if(EngineVersion=="3.0.0"){
+                bool paired=LauncherVersion=="3.0.1";
+                if(!paired && LauncherVersion=="" && SuspectHome!=""){
+                    string other=Path.Combine(SuspectHome,"native");
+                    Safe(other);
+                    paired=Regular(Path.Combine(other,"suspect-native.exe")) && VersionAt(other,"suspect-native.json")=="3.0.1";
+                }
+                if(!sc || !paired)throw new IOException("Older Suspect engine.");
+            }
+            Name="Suspect "+(sc?"Classic ":"Native ")+EngineVersion;
         }
         Game=ConfigGame(cfg);
         if(Game=="") Game=ConfigGame(Json(Path.Combine(Folder,"config.json")));
         if(Game=="") Game=ConfigGame(Json(Path.Combine(Folder,"launcher-config.json")));
         if(Game=="" && Directory.Exists(Path.Combine(Folder,@"data\ttdb\vehicles")))Game=Library.GameRoot(Folder);
         if(Direct){
+            if(lmb || sand){
+                Name=RuntimeExe+(PortVersion==""?"":" "+PortVersion);
+                Status=Game==""?"Choose game folder":"Shared textures";Version="";LogStatus="";return;
+            }
             if(Game=="" || !exes.Any()) throw new IOException("Select a folder with a runner and game files or a supported config file.");
             Name=runner??dir.Name;Status="Shared textures";Version="";LogStatus="";return;
         }
@@ -222,6 +280,7 @@ public sealed class Library {
         bool direct=Directory.Exists(Path.Combine(p,@"data\ttdb\vehicles")) ||
             File.Exists(Path.Combine(p,"launcher-config.json")) || File.Exists(Path.Combine(p,"config.json"));
         if(!direct && !File.Exists(Path.Combine(p,"suspect-classic.exe")) && !File.Exists(Path.Combine(p,"suspect-native.exe")) &&
+           !File.Exists(Path.Combine(p,"larp-launcher.exe")) && !File.Exists(Path.Combine(p,"SOURCE.txt")) &&
            !File.Exists(Path.Combine(p,"vise_core.dll")) && !File.Exists(Path.Combine(p,"vise-bundle.json")) &&
            !File.Exists(Path.Combine(p,@"plugins\vise-luau.asi"))) return;
         try {
@@ -340,6 +399,11 @@ public sealed class Library {
             foreach(var d in DriveInfo.GetDrives()) {
                 try {if(d.DriveType==DriveType.Fixed && d.IsReady)lib.Walk(d.Name,7,3200,true);} catch{}
             }
+        }
+        // Classic versions can coexist. Keep the selected engine, otherwise the newest one.
+        foreach(var group in lib.Ports.Where(x=>x.IsClassic).GroupBy(x=>x.SuspectHome,Port.CI).ToArray()){
+            var keep=group.OrderByDescending(x=>x.Preferred).ThenByDescending(x=>new System.Version(x.EngineVersion)).First();
+            foreach(var stale in group)if(stale!=keep)lib.Ports.Remove(stale);
         }
         lib.Ports.Sort(delegate(Port a,Port b) {
             if(a.Preferred!=b.Preferred)return a.Preferred?-1:1;

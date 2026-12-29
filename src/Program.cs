@@ -9,7 +9,7 @@ using System.Drawing;
 [assembly: AssemblyCompany("Viztay")]
 [assembly: AssemblyProduct("Vice City Real Badges")]
 [assembly: AssemblyVersion("2.6.0.0")]
-[assembly: AssemblyFileVersion("2.6.0.3")]
+[assembly: AssemblyFileVersion("2.6.0.4")]
 
 namespace Viztay {
     internal static class Program {
@@ -25,7 +25,7 @@ namespace Viztay {
                 Application.SetCompatibleTextRenderingDefault(false);
                 Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
                 if (check) BadgeSetup.CheckAssets(data);
-                using (var window = new SetupWindow(data)) {
+                using (var window = new SetupWindow(data,!check)) {
                     // The package self-test follows the normal startup path and never installs a mod.
                     bool shown = false;
                     if (check) {
