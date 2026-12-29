@@ -7,9 +7,7 @@ using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
-using System.Diagnostics;
-using System.Drawing;
-using System.Windows.Forms;
+using System.Security.Cryptography;
 
 namespace Viztay {
 internal sealed class Asset {
@@ -26,12 +24,27 @@ internal sealed class Release {
     public bool? prerelease {get;set;}
     public Asset[] assets {get;set;}
     internal string Number {get{return UpdateService.Numeric(tag_name);}}
+    internal string CatalogClassic="", CatalogNative="";
     internal string Engine(bool classic) {
         string pattern=classic?@"\ASuspect-Classic-(\d+\.\d+\.\d+)\.zip\z":@"\ASuspect-Native-(\d+\.\d+\.\d+)\.exe\z";
         var hits=assets.Where(a=>a!=null && a.state=="uploaded" && (a.size>0 || a.PageAsset))
             .Select(a=>Regex.Match(a.name??"",pattern)).Where(m=>m.Success).ToArray();
-        return hits.Length==1?UpdateService.Numeric(hits[0].Groups[1].Value):"";
+        if(hits.Length==1)return UpdateService.Numeric(hits[0].Groups[1].Value);
+        return classic?CatalogClassic:CatalogNative;
     }
+}
+// Fallback when a Suspect release doesn't repeat an unchanged engine as an asset.
+internal sealed class EngineEntry {
+    public string version {get;set;}
+    public string min_launcher {get;set;}
+}
+internal sealed class StableCatalog {
+    public int schema {get;set;}
+    public string project {get;set;}
+    public string channel {get;set;}
+    public EngineEntry launcher {get;set;}
+    public EngineEntry[] classic {get;set;}
+    public EngineEntry native {get;set;}
 }
 internal sealed class Watch {
     public string Folder {get;set;}
@@ -75,7 +88,7 @@ internal sealed class UpdateSettings {
 internal sealed class UpdateRow {
     internal string Label, Local, Repo, Remote, Status, Hint;
     internal Port Target;
-    internal bool New;
+    internal bool New, IsVise;
 }
 internal sealed class UpdateService {
     internal const string Suspect="DKSus17/Suspect", Vise="letilav0/VISE";
@@ -88,12 +101,12 @@ internal sealed class UpdateService {
     }
     internal static string Numeric(string raw){
         string v=(raw??"").Trim();
-        if(v.StartsWith("v",StringComparison.OrdinalIgnoreCase))v=v.Substring(1);
+        v=Regex.Replace(v,@"\A(?:(?:launcher|release|stable)[-_])?v?","",RegexOptions.IgnoreCase);
         Version parsed;
-        return Regex.IsMatch(v,@"\A(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8})){1,3}\z") &&
+        return Regex.IsMatch(v,@"\A[0-9]{1,9}(?:\.[0-9]{1,9}){1,3}\z") &&
             Version.TryParse(v,out parsed)?v:"";
     }
-    static Version Ordered(string s){
+    internal static Version Ordered(string s){
         var v=new Version(s);
         return new Version(v.Major,v.Minor,Math.Max(0,v.Build),Math.Max(0,v.Revision));
     }
@@ -119,7 +132,7 @@ internal sealed class UpdateService {
             var req=(HttpWebRequest)WebRequest.Create(url);
             req.Timeout=req.ReadWriteTimeout=api?8500:25000;
             req.AllowAutoRedirect=false;
-            req.UserAgent="ViceCityRealBadges/2.6.0.4";
+            req.UserAgent="ViceCityRealBadges/2.6.0.5";
             req.CachePolicy=new System.Net.Cache.RequestCachePolicy(System.Net.Cache.RequestCacheLevel.NoCacheNoStore);
             using(var res=(HttpWebResponse)req.GetResponse()){
                 int code=(int)res.StatusCode;
@@ -143,6 +156,7 @@ internal sealed class UpdateService {
         Watch choice=settings.Find(port);
         if(choice!=null)return choice.Project;
         switch(Regex.Replace(port.RuntimeExe.ToLowerInvariant(),@"[ \._-]","")){
+            case "linkoartslauncher":return "linkoovosh/LA-Port";
             case "larpmorebetter":case "lmb":return "larp-more-better/larp-more-better";
             case "sandbar":case "victorysandbar":return "SandBar-developer/VIctory-SandBar";
         }
@@ -155,7 +169,7 @@ internal sealed class UpdateService {
         string baseUrl="https://github.com/"+project+"/releases/";
         var req=(HttpWebRequest)WebRequest.Create(baseUrl+"latest");
         req.AllowAutoRedirect=false;req.Timeout=req.ReadWriteTimeout=8500;
-        req.UserAgent="ViceCityRealBadges/2.6.0.4";
+        req.UserAgent="ViceCityRealBadges/2.6.0.5";
         req.CachePolicy=new System.Net.Cache.RequestCachePolicy(System.Net.Cache.RequestCacheLevel.NoCacheNoStore);
         string tag;
         using(var response=(HttpWebResponse)req.GetResponse()){
@@ -203,11 +217,35 @@ internal sealed class UpdateService {
         }
         return PublicPage(project);
     }
+    internal static void ApplyCatalog(Release release,byte[] data,string expected){
+        if(!Regex.IsMatch(expected??"",@"\Asha256:[a-f0-9]{64}\z"))return;
+        using(var sha=SHA256.Create()){
+            if("sha256:"+BitConverter.ToString(sha.ComputeHash(data)).Replace("-","").ToLowerInvariant()!=expected)return;
+        }
+        var c=new JavaScriptSerializer().Deserialize<StableCatalog>(Encoding.UTF8.GetString(data));
+        if(c==null || c.schema!=1 || c.project!="victory-suspect" || c.channel!="stable" ||
+            c.launcher==null || Numeric(c.launcher.version)!=release.Number)return;
+        Func<EngineEntry,bool> compatible=e=>e!=null && Numeric(e.version)!="" && Ordered(Numeric(e.version)).Major>=3 &&
+            (String.IsNullOrEmpty(e.min_launcher) || (Numeric(e.min_launcher)!="" && Ordered(Numeric(e.min_launcher))<=Ordered(release.Number)));
+        if(c.classic!=null)release.CatalogClassic=c.classic.Where(compatible).Select(e=>Numeric(e.version))
+            .OrderByDescending(v=>Ordered(v)).FirstOrDefault()??"";
+        if(compatible(c.native))release.CatalogNative=Numeric(c.native.version);
+    }
+    static void FillGaps(Release release){
+        if(release.Engine(true)!="" && release.Engine(false)!="")return;
+        string url="https://github.com/"+Suspect+"/releases/download/"+release.tag_name+"/stable.json";
+        var a=release.assets.FirstOrDefault(x=>x!=null && x.name=="stable.json" && x.state=="uploaded" &&
+            x.browser_download_url==url && (x.PageAsset || (x.size>0 && x.size<=1048576)));
+        if(a!=null)ApplyCatalog(release,Fetch(url,1048576,false),a.digest);
+    }
     internal void Query(string[] projects){
         System.Threading.Tasks.Parallel.ForEach(projects.Where(Valid).Distinct(Port.CI),
             new System.Threading.Tasks.ParallelOptions{MaxDegreeOfParallelism=4},delegate(string project){
                 Release release=null;
-                try {release=Lookup(project);}catch(Exception){}
+                try {
+                    release=Lookup(project);
+                    if(project==Suspect)FillGaps(release);
+                }catch(Exception){}
                 lock(Found)Found[project]=release;
             });
         Last=DateTime.Now;
@@ -215,9 +253,9 @@ internal sealed class UpdateService {
     internal List<UpdateRow> Rows(Port[] ports,UpdateSettings settings){
         var rows=new List<UpdateRow>();
         var loaded=ports.Where(p=>Port.Regular(Path.Combine(p.Folder,"vise_core.dll"))).ToArray();
-        if(loaded.Length==0)rows.Add(Row("VISE","",Vise,"No VISE core detected",null,""));
+        if(loaded.Length==0)rows.Add(Row("VISE","",Vise,"No VISE core detected",null,"",true));
         foreach(var p in loaded)
-            rows.Add(Row("VISE / "+p.Name,p.Version,Vise,"Unknown version",null,p.Folder));
+            rows.Add(Row("VISE / "+(p.Modern?(p.IsClassic?"Suspect Classic":"Suspect Native"):p.Name),p.Version,Vise,"Unknown version",null,p.Folder,true));
         var homes=ports.Where(p=>p.Modern).GroupBy(p=>p.SuspectHome,Port.CI).ToList();
         if(homes.Count==0)rows.Add(Row("Suspect launcher","",Suspect,"No engine detected",null,""));
         foreach(var home in homes){
@@ -234,7 +272,7 @@ internal sealed class UpdateService {
         }
         return rows;
     }
-    UpdateRow Row(string label,string local,string project,string missing,Port port,string hint){
+    UpdateRow Row(string label,string local,string project,string missing,Port port,string hint,bool isVise=false){
         Release r=Latest(project);
         bool engine=port!=null && port.Modern;
         string latest=r==null?"":engine?r.Engine(port.IsClassic):r.Number;
@@ -250,7 +288,7 @@ internal sealed class UpdateService {
             newer=diff>0;
             status=newer?"Update available":diff==0?"Up to date":"Local is newer";
         }
-        return new UpdateRow{Label=label,Local=v,Remote=latest,Repo=project,Status=status,Target=port,Hint=hint,New=newer};
+        return new UpdateRow{Label=label,Local=v,Remote=latest,Repo=project,Status=status,Target=port,Hint=hint,New=newer,IsVise=isVise};
     }
 }
 }

@@ -9,7 +9,7 @@ using System.Drawing;
 [assembly: AssemblyCompany("Viztay")]
 [assembly: AssemblyProduct("Vice City Real Badges")]
 [assembly: AssemblyVersion("2.6.0.0")]
-[assembly: AssemblyFileVersion("2.6.0.4")]
+[assembly: AssemblyFileVersion("2.6.0.5")]
 
 namespace Viztay {
     internal static class Program {

@@ -38,8 +38,11 @@ public sealed class SetupWindow : Form {
     public SetupWindow(string assets,bool enableUpdates=true) {
         online=enableUpdates;
         preferences=online?UpdateSettings.Load():new UpdateSettings();
-        interval.Tick+=delegate{if(!preferences.Manual && !busy && !checking)Poll(true);};
-        FormClosed+=delegate{interval.Dispose();};
+        interval.Tick+=delegate{
+            if(!preferences.Manual && CanRefresh())Scan(true,true);
+        };
+        monitor.Tick+=delegate{CheckLocal();};
+        FormClosed+=delegate{interval.Dispose();monitor.Dispose();};
         data=assets;
         SuspendLayout();
         Text="Vice City Real Badges 2.6 Stable - Multi-Port Edition  |  Viztay";
@@ -50,11 +53,15 @@ public sealed class SetupWindow : Form {
         BackColor=Color.FromArgb(246,249,252);
         var head=new Panel{BackColor=ink,Location=Point.Empty,Size=new Size(806,86)};Controls.Add(head);
         Line(head,"VIZTAY      /      2.6 STABLE      /      MULTI-PORT EDITION",22,7,500,24,9,Color.FromArgb(99,232,205),FontStyle.Bold);
-        Line(head,"Vice City Real Badges",19,27,530,51,23,Color.White,FontStyle.Bold);
+        Line(head,"Vice City Real Badges",19,27,325,51,22,Color.White,FontStyle.Bold);
         Line(head,"XBOX  1.0.2.1",640,15,144,26,10,Color.FromArgb(235,240,246),FontStyle.Bold);
         updates=Make("Updates",634,42,146,31,light,ink);
         updates.Click+=delegate{ShowUpdates();};
         head.Controls.Add(updates);
+        alerts=Line(head,"",352,26,252,50,9.3f,Color.FromArgb(99,232,205),FontStyle.Bold);
+        alerts.BringToFront();
+        alerts.Cursor=Cursors.Hand;
+        alerts.Click+=delegate{if(updates.Enabled)ShowUpdates();};
         var stripe=new Panel{Bounds=new Rectangle(610,18,2,46),BackColor=Color.FromArgb(57,92,105)};head.Controls.Add(stripe);
         Line(this,"Detected ports",22,94,217,38,13,ink,FontStyle.Bold);
         names=Toggle("English names",272);
@@ -154,8 +161,9 @@ public sealed class SetupWindow : Form {
         Deactivate+=delegate{if(managerPending)leftForManager=true;};
         Activated+=delegate{
             if(managerPending && leftForManager && !busy && !Disposing && !IsDisposed)Scan();
+            else if(online && monitor.Enabled)CheckLocal();
         };
-        Shown+=delegate{if(online)interval.Start();Scan();};
+        Shown+=delegate{if(online){interval.Start();monitor.Start();}Scan();};
         ResumeLayout(true);
         verify.Select();
     }
@@ -166,7 +174,30 @@ public sealed class SetupWindow : Form {
             p.Name+" - "+
             (p.Ready && !p.Unconfirmed?"VISE ready":p.Status)).Distinct().ToArray());
     }
-readonly bool online;
+    readonly bool online;
+    readonly Label alerts;
+    readonly Timer monitor=new Timer{Interval=45000};
+    string observed="";
+    bool probing,scanning;
+    bool CanRefresh(){
+        return online && !busy && !checking && !waitingForVise && !Disposing && !IsDisposed &&
+            (dashboard==null?Enabled:dashboard.Enabled);
+    }
+    void CheckLocal(){
+        if(!CanRefresh() || probing || !IsHandleCreated || managerPending)return;
+        var portsNow=Detected();
+        if(portsNow.Length==0)return;
+        string previous=observed;
+        probing=true;
+        var worker=new BackgroundWorker();
+        worker.DoWork+=delegate(object sender,DoWorkEventArgs e){e.Result=Port.Stamp(portsNow);};
+        worker.RunWorkerCompleted+=delegate(object sender,RunWorkerCompletedEventArgs e){
+            worker.Dispose();probing=false;
+            if(IsDisposed || Disposing || e.Error!=null || !CanRefresh() || previous!=observed)return;
+            if(previous!=(string)e.Result)Scan(false,true);
+        };
+        worker.RunWorkerAsync();
+    }
     readonly Button updates;
     readonly Timer interval=new Timer{Interval=30*60*1000};
     readonly UpdateSettings preferences;
@@ -212,7 +243,7 @@ readonly bool online;
     void RowFocus(){
         var choice=Pick();
         page.Enabled=choice!=null && UpdateService.Valid(choice.Repo);
-        source.Enabled=!checking && choice!=null && choice.Target!=null && !choice.Target.Modern;
+        source.Enabled=!checking && !scanning && choice!=null && choice.Target!=null && !choice.Target.Modern;
         checkedAt.Text=choice==null?"Select a component to see its source.":(choice.Repo==""?"Choose a repository for this port.":"github.com/"+choice.Repo)+
             (choice.Hint==""?"":"\r\n"+choice.Hint);
     }
@@ -220,15 +251,32 @@ readonly bool online;
         var rows=releases.Rows(Detected(),preferences);
         int n=rows.Count(x=>x.New);
         bool failed=rows.Any(x=>x.Status=="Unavailable");
-        updates.Text=checking?"Checking...":n>0?"Updates ("+n+")":failed?"Updates  !":"Updates";
+        bool running=checking || scanning;
+        var runtime=rows.First(x=>x.IsVise);
+        bool hasVise=rows.Any(x=>x.New && x.IsVise);
+        int other=rows.Count(x=>x.New && !x.IsVise);
+        string notice=hasVise?"VISE "+runtime.Remote+" update available":
+            runtime.Remote!="" && runtime.Status=="No VISE core detected"?"Get VISE "+runtime.Remote:"";
+        string engines=other==1?"1 port update available":other>1?other+" port updates available":"";
+        if(other==1){
+            var row=rows.First(x=>x.New && !x.IsVise);
+            if(row.Repo==UpdateService.Suspect && row.Label.Length<20)engines=row.Label+" "+row.Remote+" available";
+        }
+        alerts.Text=running?(scanning?"Reading installed versions...":"Checking stable releases..."):
+            String.Join("\r\n",new[]{notice,engines,failed && n==0?"Some checks unavailable":""}
+                .Where(x=>x!="").Take(2).ToArray());
+        if(!running && alerts.Text=="" && n==0 && !failed && runtime.Remote!="" &&
+            rows.Where(x=>x.IsVise).All(x=>x.Status=="Up to date"))
+            alerts.Text="VISE "+runtime.Remote+" up to date";
+        updates.Text=running?"Checking...":n>0?"Updates ("+n+")":failed?"Updates  !":"Updates";
         updates.BackColor=n>0?Color.FromArgb(99,232,205):light;
         updates.Enabled=!busy && !waitingForVise;
         vise.Enabled=!busy && !waitingForVise;
-        vise.Text=rows.Any(x=>x.New && x.Repo==UpdateService.Vise)?"Update VISE...":"Install VISE...";
+        vise.Text=hasVise?"Update VISE...":"Install VISE...";
         if(dashboard==null || dashboard.IsDisposed)return;
-        refresh.Enabled=getManager.Enabled=!checking;
-        refresh.Text=checking?"Checking...":"Check now";
-        dashboard.Text="Updates  /  Vice City Real Badges 2.6.0.4"+(releases.Last==DateTime.MinValue?"":"  /  Checked "+releases.Last.ToString("HH:mm"));
+        refresh.Enabled=getManager.Enabled=!running;
+        refresh.Text=running?"Checking...":"Check now";
+        dashboard.Text="Updates  /  Vice City Real Badges 2.6.0.5"+(releases.Last==DateTime.MinValue?"":"  /  Checked "+releases.Last.ToString("HH:mm"));
         int i=table.SelectedIndices.Count==0?0:table.SelectedIndices[0];
         table.BeginUpdate();
         table.Items.Clear();
@@ -280,13 +328,13 @@ readonly bool online;
             var title=new Panel{Bounds=new Rectangle(0,0,754,73),BackColor=ink};
             dashboard.Controls.Add(title);
             Line(title,"Port and VISE updates",17,6,634,34,16,Color.White,FontStyle.Bold);
-            Line(title,"Stable releases on GitHub   /   Update engines through their own launchers.",19,39,710,26,10,Color.FromArgb(153,229,212),FontStyle.Regular);
+            Line(title,"Check now refreshes installed versions and stable GitHub releases.",19,39,710,26,10,Color.FromArgb(153,229,212),FontStyle.Regular);
             table=new ListView{Bounds=new Rectangle(21,93,712,203),FullRowSelect=true,MultiSelect=false,View=View.Details,HideSelection=false,
                 HeaderStyle=ColumnHeaderStyle.Nonclickable,ShowItemToolTips=true,AccessibleName="Release versions"};
             table.Columns.Add("Component",271);table.Columns.Add("Local",113);table.Columns.Add("Latest",113);table.Columns.Add("Status",190);
             dashboard.Controls.Add(table);
             checkedAt=Line(dashboard,"",20,300,715,48,9,muted,FontStyle.Regular);
-            var automatic=new CheckBox{Bounds=new Rectangle(23,353,704,26),Text="Check on startup and every 30 minutes while open",Checked=!preferences.Manual,ForeColor=ink};
+            var automatic=new CheckBox{Bounds=new Rectangle(23,353,704,26),Text="Check GitHub at startup and every 30 minutes while open",Checked=!preferences.Manual,ForeColor=ink};
             dashboard.Controls.Add(automatic);
             Line(dashboard,"Unavailable? Check your connection or GitHub request limit. Version checks do not confirm compatibility.",20,379,717,26,9,muted,FontStyle.Regular);
             refresh=Make("Check now",21,419,137,37,ink,Color.White);
@@ -295,7 +343,7 @@ readonly bool online;
             getManager=Make("Get VISE Manager...",503,419,230,37,Color.FromArgb(0,108,95),Color.White);
             dashboard.Controls.AddRange(new Control[]{refresh,source,page,getManager});
             table.SelectedIndexChanged+=delegate{RowFocus();};
-            refresh.Click+=delegate{Poll(true);};
+            refresh.Click+=delegate{if(!busy && !checking)Scan(true,true);};
             source.Click+=delegate{Track();};
             page.Click+=delegate{
                 var row=Pick();
@@ -308,9 +356,10 @@ readonly bool online;
                 preferences.Manual=!automatic.Checked;
                 try{preferences.Save();}
                 catch(Exception ex){preferences.Manual=!preferences.Manual;automatic.Checked=!preferences.Manual;MessageBox.Show(dashboard,ex.Message);return;}
-                if(automatic.Checked)Poll(false);
+                if(automatic.Checked && CanRefresh())Scan(true,true);
             };
             getManager.DialogResult=DialogResult.OK;
+            dashboard.Activated+=delegate{if(online)CheckLocal();};
             PaintUpdates();
             dashboard.Shown+=delegate{PaintUpdates();};
             bool request=dashboard.ShowDialog(this)==DialogResult.OK;
@@ -417,21 +466,32 @@ readonly bool online;
         string engines=SuspectSummary(list);
         return "VISE check: "+(engines==""?"":engines+"\r\n")+hint+" No files changed.";
     }
-    void Scan() {
+    void Scan(bool forceRemote=false,bool passive=false) {
         if(busy)return;
         var roots=extra.ToArray();
+        var tracked=preferences.Watches.Select(x=>x.Folder).ToArray();
+        string resultBefore=status.Text;
+        int progressBefore=bar.Value;
+        string highlighted=ports.SelectedItems.Count==0?"":((Port)ports.SelectedItems[0].Tag).Folder;
         var previous=new HashSet<string>(Selected().Select(p=>p.Folder),Port.CI);
         bool returning=managerPending;
         managerPending=leftForManager=false;
-        bool first=!returning && ports.Items.Count==0;
-        busy=true;RefreshState();status.Text="Searching local Suspect and VISE folders and launcher settings...";
+        bool first=!returning && !passive && ports.Items.Count==0;
+        busy=scanning=true;RefreshState();PaintUpdates();
+        if(!passive)status.Text="Searching local Suspect and VISE folders and launcher settings...";
         bar.Style=ProgressBarStyle.Marquee;
         var worker=new BackgroundWorker();
-        worker.DoWork+=delegate(object sender,DoWorkEventArgs e){e.Result=Library.Search(roots,true);};
+        string fresh="";
+        worker.DoWork+=delegate(object sender,DoWorkEventArgs e){
+            var found=Library.Search(roots,true,tracked);
+            fresh=Port.Stamp(found.Ports.ToArray());
+            e.Result=found;
+        };
         worker.RunWorkerCompleted+=delegate(object sender,RunWorkerCompletedEventArgs e){
             worker.Dispose();if(IsDisposed || Disposing)return;
-            bar.Style=ProgressBarStyle.Blocks;busy=false;
-            if(e.Error!=null){RefreshState();status.Text=e.Error.Message;return;}
+            bar.Style=ProgressBarStyle.Blocks;busy=scanning=false;
+            if(e.Error!=null){RefreshState();PaintUpdates();status.Text=e.Error.Message;return;}
+            observed=fresh;
             var lib=(Library)e.Result;
             changing=true;
             ports.BeginUpdate();ports.Items.Clear();
@@ -450,7 +510,9 @@ readonly bool online;
                 if(p.Preferred){item.BackColor=Color.FromArgb(220,247,239);item.Font=new Font(ports.Font,FontStyle.Bold);}
                 if(p.Modern && p.LauncherVersion!="")item.ToolTipText+="\nSuspect launcher "+p.LauncherVersion;
                 ports.Items.Add(item);
-                item.Checked=previous.Contains(p.Folder) || (first && p==initial && state!="Conflict");
+                item.Checked=(previous.Contains(p.Folder) && (p.Ready || File.Exists(p.Script)) && state!="Conflict")
+                    || (first && p==initial && state!="Conflict");
+                if(passive && Port.CI.Equals(highlighted,p.Folder))item.Selected=true;
                 if(item.Checked && ports.SelectedItems.Count==0)item.Selected=true;
             }
             ports.EndUpdate();
@@ -461,14 +523,20 @@ readonly bool online;
             changing=false;ShowPath();RefreshState();
             if(!names.Enabled && active!=null && !active.Ready && game.Text!="") {
                 var engines=lib.Ports.Where(p=>p.Modern).ToList();
-                bool shared=engines.Select(p=>p.Name).Distinct().Count()==2 &&
+                bool shared=engines.Any(p=>p.IsClassic) && engines.Any(p=>!p.IsClassic) &&
                     engines.All(p=>Port.CI.Equals(game.Text,p.Game));
                 status.Text=shared?
                     "Suspect uses shared game textures. No compatible VISE script host was found. Install once for Classic and Native. The 3D project is a separate export.":
                     "Suspect: check your game folder. Install badge textures once per game folder. English names need a compatible VISE host for each engine.";
             }
             if(returning)status.Text=ViseResult(lib.Ports);
-            PaintUpdates();Poll(false);
+            if(passive){
+                if(previous.Any(x=>!Selected().Any(p=>Port.CI.Equals(p.Folder,x)))){
+                    names.Checked=Selected().Any() && names.Checked;
+                    status.Text="A selected port changed or moved. Review the engine and VISE status before installing names.";
+                } else {status.Text=resultBefore;bar.Value=progressBefore;}
+            }
+            PaintUpdates();Poll(forceRemote);
             if(lib.Limited && lib.Ports.Count==0)status.AppendText("\r\nSearch limit reached. Use Add folder to search a specific port or library.");
         };
         worker.RunWorkerAsync();

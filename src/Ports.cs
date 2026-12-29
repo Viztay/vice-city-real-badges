@@ -16,6 +16,29 @@ public sealed class Port {
     public readonly string EngineVersion="", LauncherVersion="", SuspectHome="", PortVersion="", RuntimeExe="";
     public readonly bool IsClassic;
     public readonly string PortRoot="";
+    // Observe only installation metadata. A different timestamp triggers a new read, never a write.
+    internal static string Stamp(Port[] ports){
+        var files=new HashSet<string>(CI);
+        foreach(var p in ports) {
+            if(p.Modern && p.SuspectHome.Length>0){
+                foreach(string item in new[]{@"launcher\launcher-started.txt",@"launcher\config.json","versions","native"})
+                    files.Add(Path.Combine(p.SuspectHome,item));
+                files.Add(Path.Combine(p.PortRoot,p.IsClassic?"suspect-install.json":"suspect-native.json"));
+                files.Add(Path.Combine(p.PortRoot,p.IsClassic?"suspect-classic.exe":"suspect-native.exe"));
+                if(!p.IsClassic)files.Add(Path.Combine(p.PortRoot,"native"));
+            }
+            foreach(string item in new[]{"vise-bundle.json","vise_core.dll",@"plugins\vise-luau.asi","release-manifest.json",
+                "larp-manifest.json","release.json","version.json","SOURCE.txt","LinkoArts-Launcher.exe","vise.log"})
+                files.Add(Path.Combine(p.Folder,item));
+            if(!p.Modern && p.RuntimeExe!="")files.Add(Path.Combine(p.Folder,p.RuntimeExe+".exe"));
+        }
+        var result=new StringBuilder();
+        foreach(string path in files.OrderBy(x=>x,CI)){
+            try{result.Append(path).Append(':').Append(File.GetLastWriteTimeUtc(path).Ticks);}catch{result.Append('-');}
+            result.Append('|');
+        }
+        return result.ToString();
+    }
     public string Scripts { get {return Path.Combine(Folder,"scripts");} }
     public string Script { get {return Path.Combine(Scripts,BadgeSetup.Script);} }
     public const string Build="1.0.2.1";
@@ -119,7 +142,7 @@ public sealed class Port {
         IsClassic=sc;
         if(!Modern && (Regular(Path.Combine(Folder,"victory-suspect.exe")) || Regular(Path.Combine(Folder,"suspect-install.json")) ||
             Regex.IsMatch(Folder,@"(?i)\\(?:VIctorySuspect|Suspect)\\versions\\[^\\]+(?:\\|$)")))
-            throw new IOException("Select a supported Suspect 3.x engine folder.");
+            throw new IOException("Select a Suspect 3.0.1 or later engine folder.");
         bool vise=Regular(core) || Regular(manifest) || Regular(Path.Combine(Folder,@"plugins\vise-luau.asi"));
         // A generic victory.exe or larp.exe alone cannot identify its publisher.
         bool sand=!Modern && Regular(Path.Combine(Folder,"victory.exe")) &&
@@ -127,7 +150,9 @@ public sealed class Port {
         bool lmb=!Modern && Regular(Path.Combine(Folder,"larp-launcher.exe")) &&
             Regular(Path.Combine(Folder,"release-manifest.json")) &&
             Header(Path.Combine(Folder,"README.txt")).StartsWith("LMB LAUNCHER ",StringComparison.OrdinalIgnoreCase);
-        if(!Modern && !vise && !manual && !lmb && !sand)throw new IOException("A VISE installation is required for names.");
+        string linkoFile=Path.Combine(Folder,"LinkoArts-Launcher.exe");
+        bool linko=!Modern && !lmb && !sand && Regular(linkoFile);
+        if(!Modern && !vise && !manual && !lmb && !sand && !linko)throw new IOException("A VISE installation is required for names.");
         Direct=!Modern && !vise;
         var dir=new DirectoryInfo(PortRoot);
         var exes=Directory.GetFiles(Folder,"*.exe").Where(p=>!Regex.IsMatch(Path.GetFileName(p),
@@ -135,7 +160,7 @@ public sealed class Port {
         Processes=exes.Select(p=>Path.GetFileNameWithoutExtension(p))
             .Concat(sn?new[]{"suspect-native"}:new string[0]).Distinct(CI).ToArray();
         var runner=Processes.OrderByDescending(s=>Library.Known.IsMatch(s)).ThenBy(s=>s.Length).FirstOrDefault();
-        RuntimeExe=sand?"VIctory-SandBar":lmb?"LMB":runner??"";
+        RuntimeExe=linko?"LinkoArts Launcher":sand?"VIctory-SandBar":lmb?"LMB":runner??"";
         if(!Modern && runner!=null) {
             var file=exes.FirstOrDefault(e=>CI.Equals(Path.GetFileNameWithoutExtension(e),runner));
             if(file!=null && Regular(file))try {
@@ -148,6 +173,15 @@ public sealed class Port {
         }
         if(lmb)PortVersion=UpdateService.Numeric(VersionAt(Folder,"release-manifest.json"));
         if(sand)PortVersion=UpdateService.Numeric(Header(Path.Combine(Folder,"SOURCE.txt")).Substring("VIctory-SandBar ".Length));
+        if(linko){
+            PortVersion="";
+            try {
+                var info=System.Diagnostics.FileVersionInfo.GetVersionInfo(linkoFile);
+                PortVersion=UpdateService.Numeric(info.ProductVersion);
+                if(PortVersion=="")PortVersion=UpdateService.Numeric(info.FileVersion);
+            }catch{}
+        }
+        if(Regex.IsMatch(PortVersion,@"^0(?:\.0){1,3}$"))PortVersion="";
         bool suspect=Processes.Any(p=>CI.Equals(p,"victory-suspect"));
         bool native=Regular(Path.Combine(Folder,"suspect_native.dll")) || Regular(Path.Combine(Folder,"hustler_game.dll")) || Regular(Path.Combine(Folder,"darner_native.dll"));
         string label=suspect?"VIctory Suspect":runner??(native?"Native mode":"VISE");
@@ -156,7 +190,7 @@ public sealed class Port {
         if(CI.Equals(label,"revictory")) label="ReVIctory";
         if(CI.Equals(label,"lmb")) label="LMB";
         if(CI.Equals(label,"cnf-larp")) label="CNF-Larp";
-        if(lmb || sand)label=RuntimeExe;
+        if(lmb || sand || linko)label=RuntimeExe;
         string suffix=dir.Name;
         if(dir.Parent!=null && Regex.IsMatch(suffix,"^(bin|runtime|engine|native|release|diag|dist|fast)$",RegexOptions.IgnoreCase))
             suffix=dir.Parent.Name;
@@ -188,11 +222,11 @@ public sealed class Port {
             LauncherVersion=SuspectHome==""?"":Started(SuspectHome);
             EngineVersion=UpdateService.Numeric(build);
             PortVersion=EngineVersion;
-            if(EngineVersion=="" || !EngineVersion.StartsWith("3.") || EngineVersion!=build)
-                throw new IOException("Select a Suspect 3.x engine with a stable version receipt.");
+            if(EngineVersion=="" || new System.Version(EngineVersion).Major<3 || EngineVersion.Split('.').Length!=3 || EngineVersion!=build)
+                throw new IOException("Select a Suspect engine with a stable version receipt.");
             // In the 3.0.1 distribution only Classic used the earlier 3.0.0 engine.
             if(EngineVersion=="3.0.0"){
-                bool paired=LauncherVersion=="3.0.1";
+                bool paired=LauncherVersion!="" && UpdateService.Ordered(LauncherVersion)>=new Version(3,0,1);
                 if(!paired && LauncherVersion=="" && SuspectHome!=""){
                     string other=Path.Combine(SuspectHome,"native");
                     Safe(other);
@@ -200,14 +234,15 @@ public sealed class Port {
                 }
                 if(!sc || !paired)throw new IOException("Older Suspect engine.");
             }
-            Name="Suspect "+(sc?"Classic ":"Native ")+EngineVersion;
+            // The product release and the engine build need not be the same.
+            Name="Suspect "+(LauncherVersion==""?"":LauncherVersion+" / ")+(sc?"Classic ":"Native ")+EngineVersion;
         }
         Game=ConfigGame(cfg);
         if(Game=="") Game=ConfigGame(Json(Path.Combine(Folder,"config.json")));
         if(Game=="") Game=ConfigGame(Json(Path.Combine(Folder,"launcher-config.json")));
         if(Game=="" && Directory.Exists(Path.Combine(Folder,@"data\ttdb\vehicles")))Game=Library.GameRoot(Folder);
         if(Direct){
-            if(lmb || sand){
+            if(lmb || sand || linko){
                 Name=RuntimeExe+(PortVersion==""?"":" "+PortVersion);
                 Status=Game==""?"Choose game folder":"Shared textures";Version="";LogStatus="";return;
             }
@@ -260,7 +295,7 @@ public sealed class Library {
     readonly HashSet<string> gamePaths=new HashSet<string>(Port.CI);
     readonly HashSet<string> portPaths=new HashSet<string>(Port.CI);
     internal static readonly Regex Known=new Regex(
-        @"(?i)gta[\s._-]*(6|vi)|vice[\s._-]*city|vise|victory|suspect|vodka|larp|vesper|bandaid|^lmb|larpmorebetter|cnf|aura|coroq|xmem|cointosser|fidelity|inevitable|scarlett|thanos|kittygasm|dilih|jaxe|sousa|gimz|gimmz|minixs|minivi|darner|oceandrive|clancy|ctavi|darlinglucia|fatality|flint.vi|justcity|kestrel|kovak|leila|leonida|palmline|pengvin|ravana|revive|sixmoon|vivid|^xcl|whiskey|vice.tay|foxhound|ditto|hustler|americas|ignition|xsemu|vilauncher|vicelauncher|^ports?$|^games?$|^mods$|^gaming$|^launchers?$|^runners?$|^xboxgames$|^juegos$|^jeux$|^jogos$|^spiele$|^bin$|^runtime$|^versions$|^engine$|^target$|^native$|^vice$|whiplash|sandbar|slaktarnvi|cgbj|delusion|mandy|longroad|oldwolf|razda4a|kilo.nvidia|cool.fox|hitman.v7");
+        @"(?i)linkoarts|^la-port$|gta[\s._-]*(6|vi)|vice[\s._-]*city|vise|victory|suspect|vodka|larp|vesper|bandaid|^lmb|larpmorebetter|cnf|aura|coroq|xmem|cointosser|fidelity|inevitable|scarlett|thanos|kittygasm|dilih|jaxe|sousa|gimz|gimmz|minixs|minivi|darner|oceandrive|clancy|ctavi|darlinglucia|fatality|flint.vi|justcity|kestrel|kovak|leila|leonida|palmline|pengvin|ravana|revive|sixmoon|vivid|^xcl|whiskey|vice.tay|foxhound|ditto|hustler|americas|ignition|xsemu|vilauncher|vicelauncher|^ports?$|^games?$|^mods$|^gaming$|^launchers?$|^runners?$|^xboxgames$|^juegos$|^jeux$|^jogos$|^spiele$|^bin$|^runtime$|^versions$|^engine$|^target$|^native$|^vice$|whiplash|sandbar|slaktarnvi|cgbj|delusion|mandy|longroad|oldwolf|razda4a|kilo.nvidia|cool.fox|hitman.v7");
     static readonly Regex Ignore=new Regex(@"(?i)^(\..*|node_modules|__pycache__|windows|system volume information|recycle.bin|\$recycle.bin|cache|code cache|gpucache|temp|shadercache|logs|profiles|plugins|scripts|saves|screenshots|crashdumps|data|packages|obj|intermediate|appdata|d3d12|licenses)$");
     public static string GameRoot(string raw) {
         try {
@@ -280,6 +315,7 @@ public sealed class Library {
         bool direct=Directory.Exists(Path.Combine(p,@"data\ttdb\vehicles")) ||
             File.Exists(Path.Combine(p,"launcher-config.json")) || File.Exists(Path.Combine(p,"config.json"));
         if(!direct && !File.Exists(Path.Combine(p,"suspect-classic.exe")) && !File.Exists(Path.Combine(p,"suspect-native.exe")) &&
+           !File.Exists(Path.Combine(p,"LinkoArts-Launcher.exe")) &&
            !File.Exists(Path.Combine(p,"larp-launcher.exe")) && !File.Exists(Path.Combine(p,"SOURCE.txt")) &&
            !File.Exists(Path.Combine(p,"vise_core.dll")) && !File.Exists(Path.Combine(p,"vise-bundle.json")) &&
            !File.Exists(Path.Combine(p,@"plugins\vise-luau.asi"))) return;
@@ -357,8 +393,16 @@ public sealed class Library {
             }
         }catch{}
     }
-    public static Library Search(string[] extra,bool auto) {
+    // A saved mapping grants discovery of the selected port, never its entire drive.
+    public static Library Search(string[] extra,bool auto) {return Search(extra,auto,new string[0]);}
+    internal static Library Search(string[] extra,bool auto,string[] tracked) {
         var lib=new Library();
+        foreach(string saved in tracked){
+            try {
+                Port.Safe(saved);
+                if(Directory.Exists(saved))lib.Probe(saved);
+            }catch{}
+        }
         if(extra!=null) foreach(var p in extra){
             lib.Walk(p,10,12000,false);
             try {lib.Launcher(p);} catch{}
