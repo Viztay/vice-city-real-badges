@@ -3,7 +3,7 @@
 | Test | Result |
 | --- | --- |
 | Windows setup | Both package layouts passed `Install.bat --check`. The window found the active Classic engine and Native under release 3.0.1. Older Suspect installations were excluded. |
-| Optional VISE Manager | The live 1.2.0 download and both hashes passed. Tests checked cache reuse, damaged ZIP and executable rejection, incomplete responses, and a simulated Suspect log with and without Luau. The Manager was not launched. VISE installation and game startup were not tested. |
+| Optional VISE Manager | The live 1.2.0 download and both hashes passed. Tests checked cache reuse, damaged ZIP and executable rejection, incomplete responses, and a simulated Suspect log with and without Luau. Simulated focus changes triggered one check on return and preserved the selected path. Split-session and oversized log tests passed. The Manager was not launched. VISE installation and game startup were not tested. |
 | Detection fixtures | 28 simulated VISE runner layouts were recognized. Other cases included a shared game path, outdated VISE, a missing Luau plugin, VISE disabled and the wrong game build. These are configuration tests only. |
 | Texture setup | Isolated copies passed clean installation, upgrades from 2.4 and 2.5, repeat installation, verification and restore. All three restored files matched their original SHA-256 values. |
 | Names | Both Luau profiles passed simulated registration of 477 and 463 labels, retry and error cases, and 168 model lookups per profile. |
